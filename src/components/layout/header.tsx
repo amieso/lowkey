@@ -19,56 +19,62 @@ export function Header() {
   const isSettling = shouldShowIntro && introPhase === 'settling'
 
   return (
-    <header className="sticky top-0 z-40 w-full pb-2">
-      {/* Progressive blur layers */}
-      <div className="absolute inset-0 backdrop-blur-[16px] [mask-image:linear-gradient(to_bottom,black_0%,transparent_25%)]" />
-      <div className="absolute inset-0 backdrop-blur-[12px] [mask-image:linear-gradient(to_bottom,black_10%,transparent_40%)]" />
-      <div className="absolute inset-0 backdrop-blur-[8px] [mask-image:linear-gradient(to_bottom,black_20%,transparent_55%)]" />
-      <div className="absolute inset-0 backdrop-blur-[4px] [mask-image:linear-gradient(to_bottom,black_35%,transparent_70%)]" />
-      <div className="absolute inset-0 backdrop-blur-[2px] [mask-image:linear-gradient(to_bottom,black_50%,transparent_85%)]" />
-      <div className="absolute inset-0 backdrop-blur-[1px] [mask-image:linear-gradient(to_bottom,black_65%,transparent_100%)]" />
-      <div className="absolute inset-0 bg-gradient-to-b from-background/70 to-transparent" />
-      <div className="relative px-4 md:px-6">
-        <div className="flex h-16 items-center justify-center pt-6 sm:pt-9">
-          {/* Logo - fades in on the same beat as the partner button. */}
-          <Link href="/" className="flex items-center">
+    <>
+      {/* Fixed, not sticky: sticky depends on every ancestor's overflow and
+          layout, and mobile browsers let it scroll away. The spacer keeps the
+          header's 72px (h-16 row + pb-2) in the flow. */}
+      <div aria-hidden className="h-[72px] shrink-0" />
+      <header className="fixed inset-x-0 top-0 z-40 w-full pb-2">
+        {/* Progressive blur layers */}
+        <div className="absolute inset-0 backdrop-blur-[16px] [mask-image:linear-gradient(to_bottom,black_0%,transparent_25%)]" />
+        <div className="absolute inset-0 backdrop-blur-[12px] [mask-image:linear-gradient(to_bottom,black_10%,transparent_40%)]" />
+        <div className="absolute inset-0 backdrop-blur-[8px] [mask-image:linear-gradient(to_bottom,black_20%,transparent_55%)]" />
+        <div className="absolute inset-0 backdrop-blur-[4px] [mask-image:linear-gradient(to_bottom,black_35%,transparent_70%)]" />
+        <div className="absolute inset-0 backdrop-blur-[2px] [mask-image:linear-gradient(to_bottom,black_50%,transparent_85%)]" />
+        <div className="absolute inset-0 backdrop-blur-[1px] [mask-image:linear-gradient(to_bottom,black_65%,transparent_100%)]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/70 to-transparent" />
+        <div className="relative px-4 md:px-6">
+          <div className="flex h-16 items-center justify-center pt-6 sm:pt-9">
+            {/* Logo - fades in on the same beat as the partner button. */}
+            <Link href="/" className="flex items-center">
+              <motion.div
+                initial={{ opacity: shouldShowIntro ? 0 : 1 }}
+                animate={{ opacity: showLogo ? 1 : 0 }}
+                transition={{ duration: 0.2, delay: isSettling ? LOGO_LEAD_S : 0 }}
+              >
+                <LowkeyLight on={introComplete} />
+              </motion.div>
+            </Link>
+
+            {/* Partner button - top right */}
             <motion.div
-              initial={{ opacity: shouldShowIntro ? 0 : 1 }}
+              className="absolute right-4 md:right-6 top-1/2 -translate-y-1/2 mt-3 sm:mt-[18px]"
+              initial={{ opacity: 0 }}
               animate={{ opacity: showLogo ? 1 : 0 }}
               transition={{ duration: 0.2, delay: isSettling ? LOGO_LEAD_S : 0 }}
             >
-              <LowkeyLight on={introComplete} />
-            </motion.div>
-          </Link>
-
-          {/* Partner button - top right */}
-          <motion.div
-            className="absolute right-4 md:right-6 top-1/2 -translate-y-1/2 mt-3 sm:mt-[18px]"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: showLogo ? 1 : 0 }}
-            transition={{ duration: 0.2, delay: isSettling ? LOGO_LEAD_S : 0 }}
-          >
-            <div className="flex items-center gap-2">
-              <Link
-                href="https://x.com/viewlowkey"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hidden sm:inline-flex h-9 items-center rounded-full px-4 text-sm text-muted hover:text-foreground transition-colors"
-              >
-                Follow on X
-              </Link>
-              <LiquidGlass>
+              <div className="flex items-center gap-2">
                 <Link
-                  href="/partner"
-                  className="inline-flex h-9 items-center rounded-full bg-foreground/5 px-4 text-sm text-foreground hover:bg-foreground/10 transition-colors"
+                  href="https://x.com/viewlowkey"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hidden sm:inline-flex h-9 items-center rounded-full px-4 text-sm text-muted hover:text-foreground transition-colors"
                 >
-                  Partner with us
+                  Follow on X
                 </Link>
-              </LiquidGlass>
-            </div>
-          </motion.div>
+                <LiquidGlass>
+                  <Link
+                    href="/partner"
+                    className="inline-flex h-9 items-center rounded-full bg-foreground/5 px-4 text-sm text-foreground hover:bg-foreground/10 transition-colors"
+                  >
+                    Partner with us
+                  </Link>
+                </LiquidGlass>
+              </div>
+            </motion.div>
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+    </>
   )
 }
