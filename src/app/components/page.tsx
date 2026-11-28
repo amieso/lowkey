@@ -93,10 +93,10 @@ export default function ComponentsPage() {
             <div className="text-center px-8">
               <p className="text-xs font-mono text-muted uppercase tracking-widest mb-8">Logomark</p>
               <div className="flex items-center justify-center gap-3 mb-8">
-                <LowkeyLight size={120} wordmark />
+                <LowkeyLight size={120} />
               </div>
               <p className="text-lg text-muted max-w-md mx-auto">
-                A lowkey light: one quiet downlight on the work. It switches on as the intro lands, glances around, blinks, and lights the wordmark standing in its pool.
+                A lowkey light: one quiet downlight on the work. It switches on as the intro lands, glances around, blinks, and hops when you hover it.
               </p>
             </div>
           </div>
@@ -108,9 +108,9 @@ export default function ComponentsPage() {
               <div className="px-8 md:px-12 py-12 flex flex-col items-center text-center">
                 <p className="text-xs font-mono text-muted uppercase tracking-widest mb-6">Header</p>
                 <div className="flex items-center gap-2 mb-4">
-                  <LowkeyLight wordmark />
+                  <LowkeyLight />
                 </div>
-                <p className="text-xs text-muted">Light + lit wordmark lockup</p>
+                <p className="text-xs text-muted">Header mark</p>
               </div>
 
               {/* App icon variant */}

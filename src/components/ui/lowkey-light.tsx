@@ -45,12 +45,6 @@ interface LowkeyLightProps {
    * header flips this when the intro completes.
    */
   on?: boolean
-  /**
-   * Set the "lowkey" wordmark under the light, standing in its floor pool. The
-   * light paints it live: brightest under the pool, falling off into shade at
-   * the edges, following the pool as it moves and dimming when it blinks.
-   */
-  wordmark?: boolean
 }
 
 // Scoped to [data-lk-light] so multiple instances share one rule set. Static
@@ -66,18 +60,6 @@ const STYLES = `
 [data-lk-light][data-on="true"] .lk-halo{animation:lk-flicker .9s linear both}
 [data-lk-light][data-on="true"] .lk-beam{animation:lk-drop .8s .35s cubic-bezier(.23,1,.32,1) both,lk-breathe 7s 1.6s ease-in-out infinite}
 [data-lk-light][data-on="true"] .lk-pool{animation:lk-bloom .9s .6s cubic-bezier(.23,1,.32,1) both,lk-breathe 7s 1.6s ease-in-out infinite}
-[data-lk-lockup]{display:inline-flex;flex-direction:column;align-items:center}
-/* Wordmark: small and almost lost in the dark; only the pool's hot spot
-   brings it out. Hard falloff from a near-white core to near-black shade, plus
-   a warm spill on the floor around it (::before) that moves with the pool. */
-[data-lk-word]{position:relative;display:block;font-family:var(--font-kanit),sans-serif;font-weight:700;line-height:1;letter-spacing:.02em;
-  color:transparent;-webkit-background-clip:text;background-clip:text;background-color:#0F0E0D;
-  background-image:radial-gradient(ellipse calc(var(--lk-sx,1) * 30%) 190% at calc(50% + var(--lk-x,0px)) 30%,
-    rgba(255,250,240,var(--lk-i,0)) 0%, rgba(255,240,214,var(--lk-i,0)) 38%, rgba(232,196,140,calc(var(--lk-i,0) * .5)) 62%, rgba(150,110,70,calc(var(--lk-i,0) * .12)) 82%, transparent 100%);
-  filter:drop-shadow(0 0 1.5px rgba(255,226,180,calc(var(--lk-i,0) * .35)))}
-[data-lk-word]::before{content:'';position:absolute;z-index:-1;left:50%;top:50%;width:220%;height:260%;pointer-events:none;
-  transform:translate(calc(-50% + var(--lk-x,0px)),-50%) scaleX(var(--lk-sx,1));
-  background:radial-gradient(ellipse 22% 20% at 50% 50%, rgba(243,212,160,calc(var(--lk-i,0) * .1)), transparent 70%)}
 @keyframes lk-flicker{0%{opacity:0}9%{opacity:.85}15%{opacity:.1}26%{opacity:1}33%{opacity:.45}44%,100%{opacity:1}}
 @keyframes lk-drop{from{opacity:0;transform:scaleY(.15)}to{opacity:1;transform:scaleY(1)}}
 @keyframes lk-bloom{from{opacity:0}to{opacity:1}}
@@ -86,7 +68,7 @@ const STYLES = `
   [data-lk-light] .lk-lit,[data-lk-light] .lk-halo,[data-lk-light] .lk-beam,[data-lk-light] .lk-pool{animation:none!important}
 }`
 
-export function LowkeyLight({ className = '', size = 44, on = true, wordmark = false }: LowkeyLightProps) {
+export function LowkeyLight({ className = '', size = 44, on = true }: LowkeyLightProps) {
   // useId yields ":r0:"-style ids; strip the colons so they're valid in url(#…).
   const id = `lk${useId().replace(/[^a-zA-Z0-9]/g, '')}`
   // Memoize the props object itself: React 19 rewrites innerHTML whenever it
@@ -100,8 +82,6 @@ export function LowkeyLight({ className = '', size = 44, on = true, wordmark = f
   const pool = useSpring(target, POOL_SPRING)
   const blink = useMotionValue(0) // 0 open .. 1 closed
   const squash = useMotionValue(0) // + squash, - stretch
-  const power = useMotionValue(0) // how much light reaches the wordmark
-  const wordRef = useRef<HTMLSpanElement>(null)
 
   // Draw: one rAF-batched write per frame from all five motion values.
   useEffect(() => {
@@ -131,13 +111,6 @@ export function LowkeyLight({ className = '', size = 44, on = true, wordmark = f
       beamEl?.setAttribute('opacity', String(1 - bl * 0.5))
       poolEl?.setAttribute('transform', `translate(${BEAM.cx + dx} ${floorY}) scale(${sx} ${sy}) translate(${-BEAM.cx} ${-BEAM.floor})`)
       poolEl?.setAttribute('opacity', String(1 - bl * 0.35))
-      const word = wordRef.current
-      if (word) {
-        const unit = size / 32
-        word.style.setProperty('--lk-x', `${(dx * unit).toFixed(2)}px`)
-        word.style.setProperty('--lk-sx', (sx * (1 - speed * 0.05)).toFixed(3))
-        word.style.setProperty('--lk-i', (power.get() * (1 - bl * 0.4) * (1 - sq * 0.12)).toFixed(3))
-      }
       lensEls.forEach((l) => {
         l.setAttribute('transform', `translate(${Math.sin(rad(lens.get())) * 0.9} ${sq * 0.25})`)
         l.setAttribute('opacity', String(1 - bl * 0.85))
@@ -147,27 +120,12 @@ export function LowkeyLight({ className = '', size = 44, on = true, wordmark = f
       if (!raf) raf = requestAnimationFrame(draw)
     }
     draw()
-    const unsubs = [lens, beam, pool, blink, squash, power].map((mv: MotionValue<number>) => mv.on('change', schedule))
+    const unsubs = [lens, beam, pool, blink, squash].map((mv: MotionValue<number>) => mv.on('change', schedule))
     return () => {
       cancelAnimationFrame(raf)
       unsubs.forEach((u) => u())
     }
-  }, [lens, beam, pool, blink, squash, power, size])
-
-  // The wordmark's light comes up with the floor pool's bloom (CSS lk-bloom:
-  // .6s delay, .9s) and goes dark when the light is off.
-  useEffect(() => {
-    if (!on) {
-      power.set(0)
-      return
-    }
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      power.set(1)
-      return
-    }
-    const a = animate(power, 1, { delay: 0.6, duration: 0.9, ease: [0.23, 1, 0.32, 1] })
-    return () => a.stop()
-  }, [on, power])
+  }, [lens, beam, pool, blink, squash])
 
   // Behaviour: glance at the cursor, blink, hop on hover, idle when alone.
   useEffect(() => {
@@ -297,35 +255,17 @@ export function LowkeyLight({ className = '', size = 44, on = true, wordmark = f
     }
   }, [on, target, blink, squash])
 
-  const light = (cls: string) => (
-    <span
-      ref={rootRef}
-      data-lk-light=""
-      data-on={on ? 'true' : 'false'}
-      className={`inline-block ${cls}`}
-      style={{ width: size, height: size }}
-      dangerouslySetInnerHTML={html}
-    />
-  )
-
   return (
     <>
       <style href="lowkey-light" precedence="default">{STYLES}</style>
-      {wordmark ? (
-        <span data-lk-lockup="" className={className}>
-          {light('')}
-          {/* Stands in the pool: its cap line sits just above the pool's centre. */}
-          <span
-            ref={wordRef}
-            data-lk-word=""
-            style={{ fontSize: size * 0.3, marginTop: -size * 0.24 }}
-          >
-            lowkey
-          </span>
-        </span>
-      ) : (
-        light(className)
-      )}
+      <span
+        ref={rootRef}
+        data-lk-light=""
+        data-on={on ? 'true' : 'false'}
+        className={`inline-block ${className}`}
+        style={{ width: size, height: size }}
+        dangerouslySetInnerHTML={html}
+      />
     </>
   )
 }
