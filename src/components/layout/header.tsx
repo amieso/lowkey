@@ -37,7 +37,7 @@ export function Header() {
               animate={{ opacity: showLogo ? 1 : 0 }}
               transition={{ duration: 0.2, delay: isSettling ? LOGO_LEAD_S : 0 }}
             >
-              <LowkeyLight on={introComplete} />
+              <LowkeyLight on={introComplete} wordmark />
             </motion.div>
           </Link>
 
