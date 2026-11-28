@@ -21,6 +21,9 @@ const IDLE_SCRIPTS: Array<Array<[number, number]>> = [
   [[3, 120], [-12, 260], [-24, 1400], [0, 500]],
 ]
 
+// Hovering the light itself: it notices you and wags, a quick decaying wiggle.
+const WIGGLE: Array<[number, number]> = [[-22, 200], [20, 210], [-13, 200], [7, 190], [0, 250]]
+
 interface LowkeyLightProps {
   className?: string
   /** Pixel size of the square mark. */
@@ -59,7 +62,10 @@ const STYLES = `
 export function LowkeyLight({ className = '', size = 44, on = true }: LowkeyLightProps) {
   // useId yields ":r0:"-style ids; strip the colons so they're valid in url(#…).
   const id = `lk${useId().replace(/[^a-zA-Z0-9]/g, '')}`
-  const svg = useMemo(() => markSvg('glow', { id }), [id])
+  // Memoize the props object itself: React 19 rewrites innerHTML whenever it
+  // gets a new dangerouslySetInnerHTML object, and the header re-renders on
+  // every intro phase, which would rebuild the SVG and restart its animations.
+  const html = useMemo(() => ({ __html: markSvg('glow', { id }) }), [id])
   const rootRef = useRef<HTMLSpanElement>(null)
   const target = useMotionValue(0)
   const angle = useSpring(target, SPRING)
@@ -68,12 +74,14 @@ export function LowkeyLight({ className = '', size = 44, on = true }: LowkeyLigh
   // pool to where the beam lands (stretched by off-axis angle, squashed by
   // speed), and nudge the lens toward the look direction like a gimbal.
   useEffect(() => {
-    const root = rootRef.current
-    if (!root) return
-    const beam = root.querySelector('.lk-aim-beam')
-    const pool = root.querySelector('.lk-aim-pool')
-    const lenses = root.querySelectorAll('.lk-aim-lens')
     const apply = (deg: number) => {
+      // Look the nodes up each frame instead of caching them, so a re-render
+      // that replaces the SVG can never leave the aim writing to detached nodes.
+      const root = rootRef.current
+      if (!root) return
+      const beam = root.querySelector('.lk-aim-beam')
+      const pool = root.querySelector('.lk-aim-pool')
+      const lenses = root.querySelectorAll('.lk-aim-lens')
       const rad = (deg * Math.PI) / 180
       const dx = Math.tan(rad) * DROP
       const speed = Math.min(Math.abs(angle.getVelocity()) / 220, 1)
@@ -85,7 +93,7 @@ export function LowkeyLight({ className = '', size = 44, on = true }: LowkeyLigh
     }
     apply(angle.get())
     return angle.on('change', apply)
-  }, [angle, svg])
+  }, [angle])
 
   // Drive the target: follow the pointer, fall back to idle looking around.
   useEffect(() => {
@@ -98,6 +106,8 @@ export function LowkeyLight({ className = '', size = 44, on = true }: LowkeyLigh
     let lastPointer = 0
     let idleTimer: ReturnType<typeof setTimeout> | undefined
     let cancelled = false
+    let wiggling = false
+    let lastAim = 0
 
     const aimAt = (x: number, y: number) => {
       const r = rootRef.current?.getBoundingClientRect()
@@ -106,7 +116,20 @@ export function LowkeyLight({ className = '', size = 44, on = true }: LowkeyLigh
       const fy = r.top + r.height * (BEAM.top / 32)
       // Keep a minimum drop so a cursor level with the logo doesn't swing it flat.
       const deg = (Math.atan2(x - fx, Math.max(y - fy, 120)) * 180) / Math.PI
-      target.set(Math.max(-MAX_AIM_DEG, Math.min(MAX_AIM_DEG, deg)))
+      lastAim = Math.max(-MAX_AIM_DEG, Math.min(MAX_AIM_DEG, deg))
+      if (!wiggling) target.set(lastAim)
+    }
+
+    const wiggle = async () => {
+      if (wiggling) return
+      wiggling = true
+      for (const [deg, hold] of WIGGLE) {
+        if (cancelled) return
+        target.set(lastAim + deg)
+        await new Promise((r) => setTimeout(r, hold))
+      }
+      wiggling = false
+      if (!cancelled) target.set(lastAim)
     }
 
     const runIdle = async () => {
@@ -139,11 +162,14 @@ export function LowkeyLight({ className = '', size = 44, on = true }: LowkeyLigh
 
     // Let the switch-on finish before the first look.
     idleTimer = setTimeout(runIdle, 1800)
+    const root = rootRef.current
+    root?.addEventListener('pointerenter', wiggle)
     window.addEventListener('pointermove', onMove, { passive: true })
     document.documentElement.addEventListener('pointerleave', onLeave)
     return () => {
       cancelled = true
       clearTimeout(idleTimer)
+      root?.removeEventListener('pointerenter', wiggle)
       window.removeEventListener('pointermove', onMove)
       document.documentElement.removeEventListener('pointerleave', onLeave)
     }
@@ -158,7 +184,7 @@ export function LowkeyLight({ className = '', size = 44, on = true }: LowkeyLigh
         data-on={on ? 'true' : 'false'}
         className={`inline-block ${className}`}
         style={{ width: size, height: size }}
-        dangerouslySetInnerHTML={{ __html: svg }}
+        dangerouslySetInnerHTML={html}
       />
     </>
   )
