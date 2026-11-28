@@ -16,6 +16,11 @@
 //
 // Animatable parts carry classes (lk-lit, lk-halo, lk-beam, lk-pool) that
 // LowkeyLight drives with CSS; static renders ignore them and show the light on.
+// The lk-aim-* wrappers take the aim transforms (set as SVG attributes from
+// JS) so they never fight the CSS animations on the inner groups.
+
+/** Beam geometry, shared with the aiming code in LowkeyLight. */
+export const BEAM = { cx: 16, top: 8.3, floor: 25.6 }
 
 export type MarkVariant = 'glow' | 'tile' | 'small'
 
@@ -77,12 +82,12 @@ function glowDefs(p: string): string {
 /** The light itself, on the 32-unit grid. */
 function glowBody(p: string): string {
   return `
-<g class="lk-pool"><ellipse cx="16" cy="25.6" rx="13" ry="2.4" fill="url(#${p}pool)" filter="url(#${p}soft)"/></g>
-<g class="lk-beam" mask="url(#${p}beamMask)"><path d="M11 8.3H21L27.6 25.6H4.4Z" fill="url(#${p}beam)" filter="url(#${p}soft)"/></g>
-<g class="lk-halo"><ellipse cx="16" cy="8.9" rx="6.2" ry="2.2" fill="${WARM.beam}" opacity=".55" filter="url(#${p}halo)"/></g>
+<g class="lk-aim-pool"><g class="lk-pool"><ellipse cx="16" cy="25.6" rx="13" ry="2.4" fill="url(#${p}pool)" filter="url(#${p}soft)"/></g></g>
+<g class="lk-aim-beam"><g class="lk-beam" mask="url(#${p}beamMask)"><path d="M11 8.3H21L27.6 25.6H4.4Z" fill="url(#${p}beam)" filter="url(#${p}soft)"/></g></g>
+<g class="lk-aim-lens"><g class="lk-halo"><ellipse cx="16" cy="8.9" rx="6.2" ry="2.2" fill="${WARM.beam}" opacity=".55" filter="url(#${p}halo)"/></g></g>
 <ellipse cx="16" cy="8" rx="6.2" ry="2.05" fill="url(#${p}rim)"/>
 <ellipse cx="16" cy="8.15" rx="5.2" ry="1.5" fill="#2B2926"/>
-<g class="lk-lit"><ellipse cx="16" cy="8.15" rx="5.2" ry="1.5" fill="url(#${p}lens)"/></g>`
+<g class="lk-aim-lens"><g class="lk-lit"><ellipse cx="16" cy="8.15" rx="5.2" ry="1.5" fill="url(#${p}lens)"/></g></g>`
 }
 
 function attrs(viewBox: string, size?: number): string {

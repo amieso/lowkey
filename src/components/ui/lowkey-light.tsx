@@ -1,7 +1,25 @@
 'use client'
 
-import { useId, useMemo } from 'react'
-import { markSvg } from '@/lib/brand-mark'
+import { useEffect, useId, useMemo, useRef } from 'react'
+import { useMotionValue, useSpring } from 'framer-motion'
+import { BEAM, markSvg } from '@/lib/brand-mark'
+
+// Aim: the beam pivots at the fixture and its floor pool follows the cursor,
+// on an underdamped spring so it overshoots and settles like it has weight.
+// Without a pointer (touch, or idle for a while) it looks around on its own.
+const MAX_AIM_DEG = 26
+const IDLE_AFTER_MS = 3500
+const SPRING = { stiffness: 180, damping: 12.5, mass: 0.9 }
+const DROP = BEAM.floor - BEAM.top
+
+// Idle "curious" beats: [angle in degrees, hold in ms]. Small opposite moves
+// before big ones are anticipation; the quick back-and-forth is a double-take.
+const IDLE_SCRIPTS: Array<Array<[number, number]>> = [
+  [[4, 140], [-22, 1300], [0, 500]],
+  [[-4, 140], [24, 900], [8, 160], [24, 1100], [0, 500]],
+  [[-18, 700], [18, 900], [0, 500]],
+  [[3, 120], [-12, 260], [-24, 1400], [0, 500]],
+]
 
 interface LowkeyLightProps {
   className?: string
@@ -10,7 +28,8 @@ interface LowkeyLightProps {
   /**
    * Off: the fixture is dark and no light falls. Flipping to on plays the
    * switch-on (lens flickers, beam drops, floor pool blooms), then the beam
-   * breathes slowly. The header flips this when the intro completes.
+   * breathes slowly, aiming at the cursor or looking around when idle. The
+   * header flips this when the intro completes.
    */
   on?: boolean
 }
@@ -41,11 +60,100 @@ export function LowkeyLight({ className = '', size = 44, on = true }: LowkeyLigh
   // useId yields ":r0:"-style ids; strip the colons so they're valid in url(#…).
   const id = `lk${useId().replace(/[^a-zA-Z0-9]/g, '')}`
   const svg = useMemo(() => markSvg('glow', { id }), [id])
+  const rootRef = useRef<HTMLSpanElement>(null)
+  const target = useMotionValue(0)
+  const angle = useSpring(target, SPRING)
+
+  // Apply the spring to the SVG: skew the beam about the fixture, slide the
+  // pool to where the beam lands (stretched by off-axis angle, squashed by
+  // speed), and nudge the lens toward the look direction like a gimbal.
+  useEffect(() => {
+    const root = rootRef.current
+    if (!root) return
+    const beam = root.querySelector('.lk-aim-beam')
+    const pool = root.querySelector('.lk-aim-pool')
+    const lenses = root.querySelectorAll('.lk-aim-lens')
+    const apply = (deg: number) => {
+      const rad = (deg * Math.PI) / 180
+      const dx = Math.tan(rad) * DROP
+      const speed = Math.min(Math.abs(angle.getVelocity()) / 220, 1)
+      const sx = (1 / Math.cos(rad)) * (1 + speed * 0.14)
+      const sy = 1 - speed * 0.12
+      beam?.setAttribute('transform', `translate(${BEAM.cx} ${BEAM.top}) skewX(${deg}) translate(${-BEAM.cx} ${-BEAM.top})`)
+      pool?.setAttribute('transform', `translate(${BEAM.cx + dx} ${BEAM.floor}) scale(${sx} ${sy}) translate(${-BEAM.cx} ${-BEAM.floor})`)
+      lenses.forEach((l) => l.setAttribute('transform', `translate(${Math.sin(rad) * 0.7} 0)`))
+    }
+    apply(angle.get())
+    return angle.on('change', apply)
+  }, [angle, svg])
+
+  // Drive the target: follow the pointer, fall back to idle looking around.
+  useEffect(() => {
+    if (!on) {
+      target.set(0)
+      return
+    }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    let lastPointer = 0
+    let idleTimer: ReturnType<typeof setTimeout> | undefined
+    let cancelled = false
+
+    const aimAt = (x: number, y: number) => {
+      const r = rootRef.current?.getBoundingClientRect()
+      if (!r) return
+      const fx = r.left + r.width / 2
+      const fy = r.top + r.height * (BEAM.top / 32)
+      // Keep a minimum drop so a cursor level with the logo doesn't swing it flat.
+      const deg = (Math.atan2(x - fx, Math.max(y - fy, 120)) * 180) / Math.PI
+      target.set(Math.max(-MAX_AIM_DEG, Math.min(MAX_AIM_DEG, deg)))
+    }
+
+    const runIdle = async () => {
+      while (!cancelled && Date.now() - lastPointer >= IDLE_AFTER_MS) {
+        const script = IDLE_SCRIPTS[Math.floor(Math.random() * IDLE_SCRIPTS.length)]
+        for (const [deg, hold] of script) {
+          if (cancelled || Date.now() - lastPointer < IDLE_AFTER_MS) return
+          target.set(deg)
+          await new Promise((r) => (idleTimer = setTimeout(r, hold)))
+        }
+        await new Promise((r) => (idleTimer = setTimeout(r, 3000 + Math.random() * 4000)))
+      }
+    }
+
+    const scheduleIdle = () => {
+      clearTimeout(idleTimer)
+      idleTimer = setTimeout(runIdle, IDLE_AFTER_MS)
+    }
+
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return
+      lastPointer = Date.now()
+      aimAt(e.clientX, e.clientY)
+      scheduleIdle()
+    }
+    const onLeave = () => {
+      target.set(0)
+      scheduleIdle()
+    }
+
+    // Let the switch-on finish before the first look.
+    idleTimer = setTimeout(runIdle, 1800)
+    window.addEventListener('pointermove', onMove, { passive: true })
+    document.documentElement.addEventListener('pointerleave', onLeave)
+    return () => {
+      cancelled = true
+      clearTimeout(idleTimer)
+      window.removeEventListener('pointermove', onMove)
+      document.documentElement.removeEventListener('pointerleave', onLeave)
+    }
+  }, [on, target])
 
   return (
     <>
       <style href="lowkey-light" precedence="default">{STYLES}</style>
       <span
+        ref={rootRef}
         data-lk-light=""
         data-on={on ? 'true' : 'false'}
         className={`inline-block ${className}`}
