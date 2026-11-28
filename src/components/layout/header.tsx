@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { AnimatedLogo } from '@/components/ui/animated-logo'
+import { LowkeyLight } from '@/components/ui/lowkey-light'
 import { LiquidGlass } from '@/components/ui/liquid-glass'
 import { useIntroContext } from '@/context/intro-context'
 
@@ -37,7 +37,7 @@ export function Header() {
               animate={{ opacity: showLogo ? 1 : 0 }}
               transition={{ duration: 0.2, delay: isSettling ? LOGO_LEAD_S : 0 }}
             >
-              <AnimatedLogo isHovered={introComplete} />
+              <LowkeyLight on={introComplete} />
             </motion.div>
           </Link>
 

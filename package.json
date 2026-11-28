@@ -12,7 +12,8 @@
     "publish": "node scripts/publish-videos.mjs",
     "chapterize": "node scripts/chapterize.mjs",
     "enrich": "node scripts/enrich.mjs",
-    "enrich:merge": "node scripts/enrich-merge.mjs"
+    "enrich:merge": "node scripts/enrich-merge.mjs",
+    "brand": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-brand-assets.mjs"
   },
   "dependencies": {
     "@react-email/components": "^1.0.4",

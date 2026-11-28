@@ -5,12 +5,12 @@ import { ArrowRight } from 'lucide-react'
 import { Footer } from '@/components/layout/footer'
 import { VideoCard } from '@/components/video/video-card'
 import { VideoCardSkeleton } from '@/components/video/video-card-skeleton'
-import { AnimatedLogo } from '@/components/ui/animated-logo'
+import { LowkeyLight } from '@/components/ui/lowkey-light'
+import { markSvg } from '@/lib/brand-mark'
 import { MorphText } from '@/components/ui/morph-text'
 import { EmojiConfetti } from '@/components/ui/emoji-confetti'
 import { Button } from '@/components/ui/button'
 import { CompanyLink } from '@/components/ui/company-link'
-import { IntroLogo } from '@/components/intro/intro-logo'
 import {
   PlayIcon,
   PauseIcon,
@@ -93,11 +93,11 @@ export default function ComponentsPage() {
             <div className="text-center px-8">
               <p className="text-xs font-mono text-muted uppercase tracking-widest mb-8">Logomark</p>
               <div className="flex items-center justify-center gap-3 mb-8">
-                <AnimatedLogo isHovered={true} />
+                <LowkeyLight size={64} />
                 <span className="text-5xl md:text-6xl font-kanit font-bold tracking-tight">lowkey</span>
               </div>
               <p className="text-lg text-muted max-w-md mx-auto">
-                The eye represents curated perspective. It looks around and blinks to create a sense of awareness.
+                A lowkey light: one quiet downlight on the work. It switches on as the intro lands, then breathes.
               </p>
             </div>
           </div>
@@ -109,29 +109,23 @@ export default function ComponentsPage() {
               <div className="px-8 md:px-12 py-12 flex flex-col items-center text-center">
                 <p className="text-xs font-mono text-muted uppercase tracking-widest mb-6">Header</p>
                 <div className="flex items-center gap-2 mb-4">
-                  <AnimatedLogo isHovered={true} />
+                  <LowkeyLight />
                 </div>
                 <p className="text-xs text-muted">Icon + wordmark lockup</p>
               </div>
 
-              {/* Intro variant */}
+              {/* App icon variant */}
               <div className="px-8 md:px-12 py-12 flex flex-col items-center text-center">
-                <p className="text-xs font-mono text-muted uppercase tracking-widest mb-6">Intro</p>
-                <div className="mb-4">
-                  <IntroLogo size={44} loop={true} />
-                </div>
-                <p className="text-xs text-muted">Stroke trace animation</p>
+                <p className="text-xs font-mono text-muted uppercase tracking-widest mb-6">App icon</p>
+                <div className="mb-4 h-16 w-16" dangerouslySetInnerHTML={{ __html: markSvg('tile', { id: 'cmp-tile' }) }} />
+                <p className="text-xs text-muted">Apple icon, email</p>
               </div>
 
               {/* Static variant */}
               <div className="px-8 md:px-12 py-12 flex flex-col items-center text-center">
                 <p className="text-xs font-mono text-muted uppercase tracking-widest mb-6">Static</p>
                 <div className="mb-4">
-                  <svg width="44" height="44" viewBox="0 0 16 16" fill="none" className="text-foreground">
-                    <circle cx="8" cy="8" r="7" stroke="currentColor" strokeWidth="2" fill="none" />
-                    <path d="M8 4C10.0517 4 11.8618 4.52179 13.127 5.3125C14.4061 6.11201 15 7.08851 15 8C15 8.91149 14.4061 9.88799 13.127 10.6875C11.8618 11.4782 10.0517 12 8 12C5.9483 12 4.13819 11.4782 2.87305 10.6875C1.59387 9.88799 1 8.91149 1 8C1 7.08851 1.59387 6.11201 2.87305 5.3125C4.13819 4.52179 5.9483 4 8 4Z" stroke="currentColor" strokeWidth="2" fill="none" />
-                    <circle cx="8" cy="8" r="3" stroke="currentColor" strokeWidth="2" fill="none" />
-                  </svg>
+                  <div className="h-8 w-8" dangerouslySetInnerHTML={{ __html: markSvg('small', { id: 'cmp-small' }) }} />
                 </div>
                 <p className="text-xs text-muted">Favicon &amp; small contexts</p>
               </div>

@@ -1,11 +1,11 @@
-<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-<style>
-  .icon { stroke: white; }
-  @media (prefers-color-scheme: light) {
-    .icon { stroke: black; }
-  }
-</style>
-<circle cx="8" cy="8" r="7" class="icon" stroke-width="2"/>
-<path d="M8 4C10.0517 4 11.8618 4.52179 13.127 5.3125C14.4061 6.11201 15 7.08851 15 8C15 8.91149 14.4061 9.88799 13.127 10.6875C11.8618 11.4782 10.0517 12 8 12C5.9483 12 4.13819 11.4782 2.87305 10.6875C1.59387 9.88799 1 8.91149 1 8C1 7.08851 1.59387 6.11201 2.87305 5.3125C4.13819 4.52179 5.9483 4 8 4Z" class="icon" stroke-width="2"/>
-<circle cx="8" cy="8" r="3" class="icon" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" role="img" aria-label="Lowkey">
+<defs><linearGradient id="lk-sbeam" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#F3D7A8" stop-opacity=".62"/>
+  <stop offset="1" stop-color="#E2BF8C" stop-opacity=".06"/>
+</linearGradient></defs>
+<rect width="16" height="16" rx="3.5" fill="#121212"/>
+<path d="M5.4 4.9H10.6L13.2 12.6H2.8Z" fill="url(#lk-sbeam)"/>
+<ellipse cx="8" cy="12.6" rx="6" ry="1.25" fill="#FBE6C2" opacity=".82"/>
+<ellipse cx="8" cy="4.4" rx="3.9" ry="1.55" fill="#8A8580"/>
+<ellipse cx="8" cy="4.5" rx="3.15" ry="1.05" fill="#FFFBF2"/>
 </svg>

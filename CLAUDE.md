@@ -69,6 +69,11 @@ End-to-end flow for turning a source URL (x.com / YouTube / local file) into a l
 - `useFirstVisit` hook uses sessionStorage to play intro once per session
 - Children mount at `contentReady` to allow header logo animation; the intro start is gated on `mediaReady` (above-fold previews painted) with a 2.5s cap
 
+**Brand mark** (`src/lib/brand-mark.ts`):
+- The logo is a "lowkey light" (recessed downlight, warm beam, floor pool), defined once as SVG strings in three variants: `glow` (header, OG), `tile` (apple icon, email), `small` (favicon)
+- `LowkeyLight` (`src/components/ui/lowkey-light.tsx`) renders it in the header; `on` flips at intro completion and plays a CSS switch-on flicker, then a slow breathe
+- `npm run brand` regenerates `src/app/icon.{svg,png}`, `apple-icon.png`, `public/logo-{black,email}.png` and `public/og.png` (headless Chrome for the Kanit wordmark). Re-run after changing the mark
+
 **Data Layer**:
 - Static mock data in `src/data/videos.ts` and `src/data/chapters.ts` (no database)
 - Type definitions in `src/types/video.ts` with enums for VideoStyle, ProductType, Industry, etc.

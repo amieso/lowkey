@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/animated-og.gif',
+        url: '/og.png',
         width: 1200,
         height: 630,
         alt: `Lowkey - ${TAGLINE}`,
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Lowkey - The best product launch videos',
     description: DESCRIPTION,
-    images: ['/animated-og.gif'],
+    images: ['/og.png'],
   },
 }
 
