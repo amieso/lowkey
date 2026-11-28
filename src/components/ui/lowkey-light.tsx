@@ -67,11 +67,17 @@ const STYLES = `
 [data-lk-light][data-on="true"] .lk-beam{animation:lk-drop .8s .35s cubic-bezier(.23,1,.32,1) both,lk-breathe 7s 1.6s ease-in-out infinite}
 [data-lk-light][data-on="true"] .lk-pool{animation:lk-bloom .9s .6s cubic-bezier(.23,1,.32,1) both,lk-breathe 7s 1.6s ease-in-out infinite}
 [data-lk-lockup]{display:inline-flex;flex-direction:column;align-items:center}
-[data-lk-word]{display:block;font-family:var(--font-kanit),sans-serif;font-weight:700;line-height:1;letter-spacing:-.02em;
-  color:transparent;-webkit-background-clip:text;background-clip:text;background-color:#2B2825;
-  background-image:radial-gradient(ellipse calc(var(--lk-sx,1) * 62%) 150% at calc(50% + var(--lk-x,0px)) 0%,
-    rgba(250,238,220,var(--lk-i,0)) 0%, rgba(240,214,172,calc(var(--lk-i,0) * .75)) 38%, rgba(226,191,140,calc(var(--lk-i,0) * .2)) 70%, transparent 100%);
-  filter:drop-shadow(0 0 6px rgba(243,215,168,calc(var(--lk-i,0) * .22)))}
+/* Wordmark: small and almost lost in the dark; only the pool's hot spot
+   brings it out. Hard falloff from a near-white core to near-black shade, plus
+   a warm spill on the floor around it (::before) that moves with the pool. */
+[data-lk-word]{position:relative;display:block;font-family:var(--font-kanit),sans-serif;font-weight:700;line-height:1;letter-spacing:.02em;
+  color:transparent;-webkit-background-clip:text;background-clip:text;background-color:#0F0E0D;
+  background-image:radial-gradient(ellipse calc(var(--lk-sx,1) * 30%) 190% at calc(50% + var(--lk-x,0px)) 30%,
+    rgba(255,250,240,var(--lk-i,0)) 0%, rgba(255,240,214,var(--lk-i,0)) 38%, rgba(232,196,140,calc(var(--lk-i,0) * .5)) 62%, rgba(150,110,70,calc(var(--lk-i,0) * .12)) 82%, transparent 100%);
+  filter:drop-shadow(0 0 1.5px rgba(255,226,180,calc(var(--lk-i,0) * .35)))}
+[data-lk-word]::before{content:'';position:absolute;z-index:-1;left:50%;top:50%;width:220%;height:260%;pointer-events:none;
+  transform:translate(calc(-50% + var(--lk-x,0px)),-50%) scaleX(var(--lk-sx,1));
+  background:radial-gradient(ellipse 22% 20% at 50% 50%, rgba(243,212,160,calc(var(--lk-i,0) * .1)), transparent 70%)}
 @keyframes lk-flicker{0%{opacity:0}9%{opacity:.85}15%{opacity:.1}26%{opacity:1}33%{opacity:.45}44%,100%{opacity:1}}
 @keyframes lk-drop{from{opacity:0;transform:scaleY(.15)}to{opacity:1;transform:scaleY(1)}}
 @keyframes lk-bloom{from{opacity:0}to{opacity:1}}
@@ -312,7 +318,7 @@ export function LowkeyLight({ className = '', size = 44, on = true, wordmark = f
           <span
             ref={wordRef}
             data-lk-word=""
-            style={{ fontSize: size * 0.5, marginTop: -size * 0.3 }}
+            style={{ fontSize: size * 0.3, marginTop: -size * 0.24 }}
           >
             lowkey
           </span>
