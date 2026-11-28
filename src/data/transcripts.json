@@ -6942,10 +6942,6 @@
     "language": null,
     "segments": []
   },
-  "85": {
-    "language": null,
-    "segments": []
-  },
   "86": {
     "language": "en",
     "segments": [
@@ -7256,6 +7252,161 @@
         "start": 27,
         "end": 30,
         "text": "Meet your Townie at town.com"
+      }
+    ]
+  },
+  "92": {
+    "language": "en",
+    "segments": [
+      {
+        "start": 0,
+        "end": 9.9,
+        "text": "We are designing highly attractive, sporty cars."
+      },
+      {
+        "start": 9.9,
+        "end": 23.8,
+        "text": "I think Pulsar could really become the car culture brand 2.0."
+      },
+      {
+        "start": 23.8,
+        "end": 24.8,
+        "text": "I'm Philipp Römers."
+      },
+      {
+        "start": 24.8,
+        "end": 31.2,
+        "text": "I'm the global head of Pulsar Design."
+      },
+      {
+        "start": 31.2,
+        "end": 35,
+        "text": "Pulsar I would say is a role model in terms of a design-driven company."
+      },
+      {
+        "start": 35,
+        "end": 38.4,
+        "text": "We leave nothing undesigned."
+      },
+      {
+        "start": 38.4,
+        "end": 39.9,
+        "text": "It's not just the cars."
+      },
+      {
+        "start": 39.9,
+        "end": 46.8,
+        "text": "It's how they are displayed, their visual language, that all feels consistent."
+      },
+      {
+        "start": 46.8,
+        "end": 49.2,
+        "text": "We are very performance-oriented."
+      },
+      {
+        "start": 49.2,
+        "end": 56.2,
+        "text": "We are born out of a racing team, and this knowledge obviously influences our cars."
+      },
+      {
+        "start": 56.2,
+        "end": 58.7,
+        "text": "Formula 2030 means a lot."
+      },
+      {
+        "start": 58.7,
+        "end": 65.2,
+        "text": "It's the essence of our brand, our design language, technology roadmap, and our portfolio"
+      },
+      {
+        "start": 65.2,
+        "end": 68.4,
+        "text": "of the future."
+      },
+      {
+        "start": 68.4,
+        "end": 76.2,
+        "text": "It really reflects our ambition to make Pulsar more accessible."
+      },
+      {
+        "start": 76.2,
+        "end": 80.8,
+        "text": "Pulsar Formula 2030 is a compact, practical sports car."
+      },
+      {
+        "start": 80.8,
+        "end": 86.4,
+        "text": "It combines elements of the upcoming 2.0 in the front end with elements of the 7.0 at"
+      },
+      {
+        "start": 86.4,
+        "end": 87.6,
+        "text": "the rear."
+      },
+      {
+        "start": 87.6,
+        "end": 94.1,
+        "text": "And we keep, of course, our Pulsar signature dual-blade headlights."
+      },
+      {
+        "start": 94.1,
+        "end": 97.5,
+        "text": "They will remain, but they will be embedded differently."
+      },
+      {
+        "start": 97.5,
+        "end": 102.9,
+        "text": "We will combine them with our well-known aero wing from the Pulsar 3."
+      },
+      {
+        "start": 102.9,
+        "end": 108.9,
+        "text": "This gives us a very, very strong face, which has tons of character."
+      },
+      {
+        "start": 108.9,
+        "end": 114,
+        "text": "In order to express a bit more the topic of performance, we will become a bit more driver-oriented"
+      },
+      {
+        "start": 114,
+        "end": 117.8,
+        "text": "and will embed the driver better than before."
+      },
+      {
+        "start": 117.8,
+        "end": 121,
+        "text": "We kind of rebalance our screen setup in the future."
+      },
+      {
+        "start": 121,
+        "end": 126.3,
+        "text": "We do bring buttons back as well, and that, of course, comes with modern, progressive,"
+      },
+      {
+        "start": 126.3,
+        "end": 128.3,
+        "text": "and sustainable materials."
+      },
+      {
+        "start": 128.3,
+        "end": 134.3,
+        "text": "Of course, we stay progressive and characterful, but our cars will look highly attractive in"
+      },
+      {
+        "start": 134.3,
+        "end": 135.3,
+        "text": "the future."
+      },
+      {
+        "start": 135.3,
+        "end": 140.9,
+        "text": "We are aiming for a bold evolution, so you will clearly see it's the Pulsar, but in the"
+      },
+      {
+        "start": 140.9,
+        "end": 142.9,
+        "text": "same time, you will see it's the next generation."
       }
     ]
   }

@@ -627,10 +627,13 @@ const videoChapters: Record<string, Chapter[]> = {
     { id: 'c3', title: 'Meet the Dots', startTime: 20, beat: 'in-action' },
     { id: 'c4', title: 'Your Dot Is Ready', startTime: 26, beat: 'cta' },
   ],
-  '85': [ // Internet Archive — Prelinger B-Roll (15s)
-    { id: 'c1', title: 'Stardust Showroom', startTime: 0, beat: 'hook' },
-    { id: 'c2', title: 'Fording the River', startTime: 6, beat: 'in-action' },
-    { id: 'c3', title: 'Back-Seat Romance', startTime: 11, beat: 'in-action' },
+  '92': [ // Polestar — Formula 2030 (147s)
+    { id: 'c1', title: 'Car Culture 2.0', startTime: 0, beat: 'hook' },
+    { id: 'c2', title: 'Nothing Left Undesigned', startTime: 18, beat: 'proof' },
+    { id: 'c3', title: 'Essence of the Brand', startTime: 56, beat: 'solution' },
+    { id: 'c4', title: 'Polestar 2 Meets 7', startTime: 76, beat: 'in-action' },
+    { id: 'c5', title: 'Driver-First Cabin', startTime: 109, beat: 'in-action' },
+    { id: 'c6', title: 'A Bold Evolution', startTime: 128, beat: 'cta' },
   ],
   '86': [ // GodHands — launch (74s)
     { id: 'c1', title: 'Knowledge Walks Out', startTime: 0, beat: 'problem' },

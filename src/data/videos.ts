@@ -1816,28 +1816,6 @@ export const videos: Video[] = [
     publishedDate: '2026-09-29',
   },
   {
-    id: '85',
-    slug: 'prelinger-b-roll',
-    companySlug: 'internet-archive',
-    title: 'Prelinger B-Roll',
-    company: 'Internet Archive',
-    companyLogoUrl: 'https://img.logo.dev/archive.org?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark',
-    companyFounded: 1996,
-    description: 'A 15-second cut of mid-century car commercials pulled from the Prelinger Archives — Elliot Padfield\'s pitch for pointing Claude at the Internet Archive\'s free, keyless API whenever a video edit needs archival b-roll or period music, with 10,000+ public-domain films and 187,000 78rpm records to draw from.',
-    videoUrl: 'https://stream.mux.com/gVyk2ZhYn7ra01VA007CZiRozksTGRwqyyleQVtih201nY.m3u8',
-    thumbnailUrl: 'https://image.mux.com/gVyk2ZhYn7ra01VA007CZiRozksTGRwqyyleQVtih201nY/thumbnail.webp?time=5',
-    duration: 15,
-    aspectRatio: '16:9',
-    websiteUrl: 'https://archive.org/developers/',
-    twitterUrl: 'https://x.com/internetarchive',
-    sourceUrl: 'https://x.com/ElliotPadfield/status/2113393903923581149',
-    credits: [
-      { role: 'Creator', name: 'Elliot Padfield', handle: 'ElliotPadfield', url: 'https://elliotpadfield.com', bio: 'Co-founder of Influship. Shares what he knows about GTM and AI, including workflows for editing video with Claude.', contactUrl: 'https://x.com/ElliotPadfield', imageUrl: 'https://unavatar.io/x/ElliotPadfield', twitterHandle: 'ElliotPadfield' }
-    ],
-    featured: false,
-    publishedDate: '2026-10-22',
-  },
-  {
     id: '86',
     slug: 'launch',
     companySlug: 'godhands',
@@ -1964,6 +1942,29 @@ export const videos: Video[] = [
     ],
     featured: false,
     publishedDate: '2026-10-21',
+  },
+  {
+    id: '92',
+    slug: 'formula-2030',
+    companySlug: 'polestar',
+    title: 'Polestar Formula 2030',
+    company: 'Polestar',
+    companyLogoUrl: 'https://img.logo.dev/polestar.com?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark',
+    companyFounded: 2017,
+    description: 'Episode four of Polestar\'s design series goes behind the scenes of Formula 2030, a compact sports show car that previews the brand\'s next generation — the front of the new Polestar 2, the rear of the Polestar 7. Head of Design Philipp Römers walks through the sketches, clay, and a driver-focused cabin that brings physical buttons back.',
+    videoUrl: 'https://stream.mux.com/5mLCzrrRRMyAF3OYrcBK01a02E9HtYEpV77msi53LHnZE.m3u8',
+    thumbnailUrl: 'https://image.mux.com/5mLCzrrRRMyAF3OYrcBK01a02E9HtYEpV77msi53LHnZE/thumbnail.webp?time=5',
+    duration: 147,
+    aspectRatio: '16:9',
+    websiteUrl: 'https://www.polestar.com/global/news/formula-2030-next-generation-of-polestars',
+    twitterUrl: 'https://twitter.com/PolestarCars',
+    sourceUrl: 'https://x.com/avstorm/status/2120520611319730205',
+    credits: [
+      { role: 'In-house', name: 'Polestar', handle: 'PolestarCars', url: 'https://www.polestar.com', bio: 'Swedish electric performance car brand. Formula 2030 was designed in-house under Head of Design Philipp Römers.', contactUrl: 'https://x.com/PolestarCars', imageUrl: 'https://img.logo.dev/polestar.com?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark', twitterHandle: 'PolestarCars' },
+      { role: 'Creator', name: 'Andreas Storm', handle: 'avstorm', bio: 'Designer known for surfacing the best of brand and product design. Shared the behind-the-scenes film for Polestar Formula 2030.', contactUrl: 'https://x.com/avstorm', imageUrl: 'https://unavatar.io/x/avstorm', twitterHandle: 'avstorm' }
+    ],
+    featured: false,
+    publishedDate: '2026-11-11',
   },
   // INGEST_ANCHOR — scripts/ingest.mjs inserts new video drafts above this line. Keep it.
 ]

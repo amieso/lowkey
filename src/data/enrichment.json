@@ -5460,35 +5460,6 @@
     ],
     "lightDark": "dark"
   },
-  "85": {
-    "launchType": "other",
-    "styleTags": [
-      "mixed-media",
-      "live-action"
-    ],
-    "visualSummary": "A 15-second cut of faded mid-century car-commercial footage from the Prelinger Archives — a sedan materializing in a burst of sparkles, a red concept car on a showroom turntable, a Corvair cruising a coastal road and splashing through a river, and a couple laughing in the back seat as the frame fades to black. Saturated vintage film color throughout.",
-    "onScreenText": [],
-    "pacing": {
-      "cuts": 3,
-      "cutsPerMinute": 12,
-      "avgShotSeconds": 3.8
-    },
-    "audio": {
-      "hasAudio": true,
-      "hasSpeech": false,
-      "speechShare": 0,
-      "language": null,
-      "hasMusic": false
-    },
-    "palette": [
-      "#060908",
-      "#3f413e",
-      "#23211e",
-      "#62615d",
-      "#9f9697"
-    ],
-    "lightDark": "dark"
-  },
   "86": {
     "launchType": "product-launch",
     "styleTags": [
@@ -5743,5 +5714,65 @@
       "#f7f2e9"
     ],
     "lightDark": "light"
+  },
+  "92": {
+    "launchType": "product-launch",
+    "styleTags": [
+      "cinematic",
+      "talking-head",
+      "live-action",
+      "3d-render"
+    ],
+    "visualSummary": "A graded behind-the-scenes documentary cut between Philipp Römers speaking to camera on a white seamless backdrop and the Polestar design studio — blue-pen sketches, designers sculpting a full-size clay model, CAD interior reviews on a big screen, and a covered car unveiled to the team. Silhouette double-exposures, glossy renders of the silver show car in a desert landscape, and the public reveal to a packed crowd round it out before it closes on the Polestar badge.",
+    "onScreenText": [
+      {
+        "time": 1,
+        "text": "Polestar"
+      },
+      {
+        "time": 8,
+        "text": "Polestar Formula 2030"
+      },
+      {
+        "time": 18,
+        "text": "Episode 4 — A bold evolution by Design"
+      },
+      {
+        "time": 25,
+        "text": "Philipp Römers, Global Head of Design"
+      },
+      {
+        "time": 56,
+        "text": "Polestar — Formula 2030"
+      },
+      {
+        "time": 84,
+        "text": "Front inspired by upcoming Polestar 2 · Polestar 7 characteristics at rear"
+      },
+      {
+        "time": 144,
+        "text": "Polestar Formula 2030"
+      }
+    ],
+    "pacing": {
+      "cuts": 112,
+      "cutsPerMinute": 45.7,
+      "avgShotSeconds": 1.3
+    },
+    "audio": {
+      "hasAudio": true,
+      "hasSpeech": true,
+      "speechShare": 0.97,
+      "language": "en",
+      "hasMusic": true
+    },
+    "palette": [
+      "#606873",
+      "#1b1e24",
+      "#b8bcc0",
+      "#e7e8e9",
+      "#fcfcfc"
+    ],
+    "lightDark": "mixed"
   }
 }
