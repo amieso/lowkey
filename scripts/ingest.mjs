@@ -30,6 +30,7 @@ import {
   renderDraftEntry,
   appendDraftEntry,
   calculateChecksum,
+  normalizeSourceUrl,
 } from './ingest-lib.mjs'
 
 dotenv.config()
@@ -179,6 +180,11 @@ function guessFields(info, fallbackName) {
 async function ingestOne(input) {
   console.log(`\n🔗 ${input}`)
 
+  if (isUrl(input) && existingVideoKeys().sourceUrls.has(normalizeSourceUrl(input))) {
+    console.log(`  ⏭️  Already in videos.ts (source URL). Skipping.`)
+    return null
+  }
+
   let filePath
   let info = null
   try {
@@ -197,7 +203,7 @@ async function ingestOne(input) {
     const checksum = calculateChecksum(filePath)
     const { sourceUrls } = existingVideoKeys()
     const state = readState()
-    if (isUrl(input) && sourceUrls.has(input)) {
+    if (isUrl(input) && sourceUrls.has(normalizeSourceUrl(input))) {
       console.log(`  ⏭️  Already in videos.ts (source URL). Skipping.`)
       return null
     }

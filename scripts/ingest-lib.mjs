@@ -56,15 +56,29 @@ export function readVideosFile() {
 
 // Existing (companySlug/slug) paths and source URLs, for dedup. We parse the
 // generated TS as text — good enough since we only read string literal fields.
+// Strip query/hash and trailing slash so share links (?s=20, ?a=…) and
+// x.com/twitter.com variants dedupe against the stored sourceUrl.
+export function normalizeSourceUrl(url) {
+  try {
+    const u = new URL(url)
+    const host = u.hostname.replace(/^(www\.|mobile\.)/, '').replace(/^twitter\.com$/, 'x.com')
+    const keep = host === 'youtube.com' && u.searchParams.get('v') ? `?v=${u.searchParams.get('v')}` : ''
+    return `${host}${u.pathname.replace(/\/+$/, '')}${keep}`.toLowerCase()
+  } catch {
+    return url
+  }
+}
+
 export function existingVideoKeys() {
   const source = readVideosFile()
   const slugs = [...source.matchAll(/slug:\s*'([^']*)'/g)].map((m) => m[1])
   const companySlugs = [...source.matchAll(/companySlug:\s*'([^']*)'/g)].map((m) => m[1])
   const twitterUrls = [...source.matchAll(/twitterUrl:\s*'([^']*)'/g)].map((m) => m[1])
   const youtubeUrls = [...source.matchAll(/youtubeUrl:\s*'([^']*)'/g)].map((m) => m[1])
+  const sourceUrlList = [...source.matchAll(/sourceUrl:\s*'([^']*)'/g)].map((m) => m[1])
   const ids = [...source.matchAll(/\bid:\s*'([^']*)'/g)].map((m) => m[1])
   return {
-    sourceUrls: new Set([...twitterUrls, ...youtubeUrls].filter(Boolean)),
+    sourceUrls: new Set([...twitterUrls, ...youtubeUrls, ...sourceUrlList].filter(Boolean).map(normalizeSourceUrl)),
     ids,
     // (companySlug + '/' + slug) is built per-entry below; we keep raw lists too.
     slugs,

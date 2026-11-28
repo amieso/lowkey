@@ -38,7 +38,6 @@ const JUNK_RE = /transcribed by|translated by|subtitles? by|sous-titres|amara\.o
 const FORCED_NO_SPEECH = new Set([
   '38', // Spielwerk — repeated Japanese filler over music
   '84', // OpenAI Dots — music-only, hallucinated lyrics
-  '85', // Prelinger B-Roll — music-only, hallucinated song title
 ])
 
 function sanitizeSegments(segments, id) {
@@ -52,8 +51,17 @@ function sanitizeSegments(segments, id) {
 const enrichment = readJson(ENRICHMENT_JSON, {})
 const transcripts = readJson(TRANSCRIPTS_JSON, {})
 
+// Only ids still in videos.ts: a deleted video's leftover scratch dir must not
+// resurrect it, and its stale entries are pruned from the merged JSON.
+const liveIds = new Set(
+  [...fs.readFileSync(path.join(ROOT, 'src/data/videos.ts'), 'utf8').matchAll(/^\s{4}id:\s*'(\d+)'/gm)].map((m) => m[1]),
+)
+for (const store of [enrichment, transcripts]) {
+  for (const id of Object.keys(store)) if (!liveIds.has(id)) delete store[id]
+}
+
 const dirs = fs.existsSync(IN_ROOT)
-  ? fs.readdirSync(IN_ROOT).filter((d) => /^\d+$/.test(d))
+  ? fs.readdirSync(IN_ROOT).filter((d) => /^\d+$/.test(d) && liveIds.has(d))
   : []
 
 let merged = 0
