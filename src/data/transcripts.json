@@ -7413,5 +7413,35 @@
   "93": {
     "language": null,
     "segments": []
+  },
+  "94": {
+    "language": "en",
+    "segments": [
+      {
+        "start": 0,
+        "end": 5,
+        "text": "What worries me about the quantum threat is how little warning we might get."
+      },
+      {
+        "start": 6,
+        "end": 10,
+        "text": "Everything we value today depends on what we can trust tomorrow."
+      },
+      {
+        "start": 11,
+        "end": 16,
+        "text": "But what happens when the world advances faster than the systems we rely on can adapt?"
+      },
+      {
+        "start": 19,
+        "end": 23,
+        "text": "The discoveries of tomorrow should advance our world, not undermine it."
+      },
+      {
+        "start": 23,
+        "end": 29,
+        "text": "That's the future we're building for at Starknet."
+      }
+    ]
   }
 }

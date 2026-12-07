@@ -680,6 +680,11 @@ const videoChapters: Record<string, Chapter[]> = {
     { id: 'c4', title: 'Competitors, Reviews, Ads', startTime: 32, beat: 'proof' },
     { id: 'c5', title: 'One Key, 4,000 Tools', startTime: 47, beat: 'cta' },
   ],
+  '94': [ // Starknet — Starknet L1 (32s)
+    { id: 'c1', title: 'Little Warning', startTime: 0, beat: 'hook' },
+    { id: 'c2', title: 'Outpacing Our Systems', startTime: 11, beat: 'problem' },
+    { id: 'c3', title: 'Building for Tomorrow', startTime: 19, beat: 'cta' },
+  ],
 }
 
 export function getChaptersForVideo(videoId: string): Chapter[] {

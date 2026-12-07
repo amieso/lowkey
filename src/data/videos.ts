@@ -1987,6 +1987,27 @@ export const videos: Video[] = [
     featured: false,
     publishedDate: '2026-12-02',
   },
+  {
+    id: '94',
+    slug: 'l1',
+    companySlug: 'starknet',
+    title: 'Starknet L1',
+    company: 'Starknet',
+    companyLogoUrl: 'https://img.logo.dev/starknet.io?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark',
+    description: 'Starknet announces its own base layer — a post-quantum L1 built on STARK proofs and hash-based signatures, meant to hold money and real-world assets safely once quantum computers and AI can crack today\'s elliptic-curve cryptography. The teaser is a rapid-fire, word-by-word montage of coins, vaults, eyes and orbits that never shows a product, only the question of what we can trust tomorrow.',
+    videoUrl: 'https://stream.mux.com/v16ofeDOUGrb3DlV6Ap88Yfv01cdYx2MNuWSGblM34CI.m3u8',
+    thumbnailUrl: 'https://image.mux.com/v16ofeDOUGrb3DlV6Ap88Yfv01cdYx2MNuWSGblM34CI/thumbnail.webp?time=5',
+    duration: 32,
+    aspectRatio: '16:9',
+    websiteUrl: 'https://www.starknet.io/L1/',
+    twitterUrl: 'https://twitter.com/Starknet',
+    sourceUrl: 'https://x.com/Starknet/status/2128539484669256068',
+    credits: [
+      { role: 'In-house', name: 'Starknet', handle: 'Starknet', url: 'https://www.starknet.io', bio: 'Validity-rollup network built on StarkWare\'s ZK-STARK proofs, now extending into a post-quantum L1 for money and real-world assets.', contactUrl: 'https://x.com/Starknet', imageUrl: 'https://img.logo.dev/starknet.io?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark', twitterHandle: 'Starknet' }
+    ],
+    featured: false,
+    publishedDate: '2026-12-03',
+  },
   // INGEST_ANCHOR — scripts/ingest.mjs inserts new video drafts above this line. Keep it.
 ]
 

@@ -5865,5 +5865,64 @@
       "#545547"
     ],
     "lightDark": "dark"
+  },
+  "94": {
+    "launchType": "product-launch",
+    "styleTags": [
+      "cinematic",
+      "kinetic-typography",
+      "mixed-media"
+    ],
+    "visualSummary": "A dark, hyper-fast montage of circular objects — ancient stone wheels, coins from many eras, bank vaults, eyes, satellite dishes, fireworks, galaxies and the Voyager record — with the voiceover spelled out word by word in white type over each shot. It slows into a crescent Earth that morphs into the Starknet mark against a purple nebula.",
+    "onScreenText": [
+      {
+        "time": 1,
+        "text": "What worries me about the quantum threat"
+      },
+      {
+        "time": 4,
+        "text": "is how little warning we might get."
+      },
+      {
+        "time": 6,
+        "text": "Everything we value today depends on what we can trust tomorrow."
+      },
+      {
+        "time": 11,
+        "text": "But what happens when the world advances faster than the systems we rely on can adapt?"
+      },
+      {
+        "time": 19,
+        "text": "The discoveries of tomorrow should advance our world, not undermine it."
+      },
+      {
+        "time": 26,
+        "text": "That's the future we're building"
+      },
+      {
+        "time": 31,
+        "text": "STARKNET"
+      }
+    ],
+    "pacing": {
+      "cuts": 38,
+      "cutsPerMinute": 71.3,
+      "avgShotSeconds": 0.8
+    },
+    "audio": {
+      "hasAudio": true,
+      "hasSpeech": true,
+      "speechShare": 0.75,
+      "language": "en",
+      "hasMusic": true
+    },
+    "palette": [
+      "#050709",
+      "#0f0b0c",
+      "#222024",
+      "#534645",
+      "#b1b3b3"
+    ],
+    "lightDark": "dark"
   }
 }
