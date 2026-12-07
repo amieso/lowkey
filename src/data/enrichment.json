@@ -5924,5 +5924,48 @@
       "#b1b3b3"
     ],
     "lightDark": "dark"
+  },
+  "95": {
+    "launchType": "product-launch",
+    "styleTags": [
+      "screen-recording",
+      "cinematic",
+      "kinetic-typography"
+    ],
+    "visualSummary": "A shallow-focus macro shot of a terminal prompt and blinking red cursor on visible screen pixels slowly pulls back to reveal the dark Rex workspace — sidebar, panes and agent output — before cutting to black for sparse white text.",
+    "onScreenText": [
+      {
+        "time": 9,
+        "text": "~/src/api"
+      },
+      {
+        "time": 23,
+        "text": "It's time."
+      },
+      {
+        "time": 26,
+        "text": "superlogical.com/rex"
+      }
+    ],
+    "pacing": {
+      "cuts": 0,
+      "cutsPerMinute": 0,
+      "avgShotSeconds": 32
+    },
+    "audio": {
+      "hasAudio": true,
+      "hasSpeech": false,
+      "speechShare": 0,
+      "language": null,
+      "hasMusic": true
+    },
+    "palette": [
+      "#1a191a",
+      "#282829",
+      "#242325",
+      "#030303",
+      "#3b3a39"
+    ],
+    "lightDark": "dark"
   }
 }

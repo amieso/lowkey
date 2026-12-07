@@ -685,6 +685,11 @@ const videoChapters: Record<string, Chapter[]> = {
     { id: 'c2', title: 'Outpacing Our Systems', startTime: 11, beat: 'problem' },
     { id: 'c3', title: 'Building for Tomorrow', startTime: 19, beat: 'cta' },
   ],
+  '95': [ // Superlogical — Rex (32s)
+    { id: 'c1', title: 'Blinking Cursor Macro', startTime: 0, beat: 'hook' },
+    { id: 'c2', title: 'Pulling Back to Rex', startTime: 9, beat: 'in-action' },
+    { id: 'c3', title: 'It\'s Time', startTime: 21, beat: 'cta' },
+  ],
 }
 
 export function getChaptersForVideo(videoId: string): Chapter[] {

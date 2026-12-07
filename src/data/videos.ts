@@ -2008,6 +2008,28 @@ export const videos: Video[] = [
     featured: false,
     publishedDate: '2026-12-03',
   },
+  {
+    id: '95',
+    slug: 'rex',
+    companySlug: 'superlogical',
+    title: 'Rex',
+    company: 'Superlogical',
+    companyLogoUrl: 'https://img.logo.dev/superlogical.com?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark',
+    description: 'Rex is a terminal from the team behind Ghostty — built on libghostty, with sessions that live on a Rex Server so any machine feels like localhost and any device can pick up where you left off. The teaser stays almost wordless: a macro shot of a blinking cursor on screen pixels pulls back into a full workspace of panes and agents, then cuts to black with a simple "It\'s time."',
+    videoUrl: 'https://stream.mux.com/Q01xqc01Y00cCJS1yKYXZbfwqlatgozwdFOShQBQHHFMAI.m3u8',
+    thumbnailUrl: 'https://image.mux.com/Q01xqc01Y00cCJS1yKYXZbfwqlatgozwdFOShQBQHHFMAI/thumbnail.webp?time=5',
+    duration: 32,
+    aspectRatio: '16:9',
+    websiteUrl: 'https://www.superlogical.com/rex',
+    twitterUrl: 'https://twitter.com/superlogical',
+    sourceUrl: 'https://x.com/mitchellh/status/2128542537535365125',
+    credits: [
+      { role: 'In-house', name: 'Superlogical', handle: 'superlogical', url: 'https://www.superlogical.com', bio: 'The team behind Ghostty, with alumni of HashiCorp, Heroku and Vercel — now building Rex, a modern terminal and multiplexer that makes any machine feel like localhost.', contactUrl: 'https://x.com/superlogical', imageUrl: 'https://img.logo.dev/superlogical.com?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark', twitterHandle: 'superlogical' },
+      { role: 'Founder', name: 'Mitchell Hashimoto', handle: 'mitchellh', url: 'https://mitchellh.com', bio: 'Co-founder of HashiCorp and creator of the Ghostty terminal. Announced Rex\'s public release.', contactUrl: 'https://x.com/mitchellh', imageUrl: 'https://unavatar.io/x/mitchellh', twitterHandle: 'mitchellh' }
+    ],
+    featured: false,
+    publishedDate: '2026-12-03',
+  },
   // INGEST_ANCHOR — scripts/ingest.mjs inserts new video drafts above this line. Keep it.
 ]
 
