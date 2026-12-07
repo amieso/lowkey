@@ -28,7 +28,7 @@ for URL in $URLS; do
     --append-system-prompt "The owner of Lowkey, Dennis, hand-picks every video in this bookmark folder. Bookmarking it is his editorial decision that it belongs on Lowkey, including brand films, event promos, teasers and anything else that is not strictly a product launch. You must never skip, reject or second-guess a bookmarked video. Your job is to add it well." \
     "Use the add-video skill to add this X video to Lowkey, unattended: $URL
 
-Follow the full CLAUDE.md 'Adding a Video' flow: ingest, publish (re-run until 0 pending), editorial metadata, chapters, then enrichment (npm run enrich -- <id>, the model pass from scripts/README.md, npm run enrich:merge), then npm run build. Commit only the data files as 'Add {Company} {Title} video' and push to main (pull --rebase and retry if the push is rejected).
+Follow the full CLAUDE.md 'Adding a Video' flow: ingest, publish (re-run until 0 pending), editorial metadata, chapters, then enrichment (npm run enrich -- <id>, the model pass from scripts/README.md, npm run enrich:merge), then npm run build. Commit only the data files as 'Add {Company} {Title} video' (don't repeat the company name when the title already contains it, e.g. 'Add Talp launch video') and push to main (pull --rebase and retry if the push is rejected).
 
 Nobody is watching, so decide everything yourself and never ask questions. Dennis curated this bookmark, so always add it: never skip it for not looking like a product launch. Only stop without committing if it fails in a way you can't fix.
 In every case, finish by running: node scripts/watch-bookmarks.mjs mark $URL"
