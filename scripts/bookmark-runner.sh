@@ -1,0 +1,31 @@
+#!/bin/bash
+# Runs on the server from a systemd timer (see scripts/README.md, "Bookmark watcher").
+# Polls the X bookmark folder; for each new video tweet, a headless Claude Code session
+# runs the full add-video flow and pushes to main.
+#
+# The checkout is disposable: every run hard-resets it to origin/main, so never
+# keep work in it. Gitignored files (.env, token + state files) survive the reset.
+set -uo pipefail
+cd "$(dirname "$0")/.." || exit 1
+
+exec 9>/tmp/lowkey-bookmarks.lock
+flock -n 9 || { echo "$(date -Is) previous run still going"; exit 0; }
+
+git fetch --quiet origin main && git reset --quiet --hard origin/main && git clean -fdq || exit 1
+npm ci --silent --no-audit --no-fund >/dev/null 2>&1 || npm ci --no-audit --no-fund || exit 1
+
+URLS=$(node scripts/watch-bookmarks.mjs check) || exit 1
+[ -z "$URLS" ] && exit 0
+
+for URL in $URLS; do
+  echo "$(date -Is) adding $URL"
+  claude -p --dangerously-skip-permissions --model opus "Use the add-video skill to add this X video to Lowkey, unattended: $URL
+
+Follow the full CLAUDE.md 'Adding a Video' flow: ingest, publish (re-run until 0 pending), editorial metadata, chapters, then enrichment (npm run enrich -- <id>, the model pass from scripts/README.md, npm run enrich:merge), then npm run build. Commit only the data files as 'Add {Company} {Title} video' and push to main (pull --rebase and retry if the push is rejected).
+
+Nobody is watching, so decide everything yourself and never ask questions. If the tweet is not a product launch video, or it fails in a way you can't fix, stop without committing.
+In every case, finish by running: node scripts/watch-bookmarks.mjs mark $URL"
+  echo "$(date -Is) finished $URL (exit $?)"
+  git reset --quiet --hard origin/main && git clean -fdq
+  git pull --quiet --rebase origin main
+done

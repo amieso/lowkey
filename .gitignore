@@ -18,3 +18,5 @@ videoDirectory
 # Claude Code transient files
 .claude/scheduled_tasks.lock
 .env*
+/scripts/.x-oauth.json
+/scripts/.bookmarks-state.json

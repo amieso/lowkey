@@ -304,9 +304,9 @@ function selectIds(videos) {
 
 async function main() {
   try {
-    execFileSync('which', ['whisper', 'ffmpeg', 'ffprobe', 'python3'])
+    execFileSync('which', [...(process.env.OPENAI_API_KEY ? [] : ['whisper']), 'ffmpeg', 'ffprobe', 'python3'])
   } catch {
-    console.error('Needs whisper, ffmpeg, ffprobe, python3 on PATH.')
+    console.error('Needs ffmpeg, ffprobe, python3 (and whisper without OPENAI_API_KEY) on PATH.')
     process.exit(1)
   }
   const videos = parseVideos().filter((v) => v.videoUrl)

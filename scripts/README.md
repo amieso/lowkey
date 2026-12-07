@@ -89,3 +89,13 @@ npm run enrich:merge             # fold results into src/data/*.json
    `src/data/enrichment.json` + `src/data/transcripts.json` (committed).
    Accessors: `src/lib/enrichment.ts`; beat stats: `src/lib/beats.ts`;
    engagement rates: `src/lib/metrics.ts`.
+
+# Bookmark watcher
+
+A video bookmarked into the X bookmark folder named by `X_BOOKMARK_FOLDER` gets added to Lowkey automatically. X has no webhook for bookmarks, so a systemd timer on the Hetzner box (`ssh hetzner`) polls the folder every 10 minutes and runs `scripts/bookmark-runner.sh` as the `lowkey` user in `/home/lowkey/lowkey`. For each new video tweet, the runner starts a headless `claude -p` session that runs the whole add-video flow and pushes to `main`.
+
+- `scripts/watch-bookmarks.mjs` does the X side: `auth` (one-time OAuth 2.0 PKCE login, opens a browser, so run it on a Mac and `scp` `scripts/.x-oauth.json` to the server), `folders`, `check`, `mark <id|url>`, `baseline`.
+- X rotates the refresh token on every refresh, so only one machine may use `scripts/.x-oauth.json`. After copying it to the server, delete the local copy.
+- A tweet is reported once: after the agent marks it in `scripts/.bookmarks-state.json`, or once it's a `sourceUrl` in `videos.ts`. A run that crashes before marking is retried on the next tick.
+- Logs: `journalctl -u lowkey-bookmarks -n 100`. Trigger a run now: `systemctl start lowkey-bookmarks`.
+- On the server, transcription goes through OpenAI's `whisper-1` (`OPENAI_API_KEY`), so the box needs no local whisper.

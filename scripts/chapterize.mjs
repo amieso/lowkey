@@ -25,9 +25,12 @@ import { execFileSync } from 'child_process'
 import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
+import dotenv from 'dotenv'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(__dirname, '..')
+dotenv.config({ path: path.join(ROOT, '.env') })
+dotenv.config({ path: path.join(ROOT, '.env.local') })
 const VIDEOS_TS = path.join(ROOT, 'src/data/videos.ts')
 const CHAPTERS_TS = path.join(ROOT, 'src/data/chapters.ts')
 const OUT_ROOT = process.env.CHAPTERIZE_OUT || path.join(ROOT, 'uploads', 'chapterize')
@@ -88,12 +91,23 @@ function extractAudio(url, dir) {
 }
 
 function transcribe(wav, dir) {
-  // openai-whisper CLI → JSON with segment-level timestamps
-  run('whisper', [
-    wav, '--model', WHISPER_MODEL, '--output_format', 'json',
-    '--output_dir', dir, '--verbose', 'False',
-  ])
   const jsonPath = path.join(dir, 'audio.json')
+  if (process.env.OPENAI_API_KEY) {
+    // Remote whisper-1 (same as enrich.mjs), so servers don't need the local
+    // openai-whisper + torch install. curl keeps this path synchronous.
+    run('curl', [
+      '-sS', '--fail-with-body', '--retry', '2', '-o', jsonPath,
+      '-H', `Authorization: Bearer ${process.env.OPENAI_API_KEY}`,
+      '-F', `file=@${wav}`, '-F', 'model=whisper-1', '-F', 'response_format=verbose_json',
+      'https://api.openai.com/v1/audio/transcriptions',
+    ])
+  } else {
+    // openai-whisper CLI → JSON with segment-level timestamps
+    run('whisper', [
+      wav, '--model', WHISPER_MODEL, '--output_format', 'json',
+      '--output_dir', dir, '--verbose', 'False',
+    ])
+  }
   if (!fs.existsSync(jsonPath)) return null
   const data = JSON.parse(fs.readFileSync(jsonPath, 'utf8'))
   const segments = (data.segments ?? []).map((s) => ({
