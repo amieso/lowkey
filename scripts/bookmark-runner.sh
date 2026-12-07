@@ -28,7 +28,7 @@ for URL in $URLS; do
 
 Follow the full CLAUDE.md 'Adding a Video' flow: ingest, publish (re-run until 0 pending), editorial metadata, chapters, then enrichment (npm run enrich -- <id>, the model pass from scripts/README.md, npm run enrich:merge), then npm run build. Commit only the data files as 'Add {Company} {Title} video' and push to main (pull --rebase and retry if the push is rejected).
 
-Nobody is watching, so decide everything yourself and never ask questions. If the tweet is not a product launch video, or it fails in a way you can't fix, stop without committing.
+Nobody is watching, so decide everything yourself and never ask questions. Dennis curated this bookmark, so always add it: never skip it for not looking like a product launch. Only stop without committing if it fails in a way you can't fix.
 In every case, finish by running: node scripts/watch-bookmarks.mjs mark $URL"
   echo "$(date -Is) finished $URL (exit $?)"
   git reset --quiet --hard origin/main && git clean -fdq
