@@ -5774,5 +5774,96 @@
       "#fcfcfc"
     ],
     "lightDark": "mixed"
+  },
+  "93": {
+    "launchType": "feature-release",
+    "styleTags": [
+      "product-ui",
+      "motion-graphics",
+      "kinetic-typography"
+    ],
+    "visualSummary": "A dark, lime-accented motion piece: a night-side globe spins as search prompts cycle through cities, then dives into a North Sydney street map lit with hundreds of plumber pins that filters down live. It closes in on one business's researched profile — contacts, competitors, reviews, ads — before cutting to a white end card with the treg logo and a setup command.",
+    "onScreenText": [
+      {
+        "time": 1,
+        "text": "Introducing treg <> Jev"
+      },
+      {
+        "time": 3,
+        "text": "Local Business API"
+      },
+      {
+        "time": 5,
+        "text": "Find any business anywhere"
+      },
+      {
+        "time": 6,
+        "text": "Find dentists in Downtown Chicago"
+      },
+      {
+        "time": 9,
+        "text": "Find coffee shops in Central Paris"
+      },
+      {
+        "time": 10,
+        "text": "Find gyms in South Mumbai"
+      },
+      {
+        "time": 12,
+        "text": "Find plumbers in North Sydney"
+      },
+      {
+        "time": 17,
+        "text": "523 plumbers in North Sydney"
+      },
+      {
+        "time": 30,
+        "text": "Each business lead, fully researched — $0.08"
+      },
+      {
+        "time": 34,
+        "text": "14 plumbers within 3 km"
+      },
+      {
+        "time": 38,
+        "text": "86 reviews, read and sorted"
+      },
+      {
+        "time": 41,
+        "text": "3 live ads, all sent to a Facebook page"
+      },
+      {
+        "time": 49,
+        "text": "One key. 4,000+ data & tools"
+      },
+      {
+        "time": 51,
+        "text": "0% markup. Pay per call"
+      },
+      {
+        "time": 54,
+        "text": "Local Business API for agents — set up treg: treg.to/llms.txt"
+      }
+    ],
+    "pacing": {
+      "cuts": 2,
+      "cutsPerMinute": 2.1,
+      "avgShotSeconds": 19
+    },
+    "audio": {
+      "hasAudio": true,
+      "hasSpeech": false,
+      "speechShare": 0,
+      "language": null,
+      "hasMusic": true
+    },
+    "palette": [
+      "#151417",
+      "#0c0a0c",
+      "#201f20",
+      "#2c2b2a",
+      "#545547"
+    ],
+    "lightDark": "dark"
   }
 }

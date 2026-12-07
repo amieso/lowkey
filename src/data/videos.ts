@@ -1966,6 +1966,27 @@ export const videos: Video[] = [
     featured: false,
     publishedDate: '2026-11-11',
   },
+  {
+    id: '93',
+    slug: 'local-business-api',
+    companySlug: 'treg',
+    title: 'Local Business API',
+    company: 'Treg',
+    companyLogoUrl: 'https://img.logo.dev/treg.to?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark',
+    description: 'Treg\'s Local Business API lets an agent pull every local business in a city — 280M+ worldwide — filter to the ones worth calling, and research each for about $0.08: verified contacts, socials, reviews, live Google and Meta ads, and Google Maps rank. The film zooms from a spinning globe down to 523 plumbers in North Sydney, then into one fully researched lead.',
+    videoUrl: 'https://stream.mux.com/2onoIREK007JcZ000201MeB7xhJlxmFS4kaOQQkfoJO01Ffk.m3u8',
+    thumbnailUrl: 'https://image.mux.com/2onoIREK007JcZ000201MeB7xhJlxmFS4kaOQQkfoJO01Ffk/thumbnail.webp?time=5',
+    duration: 57,
+    aspectRatio: '16:9',
+    websiteUrl: 'https://treg.to/local-business',
+    twitterUrl: 'https://x.com/treg_ai',
+    sourceUrl: 'https://x.com/treg_ai/status/2128097126182010957',
+    credits: [
+      { role: 'In-house', name: 'Treg', handle: 'treg_ai', url: 'https://treg.to', bio: 'OpenRouter for agent tools and data — one MCP server and one key for 4,300+ tools across 140+ providers, billed per call at the provider\'s rate with no markup.', contactUrl: 'https://x.com/treg_ai', imageUrl: 'https://img.logo.dev/treg.to?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark', twitterHandle: 'treg_ai' }
+    ],
+    featured: false,
+    publishedDate: '2026-12-02',
+  },
   // INGEST_ANCHOR — scripts/ingest.mjs inserts new video drafts above this line. Keep it.
 ]
 

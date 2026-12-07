@@ -673,6 +673,13 @@ const videoChapters: Record<string, Chapter[]> = {
     { id: 'c2', title: 'Handling the Repeat Work', startTime: 10, beat: 'in-action' },
     { id: 'c3', title: 'When Townies Meet', startTime: 20, beat: 'in-action' },
   ],
+  '93': [ // Treg — Local Business API (57s)
+    { id: 'c1', title: 'Any Business, Anywhere', startTime: 0, beat: 'hook' },
+    { id: 'c2', title: 'Filtering Sydney Plumbers', startTime: 13, beat: 'in-action' },
+    { id: 'c3', title: 'One Lead, Fully Researched', startTime: 24, beat: 'solution' },
+    { id: 'c4', title: 'Competitors, Reviews, Ads', startTime: 32, beat: 'proof' },
+    { id: 'c5', title: 'One Key, 4,000 Tools', startTime: 47, beat: 'cta' },
+  ],
 }
 
 export function getChaptersForVideo(videoId: string): Chapter[] {
