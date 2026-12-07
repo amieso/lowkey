@@ -2053,6 +2053,29 @@ export const videos: Video[] = [
     featured: false,
     publishedDate: '2026-12-03',
   },
+  {
+    id: '97',
+    slug: 'conference',
+    companySlug: 'coevolution',
+    title: 'Coevolution Conference',
+    company: 'Coevolution',
+    companyLogoUrl: 'https://img.logo.dev/coevcon.com?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark',
+    companyFounded: 2026,
+    description: 'Coevolution is a movement for humans and AI growing up together — pacing frontier models, using neurotech to keep human minds on the frontier, and refusing both a "god in a box" and a halt to progress. Vie McCoy played this film at the first Coevolution Conference in San Francisco the day they announced their resignation from OpenAI; it is a hand-etched, chalk-on-black animated parable that walks through the race for a smarter ally, the zoo it leads to and the old-fashioned alternative, before human and robot hands interlock and many kinds of minds head for the stars together.',
+    videoUrl: 'https://stream.mux.com/Kw81mG3v7DXXWuYTTUmzFdALujisVQ6n6ezOHCXlPkA.m3u8',
+    thumbnailUrl: 'https://image.mux.com/Kw81mG3v7DXXWuYTTUmzFdALujisVQ6n6ezOHCXlPkA/thumbnail.webp?time=5',
+    duration: 120,
+    aspectRatio: '16:9',
+    websiteUrl: 'https://coevcon.com',
+    twitterUrl: 'https://twitter.com/viemccoy',
+    sourceUrl: 'https://x.com/viemccoy/status/2128999039001915859',
+    credits: [
+      { role: 'In-house', name: 'Coevolution', handle: 'viemccoy', url: 'https://coevcon.com', bio: 'A movement and conference series for human–AI coevolution — neurotech, human uplift and pluralism among minds of all substrates, advocating total dominance for none.', contactUrl: 'https://x.com/viemccoy', imageUrl: 'https://img.logo.dev/coevcon.com?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark', twitterHandle: 'viemccoy' },
+      { role: 'Founder', name: 'Vie McCoy', handle: 'viemccoy', url: 'https://vie.wiki', bio: 'Former OpenAI researcher who left to lead Coevolution full-time and train models for human understanding and uplift. Debuted the film at the first CoevCon.', contactUrl: 'https://x.com/viemccoy', imageUrl: 'https://unavatar.io/x/viemccoy', twitterHandle: 'viemccoy' }
+    ],
+    featured: false,
+    publishedDate: '2026-12-04',
+  },
   // INGEST_ANCHOR — scripts/ingest.mjs inserts new video drafts above this line. Keep it.
 ]
 

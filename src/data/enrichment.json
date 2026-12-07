@@ -6071,5 +6071,64 @@
       "#010102"
     ],
     "lightDark": "dark"
+  },
+  "97": {
+    "launchType": "other",
+    "styleTags": [
+      "animation",
+      "motion-graphics",
+      "kinetic-typography"
+    ],
+    "visualSummary": "Hand-etched, chalk-white line illustrations on pure black — a globe, a spired city, a monolith inside a snow-globe zoo held by a looming zookeeper, clockwork gears, a tsunami and viruses — narrated with serif subtitles, before human and robot hands interlock and starships rise toward a space-station ring framing a photoreal Earth.",
+    "onScreenText": [
+      {
+        "time": 2,
+        "text": "Let's try to build a future."
+      },
+      {
+        "time": 37,
+        "text": "Wait… no. That's a zoo."
+      },
+      {
+        "time": 40,
+        "text": "SPECIMEN 01"
+      },
+      {
+        "time": 70,
+        "text": "What if we didn't have to choose between being ruled by a God in a box,"
+      },
+      {
+        "time": 78,
+        "text": "What if there were another path, a middle way?"
+      },
+      {
+        "time": 85,
+        "text": "What if we were to grow together?"
+      },
+      {
+        "time": 116,
+        "text": "Coevolution Conference — December 4–6, 2026 — San Francisco"
+      }
+    ],
+    "pacing": {
+      "cuts": 0,
+      "cutsPerMinute": 0,
+      "avgShotSeconds": 120
+    },
+    "audio": {
+      "hasAudio": true,
+      "hasSpeech": true,
+      "speechShare": 0.53,
+      "language": "en",
+      "hasMusic": true
+    },
+    "palette": [
+      "#020202",
+      "#1a1a1a",
+      "#040203",
+      "#010101",
+      "#010202"
+    ],
+    "lightDark": "dark"
   }
 }

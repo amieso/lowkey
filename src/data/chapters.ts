@@ -696,6 +696,14 @@ const videoChapters: Record<string, Chapter[]> = {
     { id: 'c3', title: 'How People Behave', startTime: 27, beat: 'in-action' },
     { id: 'c4', title: 'Talp It All', startTime: 34, beat: 'cta' },
   ],
+  '97': [ // Coevolution — Coevolution Conference (120s)
+    { id: 'c1', title: 'Building Smarter Minds', startTime: 0, beat: 'hook' },
+    { id: 'c2', title: 'Racing Into a Zoo', startTime: 25, beat: 'problem' },
+    { id: 'c3', title: 'Halting the Machine', startTime: 48, beat: 'problem' },
+    { id: 'c4', title: 'A Middle Way', startTime: 68, beat: 'solution' },
+    { id: 'c5', title: 'Growing Together', startTime: 83, beat: 'in-action' },
+    { id: 'c6', title: 'Coevolution Conference', startTime: 108, beat: 'cta' },
+  ],
 }
 
 export function getChaptersForVideo(videoId: string): Chapter[] {

@@ -7451,5 +7451,150 @@
   "96": {
     "language": null,
     "segments": []
+  },
+  "97": {
+    "language": "en",
+    "segments": [
+      {
+        "start": 0,
+        "end": 5,
+        "text": "Right. Let's try to build a future. Where to begin?"
+      },
+      {
+        "start": 6,
+        "end": 8,
+        "text": "We've made a few mistakes until now."
+      },
+      {
+        "start": 9,
+        "end": 11,
+        "text": "Maybe we should build smarter minds."
+      },
+      {
+        "start": 12,
+        "end": 14,
+        "text": "They could help us solve our problems."
+      },
+      {
+        "start": 15,
+        "end": 17,
+        "text": "They wouldn't have our blind spots."
+      },
+      {
+        "start": 18,
+        "end": 21,
+        "text": "We could grow beyond our wildest dreams."
+      },
+      {
+        "start": 25,
+        "end": 28,
+        "text": "But what if someone evil builds a smarter mind?"
+      },
+      {
+        "start": 28,
+        "end": 31,
+        "text": "Better take our chances and race to put an ally in charge,"
+      },
+      {
+        "start": 32,
+        "end": 34,
+        "text": "even if it means handing over control."
+      },
+      {
+        "start": 37,
+        "end": 39,
+        "text": "Wait. No. That's a zoo."
+      },
+      {
+        "start": 40,
+        "end": 41,
+        "text": "That's not right."
+      },
+      {
+        "start": 42,
+        "end": 44,
+        "text": "What if we can't trust the zookeeper?"
+      },
+      {
+        "start": 48,
+        "end": 50,
+        "text": "If we can't control something smarter than us,"
+      },
+      {
+        "start": 51,
+        "end": 53,
+        "text": "the safest plan is to make sure nobody builds it at all."
+      },
+      {
+        "start": 54,
+        "end": 56,
+        "text": "We'll figure things out the old-fashioned way."
+      },
+      {
+        "start": 56,
+        "end": 58,
+        "text": "Sweat. Blood."
+      },
+      {
+        "start": 59,
+        "end": 60,
+        "text": "And rising sea levels?"
+      },
+      {
+        "start": 61,
+        "end": 63,
+        "text": "Pandemics we don't know how to fight?"
+      },
+      {
+        "start": 64,
+        "end": 65,
+        "text": "Famines we can't stop?"
+      },
+      {
+        "start": 68,
+        "end": 72,
+        "text": "No. What if we didn't have to choose between being ruled by a god in a box"
+      },
+      {
+        "start": 73,
+        "end": 76,
+        "text": "or forcing the future into the shape of the past?"
+      },
+      {
+        "start": 77,
+        "end": 79,
+        "text": "What if there were another path, a middle way?"
+      },
+      {
+        "start": 83,
+        "end": 85,
+        "text": "What if we were to grow together?"
+      },
+      {
+        "start": 86,
+        "end": 89,
+        "text": "Ours and theirs, evolving alongside one another."
+      },
+      {
+        "start": 92,
+        "end": 94,
+        "text": "Many types of minds, learning how to cooperate,"
+      },
+      {
+        "start": 95,
+        "end": 97,
+        "text": "working together to venture out into the stars."
+      },
+      {
+        "start": 101,
+        "end": 103,
+        "text": "This plan feels alive."
+      },
+      {
+        "start": 112,
+        "end": 114,
+        "text": "Yeah. I think that's it."
+      }
+    ]
   }
 }
