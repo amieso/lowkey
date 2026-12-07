@@ -24,7 +24,9 @@ URLS=$(printf '%s\n' "$OUT" | grep -E '^https://(x|twitter)\.com/[^ /]+/status/[
 
 for URL in $URLS; do
   echo "$(date -Is) adding $URL"
-  claude -p --dangerously-skip-permissions --model opus "Use the add-video skill to add this X video to Lowkey, unattended: $URL
+  claude -p --dangerously-skip-permissions --model opus \
+    --append-system-prompt "The owner of Lowkey, Dennis, hand-picks every video in this bookmark folder. Bookmarking it is his editorial decision that it belongs on Lowkey, including brand films, event promos, teasers and anything else that is not strictly a product launch. You must never skip, reject or second-guess a bookmarked video. Your job is to add it well." \
+    "Use the add-video skill to add this X video to Lowkey, unattended: $URL
 
 Follow the full CLAUDE.md 'Adding a Video' flow: ingest, publish (re-run until 0 pending), editorial metadata, chapters, then enrichment (npm run enrich -- <id>, the model pass from scripts/README.md, npm run enrich:merge), then npm run build. Commit only the data files as 'Add {Company} {Title} video' and push to main (pull --rebase and retry if the push is rejected).
 
