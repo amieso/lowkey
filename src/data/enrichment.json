@@ -5967,5 +5967,109 @@
       "#3b3a39"
     ],
     "lightDark": "dark"
+  },
+  "96": {
+    "launchType": "product-launch",
+    "styleTags": [
+      "cinematic",
+      "live-action",
+      "kinetic-typography",
+      "motion-graphics"
+    ],
+    "visualSummary": "Graded, film-like stock footage — a sailboat on a monitor, a lone figure in a crowd, a telescope view of a climber, a runway, spectators watching a rocket — carries word-by-word white captions, then a globe fans out into a floating wall of video tiles before resolving on the white Talp wordmark on black.",
+    "onScreenText": [
+      {
+        "time": 1,
+        "text": "you have only seen"
+      },
+      {
+        "time": 3,
+        "text": "your own reality"
+      },
+      {
+        "time": 5,
+        "text": "you made mistakes"
+      },
+      {
+        "time": 8,
+        "text": "prepared,"
+      },
+      {
+        "time": 10,
+        "text": "and hoped for the best"
+      },
+      {
+        "time": 15,
+        "text": "until today..."
+      },
+      {
+        "time": 17,
+        "text": "today you can see it all."
+      },
+      {
+        "time": 18,
+        "text": "today you can simulate it all."
+      },
+      {
+        "time": 19,
+        "text": "sail to new horizons"
+      },
+      {
+        "time": 20,
+        "text": "see challenges"
+      },
+      {
+        "time": 21,
+        "text": "take risks"
+      },
+      {
+        "time": 22,
+        "text": "try again and again"
+      },
+      {
+        "time": 23,
+        "text": "experience another reality"
+      },
+      {
+        "time": 24,
+        "text": "rather than guess how it'd be."
+      },
+      {
+        "time": 27,
+        "text": "see how people behave and what they think."
+      },
+      {
+        "time": 31,
+        "text": "now you can simulate it all."
+      },
+      {
+        "time": 32,
+        "text": "now you can talp it all."
+      },
+      {
+        "time": 35,
+        "text": "talp | We Simulate Human Intent."
+      }
+    ],
+    "pacing": {
+      "cuts": 15,
+      "cutsPerMinute": 23.7,
+      "avgShotSeconds": 2.4
+    },
+    "audio": {
+      "hasAudio": true,
+      "hasSpeech": false,
+      "speechShare": 0,
+      "language": null,
+      "hasMusic": true
+    },
+    "palette": [
+      "#020202",
+      "#a39e97",
+      "#423b37",
+      "#080605",
+      "#010102"
+    ],
+    "lightDark": "dark"
   }
 }

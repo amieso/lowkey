@@ -2030,6 +2030,29 @@ export const videos: Video[] = [
     featured: false,
     publishedDate: '2026-12-03',
   },
+  {
+    id: '96',
+    slug: 'launch',
+    companySlug: 'talp',
+    title: 'Talp',
+    company: 'Talp',
+    companyLogoUrl: 'https://img.logo.dev/talp.ai?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark',
+    companyFounded: 2026,
+    description: 'Talp is a foundation for modelling human behaviour — simulated populations, grounded in behavioural research and evaluated against reality, that let a company test a decision on its customers before it meets the market. The film is a cinematic, music-only montage of sails, crowds, telescopes and runways set to on-screen captions ("you made mistakes, prepared, and hoped for the best… until today"), before a globe fans out into a wall of lives and lands on the line "now you can talp it all."',
+    videoUrl: 'https://stream.mux.com/02wUVtc8f3udm4csejARtMQU5Zi1ipsJSufTp7Ysdd24.m3u8',
+    thumbnailUrl: 'https://image.mux.com/02wUVtc8f3udm4csejARtMQU5Zi1ipsJSufTp7Ysdd24/thumbnail.webp?time=5',
+    duration: 38,
+    aspectRatio: '16:9',
+    websiteUrl: 'https://talp.ai',
+    twitterUrl: 'https://twitter.com/trytalp',
+    sourceUrl: 'https://x.com/baranatas/status/2128534812440797200',
+    credits: [
+      { role: 'In-house', name: 'Talp', handle: 'trytalp', url: 'https://talp.ai', bio: 'Simulates human behaviour and intent for companies — calibrated populations of customers built on behavioural research and proprietary simulation models.', contactUrl: 'https://x.com/trytalp', imageUrl: 'https://img.logo.dev/talp.ai?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark', twitterHandle: 'trytalp' },
+      { role: 'Founder', name: 'Baran Ataş', handle: 'baranatas', url: 'https://x.com/baranatas', bio: 'Co-founder of Talp. Announced the company\'s launch.', contactUrl: 'https://x.com/baranatas', imageUrl: 'https://unavatar.io/x/baranatas', twitterHandle: 'baranatas' }
+    ],
+    featured: false,
+    publishedDate: '2026-12-03',
+  },
   // INGEST_ANCHOR — scripts/ingest.mjs inserts new video drafts above this line. Keep it.
 ]
 
