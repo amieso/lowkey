@@ -7596,5 +7596,60 @@
         "text": "Yeah. I think that's it."
       }
     ]
+  },
+  "98": {
+    "language": "en",
+    "segments": [
+      {
+        "start": 0,
+        "end": 4.5,
+        "text": "The future of content is not some place we're going to, but one we're already building."
+      },
+      {
+        "start": 4.5,
+        "end": 8.8,
+        "text": "Every video is a bet on a trend before the rest of the world catches it."
+      },
+      {
+        "start": 8.8,
+        "end": 11.1,
+        "text": "The future of content is faceless."
+      },
+      {
+        "start": 11.1,
+        "end": 14.9,
+        "text": "A place where you capitalize on any opportunity, any trend,"
+      },
+      {
+        "start": 14.9,
+        "end": 18.3,
+        "text": "from anywhere in the world, without ever stepping in front of the camera."
+      },
+      {
+        "start": 18.3,
+        "end": 20.2,
+        "text": "Nobody is hiring faces anymore."
+      },
+      {
+        "start": 20.2,
+        "end": 23.4,
+        "text": "They need volume, faceless, and everywhere at once."
+      },
+      {
+        "start": 23.4,
+        "end": 28,
+        "text": "And we've been running this quietly, with over 2 billion views in 12 months."
+      },
+      {
+        "start": 28,
+        "end": 30.7,
+        "text": "All AI."
+      },
+      {
+        "start": 30.7,
+        "end": 36.2,
+        "text": "The universe rewards those who see what hasn't happened yet."
+      }
+    ]
   }
 }

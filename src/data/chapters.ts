@@ -704,6 +704,12 @@ const videoChapters: Record<string, Chapter[]> = {
     { id: 'c5', title: 'Growing Together', startTime: 83, beat: 'in-action' },
     { id: 'c6', title: 'Coevolution Conference', startTime: 108, beat: 'cta' },
   ],
+  '98': [ // UNREEL — Introducing UNREEL (36s)
+    { id: 'c1', title: 'Betting on Trends', startTime: 0, beat: 'hook' },
+    { id: 'c2', title: 'The Faceless Future', startTime: 9, beat: 'solution' },
+    { id: 'c3', title: 'Two Billion Views', startTime: 24, beat: 'proof' },
+    { id: 'c4', title: 'Liftoff', startTime: 31, beat: 'cta' },
+  ],
 }
 
 export function getChaptersForVideo(videoId: string): Chapter[] {

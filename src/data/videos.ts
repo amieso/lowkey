@@ -2076,6 +2076,27 @@ export const videos: Video[] = [
     featured: false,
     publishedDate: '2026-12-04',
   },
+  {
+    id: '98',
+    slug: 'launch',
+    companySlug: 'unreel',
+    title: 'Introducing UNREEL',
+    company: 'UNREEL',
+    companyLogoUrl: 'https://unavatar.io/x/unreelclip',
+    description: 'UNREEL is a faceless creator network — a system that pays creators to post AI-generated short-form videos for brands, claiming over two billion views in its first twelve months of quiet operation. The launch film is a whiplash, speed-ramped edit of borrowed cultural imagery — sports icons, street racing, boxing, CNBC panels — cut against an editing-suite montage of DaVinci color curves before a shuttle lifts off and the UNREEL mark lands.',
+    videoUrl: 'https://stream.mux.com/Z01HnozZoGK4Zg4iwnu2W00Q6lpRDjFuoaqdtmLHD5vGY.m3u8',
+    thumbnailUrl: 'https://image.mux.com/Z01HnozZoGK4Zg4iwnu2W00Q6lpRDjFuoaqdtmLHD5vGY/thumbnail.webp?time=5',
+    duration: 36,
+    aspectRatio: '16:9',
+    websiteUrl: 'https://unreel.ai',
+    twitterUrl: 'https://twitter.com/unreelclip',
+    sourceUrl: 'https://x.com/unreelclip/status/2082874614695215306',
+    credits: [
+      { role: 'In-house', name: 'UNREEL', handle: 'unreelclip', url: 'https://unreel.ai', bio: 'A faceless creator network that pays creators to make AI and faceless short-form content for brands — "the system behind the companies that own your feed."', contactUrl: 'https://x.com/unreelclip', imageUrl: 'https://unavatar.io/x/unreelclip', twitterHandle: 'unreelclip' }
+    ],
+    featured: false,
+    publishedDate: '2026-07-30',
+  },
   // INGEST_ANCHOR — scripts/ingest.mjs inserts new video drafts above this line. Keep it.
 ]
 
