@@ -19,8 +19,8 @@ import crypto from 'crypto'
 import { execFile } from 'child_process'
 import dotenv from 'dotenv'
 
-dotenv.config()
-dotenv.config({ path: path.join(process.cwd(), '.env.local') })
+dotenv.config({ quiet: true })
+dotenv.config({ path: path.join(process.cwd(), '.env.local'), quiet: true })
 
 const API = 'https://api.x.com/2'
 const REDIRECT_URI = 'http://127.0.0.1:8787/callback'

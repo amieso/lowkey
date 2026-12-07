@@ -11,10 +11,15 @@ cd "$(dirname "$0")/.." || exit 1
 exec 9>/tmp/lowkey-bookmarks.lock
 flock -n 9 || { echo "$(date -Is) previous run still going"; exit 0; }
 
+BEFORE=$(git rev-parse HEAD:package-lock.json 2>/dev/null)
 git fetch --quiet origin main && git reset --quiet --hard origin/main && git clean -fdq || exit 1
-npm ci --silent --no-audit --no-fund >/dev/null 2>&1 || npm ci --no-audit --no-fund || exit 1
+if [ ! -d node_modules ] || [ "$BEFORE" != "$(git rev-parse HEAD:package-lock.json)" ]; then
+  npm ci --silent --no-audit --no-fund || exit 1
+fi
 
-URLS=$(node scripts/watch-bookmarks.mjs check) || exit 1
+# Only tweet URLs: a stray log line on stdout must never become a "video".
+OUT=$(node scripts/watch-bookmarks.mjs check) || exit 1
+URLS=$(printf '%s\n' "$OUT" | grep -E '^https://(x|twitter)\.com/[^ /]+/status/[0-9]+$')
 [ -z "$URLS" ] && exit 0
 
 for URL in $URLS; do
