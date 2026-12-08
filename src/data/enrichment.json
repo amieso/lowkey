@@ -6194,5 +6194,87 @@
       "#0e0f16"
     ],
     "lightDark": "dark"
+  },
+  "99": {
+    "launchType": "other",
+    "styleTags": [
+      "motion-graphics",
+      "kinetic-typography"
+    ],
+    "visualSummary": "A silent, data-journalism style film: the first half sits on clean white pages of statute text where orange highlights, connector arcs, toggles, dial charts and timelines animate each logical fault, then it flips to a dark canvas of glowing blue-green histograms, scatter plots and bar charts tracing when and where the errors entered US law.",
+    "onScreenText": [
+      {
+        "time": 1,
+        "text": "We found 393 logic faults while writing federal law in Lean."
+      },
+      {
+        "time": 8,
+        "text": "One pig drug gets two waiting times before slaughter."
+      },
+      {
+        "time": 14,
+        "text": "Medicare defines the same period twice with two end dates."
+      },
+      {
+        "time": 20,
+        "text": "Paragraph (d) applies only to a child it does not apply to."
+      },
+      {
+        "time": 26,
+        "text": "Loan Period 3 is defined by Loan Period 3."
+      },
+      {
+        "time": 32,
+        "text": "No tax year can meet the dates in paragraph (3)."
+      },
+      {
+        "time": 39,
+        "text": "Each error goes back to when it was put there"
+      },
+      {
+        "time": 46,
+        "text": "A 2014 law moved the national park laws to a new title"
+      },
+      {
+        "time": 49,
+        "text": "References still cite the old numbers"
+      },
+      {
+        "time": 52,
+        "text": "Bigger laws leave more errors"
+      },
+      {
+        "time": 56,
+        "text": "Technical correction acts add errors"
+      },
+      {
+        "time": 60,
+        "text": "Errors trace to federal rules"
+      },
+      {
+        "time": 64,
+        "text": "Logic errors are the youngest"
+      }
+    ],
+    "pacing": {
+      "cuts": 0,
+      "cutsPerMinute": 0,
+      "avgShotSeconds": 71
+    },
+    "audio": {
+      "hasAudio": false,
+      "hasSpeech": false,
+      "speechShare": 0,
+      "language": null,
+      "hasMusic": false
+    },
+    "palette": [
+      "#f9f9f9",
+      "#0c0d0f",
+      "#f7f7f7",
+      "#fbfbfb",
+      "#818182"
+    ],
+    "lightDark": "mixed"
   }
 }

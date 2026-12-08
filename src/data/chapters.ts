@@ -710,6 +710,14 @@ const videoChapters: Record<string, Chapter[]> = {
     { id: 'c3', title: 'Two Billion Views', startTime: 24, beat: 'proof' },
     { id: 'c4', title: 'Liftoff', startTime: 31, beat: 'cta' },
   ],
+  '99': [ // Lexifina — US Federal Law in Lean (71s)
+    { id: 'c1', title: '393 Logic Faults', startTime: 0, beat: 'hook' },
+    { id: 'c2', title: 'Conflicting Deadlines', startTime: 7, beat: 'problem' },
+    { id: 'c3', title: 'Self-Defeating Clauses', startTime: 19, beat: 'in-action' },
+    { id: 'c4', title: 'Tracing Each Error', startTime: 38, beat: 'proof' },
+    { id: 'c5', title: 'Bigger Laws, More Errors', startTime: 52, beat: 'proof' },
+    { id: 'c6', title: 'Agencies and Rule Age', startTime: 60, beat: 'proof' },
+  ],
 }
 
 export function getChaptersForVideo(videoId: string): Chapter[] {

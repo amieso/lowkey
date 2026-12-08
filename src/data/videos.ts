@@ -2097,6 +2097,27 @@ export const videos: Video[] = [
     featured: false,
     publishedDate: '2026-07-30',
   },
+  {
+    id: '99',
+    slug: 'federal-law-in-lean',
+    companySlug: 'lexifina',
+    title: 'US Federal Law in Lean',
+    company: 'Lexifina',
+    companyLogoUrl: 'https://img.logo.dev/lexifina.com?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark',
+    description: 'Lexifina, a legal AI platform for drafting and contract automation, formalised US federal law in the Lean theorem prover — 302,443 sections of the Constitution, US Code and CFR, linked by 1.2 million cross-references — to surface hundreds of logical errors, each traced to the law that introduced it. The silent research film walks through individual faults as annotated statute text, from conflicting deadlines to self-referential definitions and impossible dates, before pulling back to dark data visualisations of where and when the errors entered the code.',
+    videoUrl: 'https://stream.mux.com/y8WZUmo00Jf01UzqTHJuQ252m66TTXgL01l8FuGbWrQTm4.m3u8',
+    thumbnailUrl: 'https://image.mux.com/y8WZUmo00Jf01UzqTHJuQ252m66TTXgL01l8FuGbWrQTm4/thumbnail.webp?time=5',
+    duration: 71,
+    aspectRatio: '16:9',
+    websiteUrl: 'https://lexifina.com',
+    twitterUrl: 'https://twitter.com/lexifinadotcom',
+    sourceUrl: 'https://x.com/lexifinadotcom/status/2129733723381706938',
+    credits: [
+      { role: 'In-house', name: 'Lexifina', handle: 'lexifinadotcom', url: 'https://lexifina.com', bio: 'AI-native legal drafting and collaboration platform with playbook redlining, audit replay and a free public record of global law.', contactUrl: 'https://x.com/lexifinadotcom', imageUrl: 'https://img.logo.dev/lexifina.com?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark', twitterHandle: 'lexifinadotcom' }
+    ],
+    featured: false,
+    publishedDate: '2026-12-07',
+  },
   // INGEST_ANCHOR — scripts/ingest.mjs inserts new video drafts above this line. Keep it.
 ]
 
