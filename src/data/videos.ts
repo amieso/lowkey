@@ -2140,6 +2140,28 @@ export const videos: Video[] = [
     featured: false,
     publishedDate: '2026-11-12',
   },
+  {
+    id: '101',
+    slug: 'nano-banana-3',
+    companySlug: 'google-deepmind',
+    title: 'Nano Banana 3',
+    company: 'Google DeepMind',
+    companyLogoUrl: 'https://img.logo.dev/deepmind.google?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark',
+    companyFounded: 2010,
+    description: 'Google DeepMind\'s third Nano Banana image model arrives with a tactile, maker-focused film — a watercolor splits into editable layers, a coffee-stain sketch becomes a full typeface, a sticker swaps fonts on command and a soda can relabels itself in Korean. Transparent backgrounds, layer decomposition, hex color and font control and 8K upscaling are pitched as the "right tool for the job," rolling out in the Gemini app and Google AI Studio.',
+    videoUrl: 'https://stream.mux.com/jSRihBZzDJeC02npnJ2WEFVRBKNnwD82LpRyT1I00Bitc.m3u8',
+    thumbnailUrl: 'https://image.mux.com/jSRihBZzDJeC02npnJ2WEFVRBKNnwD82LpRyT1I00Bitc/thumbnail.webp?time=5',
+    duration: 90,
+    aspectRatio: '16:9',
+    websiteUrl: 'https://deepmind.google',
+    twitterUrl: 'https://twitter.com/NanoBanana',
+    sourceUrl: 'https://x.com/NanoBanana/status/2130347878157889653',
+    credits: [
+      { role: 'In-house', name: 'Google DeepMind', handle: 'GoogleDeepMind', url: 'https://deepmind.google', bio: 'Google\'s AI research lab behind the Gemini family of models, including the Nano Banana image generation and editing models.', contactUrl: 'https://x.com/GoogleDeepMind', imageUrl: 'https://img.logo.dev/deepmind.google?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark', twitterHandle: 'GoogleDeepMind' }
+    ],
+    featured: false,
+    publishedDate: '2026-12-08',
+  },
   // INGEST_ANCHOR — scripts/ingest.mjs inserts new video drafts above this line. Keep it.
 ]
 

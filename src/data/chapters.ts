@@ -725,6 +725,14 @@ const videoChapters: Record<string, Chapter[]> = {
     { id: 'c4', title: 'Clicky in Daily Life', startTime: 32, beat: 'in-action' },
     { id: 'c5', title: 'See You Next Launch', startTime: 45, beat: 'cta' },
   ],
+  '101': [ // Google DeepMind — Nano Banana 3 (90s)
+    { id: 'c1', title: 'Watercolor Into Layers', startTime: 0, beat: 'hook' },
+    { id: 'c2', title: 'Posters and Patchwork', startTime: 11, beat: 'in-action' },
+    { id: 'c3', title: 'Reworking a Product Shot', startTime: 32, beat: 'in-action' },
+    { id: 'c4', title: 'Coffee Stain Typeface', startTime: 42, beat: 'in-action' },
+    { id: 'c5', title: 'Stickers, Cans, Headphones', startTime: 55, beat: 'in-action' },
+    { id: 'c6', title: 'What Will You Build?', startTime: 80, beat: 'cta' },
+  ],
 }
 
 export function getChaptersForVideo(videoId: string): Chapter[] {

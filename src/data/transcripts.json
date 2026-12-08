@@ -7755,5 +7755,80 @@
         "text": "See ya."
       }
     ]
+  },
+  "101": {
+    "language": "en",
+    "segments": [
+      {
+        "start": 0,
+        "end": 11.3,
+        "text": "Having the right tool for the job means having ultimate control over your work."
+      },
+      {
+        "start": 11.3,
+        "end": 14.2,
+        "text": "Whatever your process might be."
+      },
+      {
+        "start": 14.2,
+        "end": 18.6,
+        "text": "Maybe you like to improvise."
+      },
+      {
+        "start": 18.6,
+        "end": 22.1,
+        "text": "Maybe you stick to the plan."
+      },
+      {
+        "start": 22.1,
+        "end": 31.7,
+        "text": "Maybe it's a good start, but the color isn't quite what you had in mind."
+      },
+      {
+        "start": 31.7,
+        "end": 42.9,
+        "text": "Maybe you got the shot, but the client has a new idea."
+      },
+      {
+        "start": 42.9,
+        "end": 52.4,
+        "text": "Oh, wait a minute."
+      },
+      {
+        "start": 52.4,
+        "end": 56.9,
+        "text": "A good creative tool should get you from A to Z."
+      },
+      {
+        "start": 56.9,
+        "end": 61.6,
+        "text": "And remove the barriers to getting the thing from your head out into the world."
+      },
+      {
+        "start": 61.6,
+        "end": 65.4,
+        "text": "Giving you the power to make whatever that thing is."
+      },
+      {
+        "start": 65.4,
+        "end": 71.1,
+        "text": "And make it pop."
+      },
+      {
+        "start": 71.1,
+        "end": 74.2,
+        "text": "Then ship it."
+      },
+      {
+        "start": 74.2,
+        "end": 79.3,
+        "text": "A good creative tool is what you make of it."
+      },
+      {
+        "start": 79.3,
+        "end": 86.6,
+        "text": "What will you build?"
+      }
+    ]
   }
 }

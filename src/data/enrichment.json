@@ -6325,5 +6325,66 @@
       "#c0c5c0"
     ],
     "lightDark": "dark"
+  },
+  "101": {
+    "launchType": "model-release",
+    "styleTags": [
+      "live-action",
+      "cinematic",
+      "screen-recording",
+      "product-ui",
+      "mixed-media"
+    ],
+    "visualSummary": "Warmly graded, shallow-focus maker footage — watercolor brushes, tailors' tables, a coffee-stained sketch, keyboards — cuts rhythmically into clean light and dark product UI where images split into layers, fonts swap, labels translate and renders resolve, ending on a minimal white 'Ready to work' card.",
+    "onScreenText": [
+      {
+        "time": 12,
+        "text": "RUN WITH IT"
+      },
+      {
+        "time": 35,
+        "text": "Hey, can we get another view for socials?"
+      },
+      {
+        "time": 51,
+        "text": "Take this sketch and build a full typography system."
+      },
+      {
+        "time": 55,
+        "text": "a flag on transparent that reads: final_FINAL_v2.jpeg"
+      },
+      {
+        "time": 68,
+        "text": "Change the text on the can to Korean."
+      },
+      {
+        "time": 81,
+        "text": "Generate"
+      },
+      {
+        "time": 87,
+        "text": "Ready to work with Nano Banana 3"
+      }
+    ],
+    "pacing": {
+      "cuts": 61,
+      "cutsPerMinute": 40.7,
+      "avgShotSeconds": 1.5
+    },
+    "audio": {
+      "hasAudio": true,
+      "hasSpeech": true,
+      "speechShare": 0.96,
+      "language": "en",
+      "hasMusic": true
+    },
+    "palette": [
+      "#5a3930",
+      "#211e1f",
+      "#95807a",
+      "#c8c4c2",
+      "#f6f4f3"
+    ],
+    "lightDark": "mixed"
   }
 }
