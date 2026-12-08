@@ -718,6 +718,13 @@ const videoChapters: Record<string, Chapter[]> = {
     { id: 'c5', title: 'Bigger Laws, More Errors', startTime: 52, beat: 'proof' },
     { id: 'c6', title: 'Agencies and Rule Age', startTime: 60, beat: 'proof' },
   ],
+  '100': [ // HeyClicky — $1M ARR (61s)
+    { id: 'c1', title: 'Hitting $1M ARR', startTime: 0, beat: 'hook' },
+    { id: 'c2', title: 'Thanking Every Supporter', startTime: 11, beat: 'proof' },
+    { id: 'c3', title: 'Small Number, Massive Deal', startTime: 23, beat: 'proof' },
+    { id: 'c4', title: 'Clicky in Daily Life', startTime: 32, beat: 'in-action' },
+    { id: 'c5', title: 'See You Next Launch', startTime: 45, beat: 'cta' },
+  ],
 }
 
 export function getChaptersForVideo(videoId: string): Chapter[] {

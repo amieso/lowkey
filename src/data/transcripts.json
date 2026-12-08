@@ -7655,5 +7655,105 @@
   "99": {
     "language": null,
     "segments": []
+  },
+  "100": {
+    "language": "en",
+    "segments": [
+      {
+        "start": 0,
+        "end": 8,
+        "text": "Hey, so, we just hit one million dollars in ARR."
+      },
+      {
+        "start": 8,
+        "end": 11.4,
+        "text": "I just want to say one thing."
+      },
+      {
+        "start": 11.4,
+        "end": 12.4,
+        "text": "Thank you."
+      },
+      {
+        "start": 12.4,
+        "end": 15.8,
+        "text": "Thanks for supporting us by hitting like on a demo that we've posted before."
+      },
+      {
+        "start": 15.8,
+        "end": 18.4,
+        "text": "Thank you for sending one of our videos to a friend."
+      },
+      {
+        "start": 18.4,
+        "end": 21,
+        "text": "Thank you for reporting the tiniest little bugs to us."
+      },
+      {
+        "start": 21,
+        "end": 22.7,
+        "text": "Just thank you for giving us a shot."
+      },
+      {
+        "start": 22.7,
+        "end": 26.6,
+        "text": "In a world where companies are IPOing for like one trillion dollars, it may not seem"
+      },
+      {
+        "start": 26.6,
+        "end": 29.8,
+        "text": "like a big deal that we're making a million dollars a year."
+      },
+      {
+        "start": 29.8,
+        "end": 31.8,
+        "text": "But to us, this is a massive deal."
+      },
+      {
+        "start": 31.8,
+        "end": 35.5,
+        "text": "Thousands of you are using HeyClicky every single day to do something like start your"
+      },
+      {
+        "start": 35.5,
+        "end": 39.5,
+        "text": "first business, learn something new, or just have a buddy to brainstorm with."
+      },
+      {
+        "start": 39.5,
+        "end": 43.9,
+        "text": "We have a really long way to go, but I'm so proud that we've made it this far to even"
+      },
+      {
+        "start": 43.9,
+        "end": 44.9,
+        "text": "begin with."
+      },
+      {
+        "start": 44.9,
+        "end": 48.2,
+        "text": "We're working on lots of cool new stuff that I cannot wait to show you."
+      },
+      {
+        "start": 48.2,
+        "end": 52,
+        "text": "So, thank you again from everybody who hit retweet on one of our posts all the way down"
+      },
+      {
+        "start": 52,
+        "end": 53.3,
+        "text": "to becoming a customer."
+      },
+      {
+        "start": 53.3,
+        "end": 56.7,
+        "text": "We appreciate you, and we'll see you at the next launch."
+      },
+      {
+        "start": 56.7,
+        "end": 57.2,
+        "text": "See ya."
+      }
+    ]
   }
 }

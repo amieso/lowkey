@@ -6276,5 +6276,54 @@
       "#818182"
     ],
     "lightDark": "mixed"
+  },
+  "100": {
+    "launchType": "funding",
+    "styleTags": [
+      "talking-head",
+      "cinematic",
+      "screen-recording",
+      "kinetic-typography",
+      "mixed-media"
+    ],
+    "visualSummary": "Founder Farza addresses camera in a California cap against a wall of film posters, with bold white supertitles ($1M ARR, THANK YOU) punctuating his lines, intercut with a warm, film-grained montage of old demo clips on CRT-style screens, bug reports, users and the team out in San Francisco — closing on a pinned-up revenue chart under the Clicky cursor mark.",
+    "onScreenText": [
+      {
+        "time": 6,
+        "text": "$1M ARR"
+      },
+      {
+        "time": 11,
+        "text": "THANK YOU"
+      },
+      {
+        "time": 26,
+        "text": "heyclicky.com"
+      },
+      {
+        "time": 44,
+        "text": "heyclicky.com"
+      }
+    ],
+    "pacing": {
+      "cuts": 49,
+      "cutsPerMinute": 48.2,
+      "avgShotSeconds": 1.2
+    },
+    "audio": {
+      "hasAudio": true,
+      "hasSpeech": true,
+      "speechShare": 0.94,
+      "language": "en",
+      "hasMusic": true
+    },
+    "palette": [
+      "#625550",
+      "#87938e",
+      "#341d1b",
+      "#8bbec5",
+      "#c0c5c0"
+    ],
+    "lightDark": "dark"
   }
 }

@@ -2118,6 +2118,28 @@ export const videos: Video[] = [
     featured: false,
     publishedDate: '2026-12-07',
   },
+  {
+    id: '100',
+    slug: '1m-arr',
+    companySlug: 'heyclicky',
+    title: '$1M ARR',
+    company: 'HeyClicky',
+    companyLogoUrl: 'https://img.logo.dev/heyclicky.com?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark',
+    companyFounded: 2026,
+    description: 'HeyClicky, the voice-driven Mac assistant that lives next to your cursor, marks hitting $1M in annual recurring revenue with a thank-you film rather than a feature drop. Founder Farza speaks to camera between a warm, film-grain montage of past demos, bug reports, users building with Clicky and the team at work — ending on a pinned-up revenue chart and a promise of the next launch.',
+    videoUrl: 'https://stream.mux.com/iqH01Lw1BESnVuUT7F9k4zkuatjz1We8BMb3102cySGhY.m3u8',
+    thumbnailUrl: 'https://image.mux.com/iqH01Lw1BESnVuUT7F9k4zkuatjz1We8BMb3102cySGhY/thumbnail.webp?time=5',
+    duration: 61,
+    aspectRatio: '16:9',
+    websiteUrl: 'https://heyclicky.com',
+    twitterUrl: 'https://twitter.com/heyclicky',
+    sourceUrl: 'https://x.com/heyclicky/status/2121023548731142460',
+    credits: [
+      { role: 'In-house', name: 'HeyClicky', handle: 'heyclicky', url: 'https://heyclicky.com', bio: 'Y Combinator-backed Mac app from Farza Majeed — an AI buddy beside your cursor that sees your screen, talks back and spawns agents to get work done.', contactUrl: 'https://x.com/heyclicky', imageUrl: 'https://img.logo.dev/heyclicky.com?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark', twitterHandle: 'heyclicky' }
+    ],
+    featured: false,
+    publishedDate: '2026-11-12',
+  },
   // INGEST_ANCHOR — scripts/ingest.mjs inserts new video drafts above this line. Keep it.
 ]
 
