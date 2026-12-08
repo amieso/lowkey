@@ -2162,6 +2162,28 @@ export const videos: Video[] = [
     featured: false,
     publishedDate: '2026-12-08',
   },
+  {
+    id: '102',
+    slug: 'launch',
+    companySlug: 'foil',
+    title: 'Meet Foil',
+    company: 'Foil',
+    companyLogoUrl: 'https://img.logo.dev/usefoil.com?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark',
+    companyFounded: 2026,
+    description: 'Foil, the bot-detection startup co-founded with advisor Nikita Bier, debuts with a cinematic manifesto about the internet\'s third kind of user — AI agents acting on a person\'s behalf. It opens on an agent getting blocked mid flight booking, then splits Foil into two sides: detection that tells humans, bots and agents apart (claiming 2.3× more agents caught), and a stealth agent browser that lets trusted agents through without interruption.',
+    videoUrl: 'https://stream.mux.com/4SitZTeylCu1JjUSKAahBGO3FGV9J38GH601DvMgdjQ8.m3u8',
+    thumbnailUrl: 'https://image.mux.com/4SitZTeylCu1JjUSKAahBGO3FGV9J38GH601DvMgdjQ8/thumbnail.webp?time=5',
+    duration: 75,
+    aspectRatio: '16:9',
+    websiteUrl: 'https://usefoil.com',
+    twitterUrl: 'https://twitter.com/foil',
+    sourceUrl: 'https://x.com/nikitabier/status/2130385992041599239',
+    credits: [
+      { role: 'In-house', name: 'Foil', handle: 'foil', url: 'https://usefoil.com', bio: 'San Francisco startup building trust and detection for the post-human web — bot detection for fintechs and a stealth browser for trusted AI agents.', contactUrl: 'https://x.com/foil', imageUrl: 'https://img.logo.dev/usefoil.com?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark', twitterHandle: 'foil' }
+    ],
+    featured: false,
+    publishedDate: '2026-12-08',
+  },
   // INGEST_ANCHOR — scripts/ingest.mjs inserts new video drafts above this line. Keep it.
 ]
 

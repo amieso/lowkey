@@ -733,6 +733,14 @@ const videoChapters: Record<string, Chapter[]> = {
     { id: 'c5', title: 'Stickers, Cans, Headphones', startTime: 55, beat: 'in-action' },
     { id: 'c6', title: 'What Will You Build?', startTime: 80, beat: 'cta' },
   ],
+  '102': [ // Foil — Meet Foil (75s)
+    { id: 'c1', title: 'Agent Blocked Mid-Booking', startTime: 0, beat: 'hook' },
+    { id: 'c2', title: 'A Third Kind of User', startTime: 10, beat: 'problem' },
+    { id: 'c3', title: 'Defenses Built to Block', startTime: 22, beat: 'problem' },
+    { id: 'c4', title: 'Enter Foil', startTime: 33, beat: 'solution' },
+    { id: 'c5', title: 'Telling Agents Apart', startTime: 46, beat: 'proof' },
+    { id: 'c6', title: 'Trusted Agents Through', startTime: 56, beat: 'cta' },
+  ],
 }
 
 export function getChaptersForVideo(videoId: string): Chapter[] {

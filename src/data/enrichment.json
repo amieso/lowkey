@@ -6386,5 +6386,126 @@
       "#f6f4f3"
     ],
     "lightDark": "mixed"
+  },
+  "102": {
+    "launchType": "product-launch",
+    "styleTags": [
+      "cinematic",
+      "live-action",
+      "kinetic-typography",
+      "product-ui",
+      "mixed-media"
+    ],
+    "visualSummary": "A moody, teal-and-amber graded film that cuts between a young man texting an AI agent on a dark couch, a grid of frustrated people, retro CRT and Internet Explorer archive footage, and night-time car-park barriers, with white kinetic captions over every shot. Glimpses of chat bubbles, red ERR_BLOCKED console logs and a geolocation trace stand in for product UI before a chrome ribbon resolves into the blue Foil logo and a closing in-flight scene of checked-off bookings marked 'Verified by Foil'.",
+    "onScreenText": [
+      {
+        "time": 1,
+        "text": "can you book me a flight to JFK"
+      },
+      {
+        "time": 4,
+        "text": "the airline blocked me"
+      },
+      {
+        "time": 11,
+        "text": "For 30 years"
+      },
+      {
+        "time": 12,
+        "text": "The Internet had two kinds of users"
+      },
+      {
+        "time": 16,
+        "text": "Now there's a third"
+      },
+      {
+        "time": 19,
+        "text": "each one agents acting for a person who authorized it"
+      },
+      {
+        "time": 21,
+        "text": "But the Internet's fraud defenses were built for a world"
+      },
+      {
+        "time": 25,
+        "text": "humans were the intended users"
+      },
+      {
+        "time": 27,
+        "text": "and everything else was a threat"
+      },
+      {
+        "time": 28,
+        "text": "So agents are blocked"
+      },
+      {
+        "time": 31,
+        "text": "and every blocked agent is a customer turned away"
+      },
+      {
+        "time": 35,
+        "text": "Foil"
+      },
+      {
+        "time": 40,
+        "text": "without making it less safe for humans"
+      },
+      {
+        "time": 42,
+        "text": "We help agents get"
+      },
+      {
+        "time": 46,
+        "text": "For businesses"
+      },
+      {
+        "time": 47,
+        "text": "we tell humans, bots and agents apart"
+      },
+      {
+        "time": 53,
+        "text": "2.3x more agents detected"
+      },
+      {
+        "time": 56,
+        "text": "For trusted agents we build the tools to get through"
+      },
+      {
+        "time": 60,
+        "text": "without interruption"
+      },
+      {
+        "time": 64,
+        "text": "Hotel booked · 2 nights"
+      },
+      {
+        "time": 66,
+        "text": "Verified by Foil"
+      },
+      {
+        "time": 70,
+        "text": "usefoil.com"
+      }
+    ],
+    "pacing": {
+      "cuts": 26,
+      "cutsPerMinute": 20.8,
+      "avgShotSeconds": 2.8
+    },
+    "audio": {
+      "hasAudio": true,
+      "hasSpeech": true,
+      "speechShare": 0.88,
+      "language": "en",
+      "hasMusic": true
+    },
+    "palette": [
+      "#242829",
+      "#020203",
+      "#0e0e11",
+      "#657477",
+      "#000206"
+    ],
+    "lightDark": "dark"
   }
 }

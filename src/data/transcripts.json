@@ -7830,5 +7830,80 @@
         "text": "What will you build?"
       }
     ]
+  },
+  "102": {
+    "language": "en",
+    "segments": [
+      {
+        "start": 0,
+        "end": 15.9,
+        "text": "For 30 years, the internet had two kinds of users, humans and bots."
+      },
+      {
+        "start": 15.9,
+        "end": 21.3,
+        "text": "Now there's a third, agents, each one acting for a person who authorized it."
+      },
+      {
+        "start": 21.3,
+        "end": 25,
+        "text": "But the internet's fraud defenses were built for a world where humans were the intended"
+      },
+      {
+        "start": 25,
+        "end": 27.9,
+        "text": "users, and everything else was a threat."
+      },
+      {
+        "start": 27.9,
+        "end": 33.9,
+        "text": "So agents are blocked by default, and every blocked agent is a customer turned away."
+      },
+      {
+        "start": 33.9,
+        "end": 36.3,
+        "text": "That's why we built FOIL."
+      },
+      {
+        "start": 36.3,
+        "end": 41.5,
+        "text": "FOIL makes the internet more accessible to agents without making it less safe for humans."
+      },
+      {
+        "start": 41.5,
+        "end": 44,
+        "text": "We help agents get past bot detention."
+      },
+      {
+        "start": 44,
+        "end": 46.3,
+        "text": "We also help websites catch them."
+      },
+      {
+        "start": 46.3,
+        "end": 51.5,
+        "text": "For businesses, we tell humans, bots, and agents apart and decide which ones to trust."
+      },
+      {
+        "start": 51.5,
+        "end": 56.2,
+        "text": "We find 2.3 times as many agents as the next highest performing systems."
+      },
+      {
+        "start": 56.2,
+        "end": 60.2,
+        "text": "For trusted agents, we build the tools to get through without interruption."
+      },
+      {
+        "start": 60.2,
+        "end": 63.8,
+        "text": "The internet spent 30 years learning to keep bots out."
+      },
+      {
+        "start": 63.8,
+        "end": 66,
+        "text": "We're teaching it to let the right agents in."
+      }
+    ]
   }
 }
