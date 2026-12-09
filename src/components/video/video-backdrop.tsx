@@ -26,6 +26,7 @@ export function VideoBackdrop({ show, onClose }: { show: boolean; onClose: () =>
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
           onClick={onClose}
+          data-video-solo-keep=""
           // No backdrop-blur: a viewport-sized blur gets recomposited on every
           // frame the expanded video paints above it (GPU-heavy, worse at 2x
           // DPR). The fill is dense enough that the unblurred page behind

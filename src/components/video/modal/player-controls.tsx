@@ -13,6 +13,10 @@ import { SkipButton } from './skip-button'
 import { VolumeSlider } from './volume-slider'
 import { QualityLevel } from './video-player'
 import { useVideoTime } from '@/hooks/use-video-time'
+import { VideoAnimationsActive } from '@/hooks/use-video-linked-animation'
+
+const HIDE_FADE_MS = 300
+const IDLE_MS = 1500
 
 interface PlayerControlsProps {
   videoRef: React.RefObject<HTMLVideoElement | null>
@@ -86,59 +90,87 @@ export function PlayerControls({
   const handleSeekEnd = useCallback(() => setIsSeeking(false), [])
 
   // Cursor-idle tracking: after 1.5s without mouse movement over the player
-  // (or after the cursor leaves it), the chapter timeline shrinks to a thin
-  // bar. Any movement grows it back. Never shrink mid-drag or while the
-  // cursor rests directly on the chapter timeline.
+  // (or after the cursor leaves it), the controls get out of the way. While
+  // playing they hide completely (with the cursor); while paused the chapter
+  // timeline shrinks to a thin bar. Any movement brings them back. Never while
+  // dragging or while the cursor rests on the controls.
+  //
+  // Hiding fully during playback is also the biggest performance lever: with
+  // nothing drawn over the video, Chrome can hand its frames straight to the
+  // display (a hardware overlay on macOS) instead of compositing the controls
+  // over every frame.
   const [cursorIdle, setCursorIdle] = useState(false)
-  const idleTimerRef = useRef<number | null>(null)
-  const seekAreaRef = useRef<HTMLDivElement>(null)
-  const hoveringControlsRef = useRef(false)
+  const controlsRef = useRef<HTMLDivElement>(null)
   const isSeekingRef = useRef(false)
   isSeekingRef.current = isSeeking
 
   useEffect(() => {
-    const el = containerRef?.current
-    if (!el) return
+    let timer: number | null = null
+    // Where the pointer last was. Resting on any player control (marked
+    // data-idle-pin) keeps everything shown: a still cursor stops producing
+    // events, so the timer would otherwise hide the control under it.
+    let lastTarget: Element | null = null
 
     const arm = () => {
-      if (idleTimerRef.current !== null) window.clearTimeout(idleTimerRef.current)
-      idleTimerRef.current = window.setTimeout(() => {
-        if (!hoveringControlsRef.current && !isSeekingRef.current) {
-          setCursorIdle(true)
-        }
-      }, 1500)
+      if (timer !== null) window.clearTimeout(timer)
+      timer = window.setTimeout(() => {
+        if (isSeekingRef.current || lastTarget?.closest('[data-idle-pin]')) return
+        setCursorIdle(true)
+      }, IDLE_MS)
     }
-    const wake = () => {
+    // Any movement anywhere wakes the controls, not only over the video: the
+    // title row and close button sit outside the frame.
+    const wake = (event: Event) => {
+      if (event.target instanceof Element) lastTarget = event.target
       setCursorIdle(false)
       arm()
     }
-    // Resting ON the timeline pins it open (mousemove alone can't — a still
-    // cursor stops producing events, and the idle timer would collapse it
-    // out from under the pointer).
-    const seekEl = seekAreaRef.current
-    const seekEnter = () => {
-      hoveringControlsRef.current = true
-      setCursorIdle(false)
-    }
-    const seekLeave = () => {
-      hoveringControlsRef.current = false
+    const leave = () => {
+      lastTarget = null
       arm()
     }
 
-    el.addEventListener('mousemove', wake)
-    el.addEventListener('mouseleave', arm)
-    seekEl?.addEventListener('mouseenter', seekEnter)
-    seekEl?.addEventListener('mouseleave', seekLeave)
+    window.addEventListener('mousemove', wake, { passive: true })
+    window.addEventListener('pointerdown', wake, { passive: true })
+    window.addEventListener('keydown', wake)
+    document.documentElement.addEventListener('mouseleave', leave)
     arm()
 
     return () => {
-      el.removeEventListener('mousemove', wake)
-      el.removeEventListener('mouseleave', arm)
-      seekEl?.removeEventListener('mouseenter', seekEnter)
-      seekEl?.removeEventListener('mouseleave', seekLeave)
-      if (idleTimerRef.current !== null) window.clearTimeout(idleTimerRef.current)
+      window.removeEventListener('mousemove', wake)
+      window.removeEventListener('pointerdown', wake)
+      window.removeEventListener('keydown', wake)
+      document.documentElement.removeEventListener('mouseleave', leave)
+      if (timer !== null) window.clearTimeout(timer)
     }
-  }, [containerRef])
+  }, [])
+
+  const hidden = cursorIdle && isPlaying
+
+  // Stop the progress animations once the fade-out has finished (they'd tick
+  // on the main thread while hidden), and restart them the moment we show.
+  const [animationsActive, setAnimationsActive] = useState(true)
+  useEffect(() => {
+    if (!hidden) {
+      setAnimationsActive(true)
+      return
+    }
+    const timer = window.setTimeout(() => setAnimationsActive(false), HIDE_FADE_MS + 50)
+    return () => window.clearTimeout(timer)
+  }, [hidden])
+
+  // Hide the cursor with the controls, like any video player. The same
+  // attribute fades the title row above the frame (a CSS sibling rule in
+  // globals.css), whose glass buttons would otherwise overlap the video.
+  useEffect(() => {
+    const el = containerRef?.current
+    if (!el) return
+    if (hidden) el.dataset.controlsHidden = ''
+    else delete el.dataset.controlsHidden
+    return () => {
+      delete el.dataset.controlsHidden
+    }
+  }, [hidden, containerRef])
 
   const handleSpeedChange = useCallback((speed: number) => {
     const video = videoRef.current
@@ -152,27 +184,36 @@ export function PlayerControls({
     // z-40 keeps the controls above the click-to-toggle overlay (z-30 in
     // video-card), which only excludes the bottom 80px — the fullscreen
     // chapter timeline is taller than that
-    <div className="absolute bottom-0 left-0 right-0 z-40">
+    <div
+      ref={controlsRef}
+      data-idle-pin=""
+      className={`absolute bottom-0 left-0 right-0 z-40 transition-[opacity,visibility] duration-[var(--fade)] ${
+        hidden ? 'invisible opacity-0' : 'visible opacity-100'
+      }`}
+      style={{ '--fade': `${HIDE_FADE_MS}ms` } as React.CSSProperties}
+    >
       {/* Dark overlay for contrast. Deliberately no backdrop-blur here: it sits
           on the playing video, so the blur re-renders on every video frame. */}
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent pointer-events-none" />
 
+      <VideoAnimationsActive.Provider value={animationsActive || !hidden}>
       {/* Seek bar: labeled chapter timeline when chapters exist, thin segmented bar otherwise */}
-      <div ref={seekAreaRef} className="relative px-4 pt-8">
+      <div className="relative px-4 pt-8">
         {chapters.length > 0 ? (
           <ChapterTimeline
             chapters={chapters}
             currentTime={currentTime}
+            videoRef={videoRef}
             duration={duration}
             onSeek={handleSeek}
             onSeekStart={handleSeekStart}
             onSeekEnd={handleSeekEnd}
-            compact={cursorIdle}
+            compact={cursorIdle && !isPlaying}
           />
         ) : (
           <SegmentedSeekBar
             chapters={chapters}
-            currentTime={currentTime}
+            videoRef={videoRef}
             duration={duration}
             onSeek={handleSeek}
             onSeekStart={handleSeekStart}
@@ -180,6 +221,8 @@ export function PlayerControls({
           />
         )}
       </div>
+
+      </VideoAnimationsActive.Provider>
 
       {/* Controls row - 3 column layout */}
       <div className="relative flex items-center justify-between px-4 pt-2 pb-5">

@@ -2,10 +2,12 @@
 
 import { useCallback, useRef, useState } from 'react'
 import { Chapter } from '@/types/video'
+import { useVideoLinkedAnimation, fillKeyframes, playheadKeyframes } from '@/hooks/use-video-linked-animation'
 
 interface MobileScrubBarProps {
   chapters: Chapter[]
-  currentTime: number
+  /** Drives the fill and thumb on the compositor, frame-accurate. */
+  videoRef: React.RefObject<HTMLVideoElement | null>
   duration: number
   onSeek: (time: number) => void
   onSeekStart: () => void
@@ -23,13 +25,17 @@ interface MobileScrubBarProps {
  */
 export function MobileScrubBar({
   chapters,
-  currentTime,
+  videoRef,
   duration,
   onSeek,
   onSeekStart,
   onSeekEnd,
 }: MobileScrubBarProps) {
   const trackRef = useRef<HTMLDivElement>(null)
+  const fillRef = useRef<HTMLDivElement>(null)
+  const thumbRef = useRef<HTMLDivElement>(null)
+  useVideoLinkedAnimation(fillRef, videoRef, fillKeyframes(0, duration, duration), duration)
+  useVideoLinkedAnimation(thumbRef, videoRef, playheadKeyframes(0, duration, duration), duration)
   const [isScrubbing, setIsScrubbing] = useState(false)
 
   const seekToX = useCallback((clientX: number) => {
@@ -60,8 +66,6 @@ export function MobileScrubBar({
     onSeekEnd()
   }, [isScrubbing, onSeekEnd])
 
-  const progress = duration > 0 ? Math.min(1, currentTime / duration) : 0
-
   return (
     <div
       className="relative flex h-6 cursor-pointer touch-none items-center"
@@ -76,10 +80,9 @@ export function MobileScrubBar({
           isScrubbing ? 'h-1.5' : 'h-1'
         }`}
       >
-        <div
-          className="absolute inset-y-0 left-0 rounded-full bg-white"
-          style={{ width: `${progress * 100}%` }}
-        />
+        <div className="absolute inset-0 overflow-hidden rounded-full">
+          <div ref={fillRef} className="h-full w-full bg-white will-change-transform" />
+        </div>
 
         {/* Chapter boundaries — skip index 0, which sits under the left cap */}
         {duration > 0 && chapters.slice(1).map((chapter) => (
@@ -91,12 +94,13 @@ export function MobileScrubBar({
           />
         ))}
 
-        <div
-          className={`absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow transition-all duration-150 ${
-            isScrubbing ? 'h-3.5 w-3.5' : 'h-2.5 w-2.5'
-          }`}
-          style={{ left: `${progress * 100}%` }}
-        />
+        <div ref={thumbRef} className="pointer-events-none absolute inset-0 will-change-transform">
+          <div
+            className={`absolute left-0 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow transition-all duration-150 ${
+              isScrubbing ? 'h-3.5 w-3.5' : 'h-2.5 w-2.5'
+            }`}
+          />
+        </div>
       </div>
     </div>
   )

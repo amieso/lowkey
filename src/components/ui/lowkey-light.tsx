@@ -3,6 +3,7 @@
 import { useEffect, useId, useMemo, useRef } from 'react'
 import { animate, useMotionValue, useSpring, type MotionValue } from 'framer-motion'
 import { BEAM, markSvg } from '@/lib/brand-mark'
+import { useVideoModalOpen } from '@/hooks/use-video-modal-open'
 
 // The light is a small character. It doesn't track the cursor like a turret;
 // it holds, then glances, with the classic animation principles doing the
@@ -84,6 +85,10 @@ export function LowkeyLight({ className = '', size = 44, on = true }: LowkeyLigh
   const pool = useSpring(target, POOL_SPRING)
   const blink = useMotionValue(0) // 0 open .. 1 closed
   const squash = useMotionValue(0) // + squash, - stretch
+  // Covered by a video modal: stop glancing and blinking. Each glance runs
+  // springs on the rAF loop, which would wake the main thread every frame
+  // behind the player for a light nobody can see.
+  const covered = useVideoModalOpen()
 
   // Draw: one rAF-batched write per frame from all five motion values.
   useEffect(() => {
@@ -131,7 +136,7 @@ export function LowkeyLight({ className = '', size = 44, on = true }: LowkeyLigh
 
   // Behaviour: glance at the cursor, blink, hop on hover, idle when alone.
   useEffect(() => {
-    if (!on) {
+    if (!on || covered) {
       target.set(0)
       return
     }
@@ -255,7 +260,7 @@ export function LowkeyLight({ className = '', size = 44, on = true }: LowkeyLigh
       window.removeEventListener('pointermove', onMove)
       document.documentElement.removeEventListener('pointerleave', onLeave)
     }
-  }, [on, target, blink, squash])
+  }, [on, covered, target, blink, squash])
 
   return (
     <>

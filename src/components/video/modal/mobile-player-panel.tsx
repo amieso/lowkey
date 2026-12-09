@@ -163,7 +163,7 @@ export function MobilePlayerPanel({
 
         <MobileScrubBar
           chapters={chapters}
-          currentTime={currentTime}
+          videoRef={videoRef}
           duration={video.duration}
           onSeek={handleSeek}
           onSeekStart={() => setIsSeeking(true)}
@@ -176,6 +176,7 @@ export function MobilePlayerPanel({
             <ChapterList
               chapters={chapters}
               currentTime={currentTime}
+              videoRef={videoRef}
               duration={video.duration}
               onSeek={handleSeek}
             />

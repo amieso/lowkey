@@ -1,11 +1,16 @@
 'use client'
 
 import { Chapter } from '@/types/video'
+import { useRef } from 'react'
 import { formatDuration } from '@/lib/utils'
+import { useVideoLinkedAnimation, fillKeyframes } from '@/hooks/use-video-linked-animation'
 
 interface ChapterListProps {
   chapters: Chapter[]
+  /** Coarse clock (~4Hz): picks the active row. */
   currentTime: number
+  /** Drives the active row's fill on the compositor. */
+  videoRef: React.RefObject<HTMLVideoElement | null>
   duration: number
   onSeek: (time: number) => void
 }
@@ -21,7 +26,7 @@ interface ChapterListProps {
  * time. So the list stays short as the video runs, and where you are reads at a
  * glance without scanning timestamps.
  */
-export function ChapterList({ chapters, currentTime, duration, onSeek }: ChapterListProps) {
+export function ChapterList({ chapters, currentTime, videoRef, duration, onSeek }: ChapterListProps) {
   const endOf = (index: number) => chapters[index + 1]?.startTime ?? duration
 
   const activeIndex = (() => {
@@ -38,9 +43,6 @@ export function ChapterList({ chapters, currentTime, duration, onSeek }: Chapter
         const isWatched = index < activeIndex
         const start = chapter.startTime
         const end = endOf(index)
-        const fill = isActive && end > start
-          ? Math.max(0, Math.min(1, (currentTime - start) / (end - start)))
-          : 0
 
         return (
           <li key={chapter.id}>
@@ -59,13 +61,7 @@ export function ChapterList({ chapters, currentTime, duration, onSeek }: Chapter
               }`}
             >
               {/* Progress fill behind the active row's label */}
-              {isActive && (
-                <div
-                  className="pointer-events-none absolute inset-y-0 left-0 bg-white/[0.16]"
-                  style={{ width: `${fill * 100}%` }}
-                  aria-hidden
-                />
-              )}
+              {isActive && <RowFill videoRef={videoRef} start={start} end={end} duration={duration} />}
 
               <span
                 className={`relative shrink-0 rounded-full transition-all duration-300 ${
@@ -105,5 +101,29 @@ export function ChapterList({ chapters, currentTime, duration, onSeek }: Chapter
         )
       })}
     </ul>
+  )
+}
+
+// The active row's progress, slid in on the compositor in step with the video
+// (the row's overflow-hidden clips it).
+function RowFill({
+  videoRef,
+  start,
+  end,
+  duration,
+}: {
+  videoRef: React.RefObject<HTMLVideoElement | null>
+  start: number
+  end: number
+  duration: number
+}) {
+  const ref = useRef<HTMLDivElement>(null)
+  useVideoLinkedAnimation(ref, videoRef, fillKeyframes(start, end, duration), duration)
+  return (
+    <div
+      ref={ref}
+      className="pointer-events-none absolute inset-0 bg-white/[0.16] will-change-transform"
+      aria-hidden
+    />
   )
 }

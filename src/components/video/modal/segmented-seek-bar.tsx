@@ -3,10 +3,12 @@
 import { useState, useRef, useCallback, useEffect } from 'react'
 import { Chapter } from '@/types/video'
 import { formatDuration } from '@/lib/utils'
+import { useVideoLinkedAnimation, fillKeyframes } from '@/hooks/use-video-linked-animation'
 
 interface SegmentedSeekBarProps {
   chapters: Chapter[]
-  currentTime: number
+  /** Drives the fill on the compositor, frame-accurate. */
+  videoRef: React.RefObject<HTMLVideoElement | null>
   duration: number
   onSeek: (time: number) => void
   onSeekStart: () => void
@@ -15,7 +17,7 @@ interface SegmentedSeekBarProps {
 
 export function SegmentedSeekBar({
   chapters,
-  currentTime,
+  videoRef,
   duration,
   onSeek,
   onSeekStart,
@@ -43,16 +45,6 @@ export function SegmentedSeekBar({
     const start = segments[index].startTime
     const end = getSegmentEndTime(index)
     return ((end - start) / duration) * 100
-  }
-
-  // Calculate fill percentage within a segment
-  const getSegmentFill = (index: number) => {
-    const start = segments[index].startTime
-    const end = getSegmentEndTime(index)
-
-    if (currentTime <= start) return 0
-    if (currentTime >= end) return 100
-    return ((currentTime - start) / (end - start)) * 100
   }
 
   // Find which segment index a time falls into
@@ -211,7 +203,6 @@ export function SegmentedSeekBar({
       >
         {segments.map((segment, index) => {
           const width = getSegmentWidth(index)
-          const fill = getSegmentFill(index)
           const isFirst = index === 0
           const isLast = index === segments.length - 1
           const isHoveredSegment = (isHovered || isDragging) && hoveredSegmentIndex === index
@@ -226,20 +217,34 @@ export function SegmentedSeekBar({
                 borderRadius: isFirst ? '9999px 0 0 9999px' : isLast ? '0 9999px 9999px 0' : '0',
               }}
             >
-              {/* Fill */}
-              {fill > 0 && (
-                <div
-                  className="absolute left-0 top-0 bottom-0 bg-white"
-                  style={{
-                    width: `${fill}%`,
-                    borderRadius: isFirst ? '9999px 0 0 9999px' : '0',
-                  }}
-                />
-              )}
+              <SegmentFill
+                videoRef={videoRef}
+                start={segment.startTime}
+                end={getSegmentEndTime(index)}
+                duration={duration}
+              />
             </div>
           )
         })}
       </div>
     </div>
   )
+}
+
+// The played portion of one segment, slid in on the compositor in step with
+// the video (the segment's overflow-hidden clips it and rounds its ends).
+function SegmentFill({
+  videoRef,
+  start,
+  end,
+  duration,
+}: {
+  videoRef: React.RefObject<HTMLVideoElement | null>
+  start: number
+  end: number
+  duration: number
+}) {
+  const ref = useRef<HTMLDivElement>(null)
+  useVideoLinkedAnimation(ref, videoRef, fillKeyframes(start, end, duration), duration)
+  return <div ref={ref} className="absolute inset-0 bg-white will-change-transform" />
 }

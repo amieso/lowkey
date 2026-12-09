@@ -21,6 +21,8 @@ import { PlayerEmailCapture } from './modal/player-email-capture'
 import { LiquidGlass } from '@/components/ui/liquid-glass'
 
 const SHARED_LAYOUT_TRANSITION = { duration: 0.3, ease: [0.22, 1, 0.36, 1] } as const
+// Open morph (0.3s) plus margin, so the page never vanishes mid-transition.
+const SOLO_DELAY_MS = 450
 const SWIPE_CLOSE_THRESHOLD = 56
 const WHEEL_CLOSE_THRESHOLD = 140
 const WHEEL_RESET_MS = 180
@@ -358,6 +360,20 @@ export const VideoCard = memo(function VideoCard({
     return unlockScroll
   }, [isExpanded, momentumGuard])
 
+  // Solo mode (see globals.css): once the open morph and the backdrop fade
+  // have finished, stop painting the page behind the player.
+  useEffect(() => {
+    if (!isExpanded) return
+    const root = document.documentElement
+    const timer = window.setTimeout(() => {
+      root.dataset.videoSolo = ''
+    }, SOLO_DELAY_MS)
+    return () => {
+      window.clearTimeout(timer)
+      delete root.dataset.videoSolo
+    }
+  }, [isExpanded])
+
   const togglePlay = useCallback(() => {
     if (!videoEl) return
     if (videoEl.paused) {
@@ -526,6 +542,7 @@ export const VideoCard = memo(function VideoCard({
 
   return (
     <article
+      data-video-solo-keep={isExpanded ? '' : undefined}
       role={isInteractive ? 'button' : undefined}
       tabIndex={isInteractive ? 0 : undefined}
       onClick={handleSelect}
@@ -677,6 +694,8 @@ export const VideoCard = memo(function VideoCard({
             style={{ top: aboveChromeTop(video.aspectRatio) }}
           >
             <div
+              data-idle-hide=""
+              data-idle-pin=""
               className="flex items-center justify-between gap-3 -translate-y-full"
               style={{ width: chromeWidth(video.aspectRatio) }}
             >

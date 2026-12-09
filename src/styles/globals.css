@@ -59,3 +59,32 @@
     background-size: 200% 100%;
   }
 }
+
+/* Expanded video player: the cursor hides with the idle controls. */
+[data-controls-hidden],
+[data-controls-hidden] * {
+  cursor: none !important;
+}
+
+/* Solo mode: once a video is fully open, the page behind the opaque backdrop
+   stops painting. Hidden content draws nothing, so the compositor handles only
+   the player each frame (not the grid's paused videos, the header and so on).
+   Set by VideoCard a beat after it expands; cleared the moment it closes so
+   the page is back before the collapse morph. */
+html[data-video-solo] body {
+  visibility: hidden;
+}
+html[data-video-solo] [data-video-solo-keep] {
+  visibility: visible;
+}
+
+/* The title row above the expanded frame fades with the idle controls. Its
+   glass buttons' shadow and refraction reach onto the video, which alone
+   costs ~8% GPU (Chrome must composite over every video frame). */
+[data-idle-hide] {
+  transition: opacity 300ms, visibility 300ms;
+}
+[data-controls-hidden] ~ * [data-idle-hide] {
+  opacity: 0;
+  visibility: hidden;
+}

@@ -2,10 +2,14 @@
 
 import { useState, useRef, useCallback, useEffect } from 'react'
 import { Chapter } from '@/types/video'
+import { useVideoLinkedAnimation, fillKeyframes, playheadKeyframes } from '@/hooks/use-video-linked-animation'
 
 interface ChapterTimelineProps {
   chapters: Chapter[]
+  /** Coarse clock (~4Hz) for the active-chapter styling only. */
   currentTime: number
+  /** Drives the fill and playhead on the compositor, frame-accurate. */
+  videoRef: React.RefObject<HTMLVideoElement | null>
   duration: number
   onSeek: (time: number) => void
   onSeekStart: () => void
@@ -19,6 +23,7 @@ const TICK_COUNT = 48
 export function ChapterTimeline({
   chapters,
   currentTime,
+  videoRef,
   duration,
   onSeek,
   onSeekStart,
@@ -38,15 +43,6 @@ export function ChapterTimeline({
     const start = chapters[index].startTime
     const end = getSegmentEndTime(index)
     return ((end - start) / duration) * 100
-  }
-
-  // Fraction of the chapter that has played (0..1)
-  const getSegmentFill = (index: number) => {
-    const start = chapters[index].startTime
-    const end = getSegmentEndTime(index)
-    if (currentTime <= start) return 0
-    if (currentTime >= end) return 1
-    return (currentTime - start) / (end - start)
   }
 
   const activeIndex = (() => {
@@ -119,7 +115,6 @@ export function ChapterTimeline({
       >
         {chapters.map((chapter, index) => {
           const isActive = index === activeIndex
-          const fill = getSegmentFill(index)
 
           return (
             <div
@@ -140,14 +135,6 @@ export function ChapterTimeline({
               style={{ width: `${getSegmentWidth(index)}%` }}
               onMouseEnter={() => setHoveredIndex(index)}
             >
-              {/* Compact fill — the played portion, like a classic thin bar */}
-              <div
-                className={`absolute left-0 top-0 bottom-0 rounded-[3px] bg-white transition-opacity duration-300 pointer-events-none ${
-                  compact ? 'opacity-100' : 'opacity-0'
-                }`}
-                style={{ width: `${fill * 100}%` }}
-              />
-
               <span
                 className={`text-xs font-medium whitespace-nowrap overflow-hidden text-ellipsis px-2 transition-opacity duration-200 ${
                   isActive ? 'text-white' : 'text-white/70'
@@ -156,23 +143,13 @@ export function ChapterTimeline({
                 {chapter.title}
               </span>
 
-              {/* Playhead: vertical line through the active pill with a caret on top */}
-              {isActive && !compact && (
-                <div
-                  className="absolute -top-[9px] -bottom-px w-px pointer-events-none"
-                  style={{ left: `calc(${fill * 100}% - 0.5px)` }}
-                >
-                  <div className="absolute inset-0 bg-white" />
-                  <div
-                    className="absolute -top-px left-1/2 -translate-x-1/2 w-0 h-0"
-                    style={{
-                      borderLeft: '5px solid transparent',
-                      borderRight: '5px solid transparent',
-                      borderTop: '7px solid white',
-                    }}
-                  />
-                </div>
-              )}
+              <PillProgress
+                videoRef={videoRef}
+                start={chapter.startTime}
+                end={getSegmentEndTime(index)}
+                duration={duration}
+                compact={compact}
+              />
             </div>
           )
         })}
@@ -190,5 +167,60 @@ export function ChapterTimeline({
         ))}
       </div>
     </div>
+  )
+}
+
+// The played portion and the playhead of one chapter pill. Both run on the
+// compositor in step with the video (see useVideoLinkedAnimation), so playback
+// re-renders nothing. The playhead shows only while its chapter is playing.
+function PillProgress({
+  videoRef,
+  start,
+  end,
+  duration,
+  compact,
+}: {
+  videoRef: React.RefObject<HTMLVideoElement | null>
+  start: number
+  end: number
+  duration: number
+  compact: boolean
+}) {
+  const fillRef = useRef<HTMLDivElement>(null)
+  const headRef = useRef<HTMLDivElement>(null)
+  useVideoLinkedAnimation(fillRef, videoRef, fillKeyframes(start, end, duration), duration)
+  useVideoLinkedAnimation(headRef, videoRef, playheadKeyframes(start, end, duration), duration)
+
+  return (
+    <>
+      {/* Compact fill — the played portion, like a classic thin bar */}
+      <div
+        className={`absolute inset-0 overflow-hidden rounded-[3px] transition-opacity duration-300 pointer-events-none ${
+          compact ? 'opacity-100' : 'opacity-0'
+        }`}
+      >
+        <div ref={fillRef} className="h-full w-full bg-white will-change-transform" />
+      </div>
+
+      {/* Playhead: vertical line with a caret on top, carried across the pill */}
+      <div
+        className={`absolute inset-0 pointer-events-none ${compact ? 'invisible' : ''}`}
+        aria-hidden
+      >
+        <div ref={headRef} className="absolute inset-0 will-change-transform">
+          <div className="absolute -top-[9px] -bottom-px left-[-0.5px] w-px">
+            <div className="absolute inset-0 bg-white" />
+            <div
+              className="absolute -top-px left-1/2 -translate-x-1/2 w-0 h-0"
+              style={{
+                borderLeft: '5px solid transparent',
+                borderRight: '5px solid transparent',
+                borderTop: '7px solid white',
+              }}
+            />
+          </div>
+        </div>
+      </div>
+    </>
   )
 }
