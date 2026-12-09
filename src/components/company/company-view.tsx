@@ -111,6 +111,9 @@ export function CompanyView({ videos: companyVideos, initialVideoSlug }: Company
                 onClose={close}
                 isExpanded={expandedVideoId === video.id}
                 instant={instant}
+                // Behind the modal the other previews would otherwise keep
+                // decoding and streaming (the home grid already does this).
+                backgrounded={expandedVideoId !== null && expandedVideoId !== video.id}
               />
             </div>
           ))}

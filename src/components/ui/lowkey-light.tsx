@@ -64,6 +64,8 @@ const STYLES = `
 @keyframes lk-drop{from{opacity:0;transform:scaleY(.15)}to{opacity:1;transform:scaleY(1)}}
 @keyframes lk-bloom{from{opacity:0}to{opacity:1}}
 @keyframes lk-breathe{0%,100%{opacity:1}50%{opacity:.8}}
+/* Covered by a video modal: a breathing SVG repaints every frame for nothing. */
+html[data-video-modal] [data-lk-light] *{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){
   [data-lk-light] .lk-lit,[data-lk-light] .lk-halo,[data-lk-light] .lk-beam,[data-lk-light] .lk-pool{animation:none!important}
 }`

@@ -2,14 +2,15 @@
 
 import { useEffect, useState, type RefObject } from 'react'
 
+const TICK_MS = 1000 / 30
+
 /**
  * Tracks a video's playback clock smoothly.
  *
  * The `timeupdate` event only has to fire every ~250ms, so anything driven off
  * it — progress fills, chapter bars — visibly steps rather than glides. This
- * samples `currentTime` on requestAnimationFrame while the video is playing, so
- * consumers repaint at the display's refresh rate, and falls back to the events
- * when it's paused, seeked, or first mounted.
+ * samples `currentTime` on requestAnimationFrame (capped at ~30Hz) while the
+ * video is playing, and falls back to the events when it's paused, seeked, or first mounted.
  *
  * Returns the setter too, so callers can push a value in for immediate feedback
  * when the user scrubs or skips, ahead of the element's own clock catching up.
@@ -27,11 +28,18 @@ export function useVideoTime(
     if (!video) return
 
     let frame = 0
+    let lastTick = 0
 
     const sync = () => setCurrentTime(video.currentTime)
 
-    const tick = () => {
-      sync()
+    // Every sync re-renders the whole controls tree, so cap the loop at ~30Hz
+    // instead of the display rate (60-120Hz). A bar over a typical launch
+    // video moves well under a pixel per tick at 30Hz, so it still glides.
+    const tick = (now: number) => {
+      if (now - lastTick >= TICK_MS) {
+        lastTick = now
+        sync()
+      }
       frame = requestAnimationFrame(tick)
     }
 

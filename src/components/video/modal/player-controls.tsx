@@ -153,16 +153,8 @@ export function PlayerControls({
     // video-card), which only excludes the bottom 80px — the fullscreen
     // chapter timeline is taller than that
     <div className="absolute bottom-0 left-0 right-0 z-40">
-      {/* Progressive blur layers */}
-      <div
-        className="absolute inset-0 backdrop-blur-[2px] pointer-events-none"
-        style={{ maskImage: 'linear-gradient(to top, black 0%, transparent 60%)' }}
-      />
-      <div
-        className="absolute inset-0 backdrop-blur-[8px] pointer-events-none"
-        style={{ maskImage: 'linear-gradient(to top, black 0%, transparent 30%)' }}
-      />
-      {/* Dark overlay for contrast */}
+      {/* Dark overlay for contrast. Deliberately no backdrop-blur here: it sits
+          on the playing video, so the blur re-renders on every video frame. */}
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent pointer-events-none" />
 
       {/* Seek bar: labeled chapter timeline when chapters exist, thin segmented bar otherwise */}

@@ -62,7 +62,7 @@ export function VideoMetrics({
 
   return (
     <div
-      className={`w-fit inline-flex items-center gap-3 rounded px-2 py-1 bg-black/45 backdrop-blur-sm text-[11px] text-white/85 font-mono ${className}`}
+      className={`w-fit inline-flex items-center gap-3 rounded px-2 py-1 bg-black/45 text-[11px] text-white/85 font-mono ${className}`}
     >
       <span className="inline-flex items-center gap-1">
         <HeartIcon className="w-3 h-3" />

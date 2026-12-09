@@ -216,8 +216,17 @@ export const VideoCard = memo(function VideoCard({
   const previewActive = isVisible && pageVisible && !backgrounded
   useEffect(() => {
     if (!videoEl || isExpanded) return
-    if (previewActive) videoEl.play().catch(() => {})
-    else videoEl.pause()
+    if (previewActive) {
+      videoEl.play().catch(() => {})
+      return
+    }
+    videoEl.pause()
+    // VideoPlayer autoplays on MANIFEST_PARSED. When a card mounts already
+    // inactive (a deep link opens the modal on first paint), that fires after
+    // this pause, so hold it paused until the card is active again.
+    const hold = () => videoEl.pause()
+    videoEl.addEventListener('play', hold)
+    return () => videoEl.removeEventListener('play', hold)
   }, [videoEl, isExpanded, previewActive])
 
   // Grab the underlying <video> element once VideoPlayer has mounted.
@@ -672,9 +681,9 @@ export const VideoCard = memo(function VideoCard({
               style={{ width: chromeWidth(video.aspectRatio) }}
             >
               <div className="flex items-center gap-2 min-w-0">
-                <h2 className="text-sm sm:text-base font-light text-white tracking-tight truncate rounded px-2 py-1 bg-black/45 backdrop-blur-sm">{video.title}</h2>
+                <h2 className="text-sm sm:text-base font-light text-white tracking-tight truncate rounded px-2 py-1 bg-black/45">{video.title}</h2>
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className="text-xs sm:text-sm font-light text-white/70 tracking-tight rounded px-2 py-1 bg-black/45 backdrop-blur-sm">{video.company}</span>
+                  <span className="text-xs sm:text-sm font-light text-white/70 tracking-tight rounded px-2 py-1 bg-black/45">{video.company}</span>
                   {/* Optical alignment: the smaller mono stats sit 2px low */}
                   <VideoMetrics sourceUrl={video.sourceUrl} className="translate-y-[2px]" />
                 </div>
