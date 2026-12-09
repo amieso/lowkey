@@ -39,18 +39,12 @@ export function Header() {
         </div>
       </div>
       <header className="fixed inset-x-0 top-0 z-40 w-full pb-2">
-        {/* Progressive blur layers. Hidden while a video modal covers the page
-            (VideoBackdrop sets data-video-modal): six blurs nobody can see
-            still cost GPU on every frame the video paints. */}
-        <div className="[html[data-video-modal]_&]:hidden">
-          <div className="absolute inset-0 backdrop-blur-[16px] [mask-image:linear-gradient(to_bottom,black_0%,transparent_25%)]" />
-          <div className="absolute inset-0 backdrop-blur-[12px] [mask-image:linear-gradient(to_bottom,black_10%,transparent_40%)]" />
-          <div className="absolute inset-0 backdrop-blur-[8px] [mask-image:linear-gradient(to_bottom,black_20%,transparent_55%)]" />
-          <div className="absolute inset-0 backdrop-blur-[4px] [mask-image:linear-gradient(to_bottom,black_35%,transparent_70%)]" />
-          <div className="absolute inset-0 backdrop-blur-[2px] [mask-image:linear-gradient(to_bottom,black_50%,transparent_85%)]" />
-          <div className="absolute inset-0 backdrop-blur-[1px] [mask-image:linear-gradient(to_bottom,black_65%,transparent_100%)]" />
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-b from-background/70 to-transparent" />
+        {/* One masked blur plus a dark gradient, standing in for a six-layer
+            progressive blur: each backdrop-filter re-renders whenever a preview
+            under it paints a frame. Hidden while a video modal covers the page
+            (VideoBackdrop sets data-video-modal). */}
+        <div className="absolute inset-0 backdrop-blur-[8px] [mask-image:linear-gradient(to_bottom,black_30%,transparent_100%)] [html[data-video-modal]_&]:hidden" />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/85 via-background/45 to-transparent" />
         <div className="relative px-4 md:px-6">
           <div className="flex h-16 items-center justify-center pt-6 sm:pt-9">
             {/* Partner button - top right */}
