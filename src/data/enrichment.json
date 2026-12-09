@@ -6651,5 +6651,67 @@
       "#faf8f3"
     ],
     "lightDark": "light"
+  },
+  "105": {
+    "launchType": "product-launch",
+    "styleTags": [
+      "cinematic",
+      "live-action",
+      "kinetic-typography",
+      "3d-render",
+      "screen-recording",
+      "mixed-media"
+    ],
+    "visualSummary": "A graded, fast-cut film that opens on extreme close-ups of faces of every age, an iris and microscope views of stem cell colonies, then moves through 3D renders of a glass head and a glowing cell dish before cleanroom lab footage. Purple title cards with glitching serif type ('PROFOUND', 'SCALE', 'NEBULA', 'ACCESS SCALES') frame shots of the blue-lit Nebula machine, its red-laser optics and colony-segmentation software, before the film ends on the white Cellino wordmark.",
+    "onScreenText": [
+      {
+        "time": 16,
+        "text": "The possibilities are PROFOUND"
+      },
+      {
+        "time": 19,
+        "text": "SCALE"
+      },
+      {
+        "time": 25,
+        "text": "Cellino is changing that with"
+      },
+      {
+        "time": 27,
+        "text": "NEBULA"
+      },
+      {
+        "time": 37,
+        "text": "Because when manufacturing scales"
+      },
+      {
+        "time": 39,
+        "text": "ACCESS SCALES"
+      },
+      {
+        "time": 45,
+        "text": "cellino"
+      }
+    ],
+    "pacing": {
+      "cuts": 35,
+      "cutsPerMinute": 43.8,
+      "avgShotSeconds": 1.3
+    },
+    "audio": {
+      "hasAudio": true,
+      "hasSpeech": true,
+      "speechShare": 0.4,
+      "language": "en",
+      "hasMusic": true
+    },
+    "palette": [
+      "#371643",
+      "#0e1528",
+      "#526673",
+      "#779ba6",
+      "#d1cdc4"
+    ],
+    "lightDark": "dark"
   }
 }

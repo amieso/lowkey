@@ -755,6 +755,12 @@ const videoChapters: Record<string, Chapter[]> = {
     { id: 'c4', title: 'Remixing a Heat Map', startTime: 27, beat: 'in-action' },
     { id: 'c5', title: 'Make Room for Ideas', startTime: 50, beat: 'cta' },
   ],
+  '105': [ // Cellino — Cellino Nebula (48s)
+    { id: 'c1', title: 'One of a Kind', startTime: 0, beat: 'hook' },
+    { id: 'c2', title: 'The Scale Problem', startTime: 18, beat: 'problem' },
+    { id: 'c3', title: 'Nebula Runs 24/7', startTime: 27, beat: 'solution' },
+    { id: 'c4', title: 'Access Scales', startTime: 36, beat: 'cta' },
+  ],
 }
 
 export function getChaptersForVideo(videoId: string): Chapter[] {

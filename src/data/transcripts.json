@@ -7919,5 +7919,35 @@
   "104": {
     "language": null,
     "segments": []
+  },
+  "105": {
+    "language": "en",
+    "segments": [
+      {
+        "start": 29,
+        "end": 33,
+        "text": "Automated stem cell manufacturing that runs 24-7."
+      },
+      {
+        "start": 33,
+        "end": 36,
+        "text": "See. Decide. Act. Repeat."
+      },
+      {
+        "start": 36,
+        "end": 40,
+        "text": "Because when manufacturing scales, access scales."
+      },
+      {
+        "start": 40,
+        "end": 44,
+        "text": "Bringing personalized cell therapies to the people who need them."
+      },
+      {
+        "start": 44,
+        "end": 48,
+        "text": "Cellino. Driving a healthspan renaissance."
+      }
+    ]
   }
 }

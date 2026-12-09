@@ -2227,6 +2227,28 @@ export const videos: Video[] = [
     featured: false,
     publishedDate: '2026-12-09',
   },
+  {
+    id: '105',
+    slug: 'nebula',
+    companySlug: 'cellino',
+    title: 'Cellino Nebula',
+    company: 'Cellino',
+    companyLogoUrl: 'https://img.logo.dev/cellinobio.com?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark',
+    companyFounded: 2017,
+    description: 'Cellino unveils Nebula — automated, AI-guided stem cell manufacturing that runs around the clock to produce personalized cells, the culmination of a decade of research and over $100M in funding aimed at making patient-specific cell therapies available at scale.',
+    videoUrl: 'https://stream.mux.com/QqbfbU02PehzrRibIUKQwhgOHt3cZnXK6eARWLChhGak.m3u8',
+    thumbnailUrl: 'https://image.mux.com/QqbfbU02PehzrRibIUKQwhgOHt3cZnXK6eARWLChhGak/thumbnail.webp?time=5',
+    duration: 48,
+    aspectRatio: '16:9',
+    websiteUrl: 'https://cellinobio.com',
+    twitterUrl: 'https://x.com/nabihasaklayen',
+    sourceUrl: 'https://x.com/nabihasaklayen/status/2130695117954535564',
+    credits: [
+      { role: 'In-house', name: 'Cellino', handle: 'nabihasaklayen', url: 'https://cellinobio.com', bio: 'Boston biotech building AI-guided, laser-based automation to manufacture patient-specific stem cells for personalized regenerative therapies.', contactUrl: 'https://x.com/nabihasaklayen', imageUrl: 'https://img.logo.dev/cellinobio.com?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark', twitterHandle: 'nabihasaklayen' }
+    ],
+    featured: false,
+    publishedDate: '2026-12-09',
+  },
   // INGEST_ANCHOR — scripts/ingest.mjs inserts new video drafts above this line. Keep it.
 ]
 
