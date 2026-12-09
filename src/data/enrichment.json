@@ -6831,5 +6831,67 @@
       "#a09f9e"
     ],
     "lightDark": "dark"
+  },
+  "107": {
+    "launchType": "other",
+    "styleTags": [
+      "live-action",
+      "talking-head",
+      "product-ui",
+      "3d-render",
+      "mixed-media",
+      "cinematic"
+    ],
+    "visualSummary": "A fast-cut montage that opens on an archival MrBeast webcam clip playing on a monitor in a dark studio, then supercuts years of his video thumbnails, stunts, Beast Bank checks, Feastables production and philanthropy builds before a sit-down interview. A wall of vertical creator clips gives way to a white 3D-rendered phone showing a climbing Vyro payout balance, then a glowing pile of cash on a plinth resolves into a black Whop | Vyro lockup.",
+    "onScreenText": [
+      {
+        "time": 1,
+        "text": "If I don't have a million subscribers when you see this video, my entire life has been a failure."
+      },
+      {
+        "time": 12,
+        "text": "$456,000 Squid Game In Real Life! · 983M views"
+      },
+      {
+        "time": 15,
+        "text": "Beast Bank · Five Hundred Thousand"
+      },
+      {
+        "time": 21,
+        "text": "Feastables"
+      },
+      {
+        "time": 29,
+        "text": "Vyro · Available balance $10,490.97"
+      },
+      {
+        "time": 30,
+        "text": "$13,985.76"
+      },
+      {
+        "time": 34,
+        "text": "Whop | Vyro"
+      }
+    ],
+    "pacing": {
+      "cuts": 61,
+      "cutsPerMinute": 96.3,
+      "avgShotSeconds": 0.6
+    },
+    "audio": {
+      "hasAudio": true,
+      "hasSpeech": true,
+      "speechShare": 0.82,
+      "language": "en",
+      "hasMusic": true
+    },
+    "palette": [
+      "#b3afa9",
+      "#05060a",
+      "#635854",
+      "#0c0d11",
+      "#301d1e"
+    ],
+    "lightDark": "dark"
   }
 }

@@ -769,6 +769,12 @@ const videoChapters: Record<string, Chapter[]> = {
     { id: 'c5', title: 'Meetings Into Follow-ups', startTime: 68, beat: 'in-action' },
     { id: 'c6', title: 'Built for Conversation', startTime: 92, beat: 'cta' },
   ],
+  '107': [ // Whop — MrBeast × Whop (38s)
+    { id: 'c1', title: 'Million-Sub Vow', startTime: 0, beat: 'hook' },
+    { id: 'c2', title: 'Building the Beast Empire', startTime: 6, beat: 'proof' },
+    { id: 'c3', title: 'Creators Paid at Scale', startTime: 25, beat: 'solution' },
+    { id: 'c4', title: 'Whop Powers Vyro', startTime: 31, beat: 'cta' },
+  ],
 }
 
 export function getChaptersForVideo(videoId: string): Chapter[] {

@@ -2271,6 +2271,28 @@ export const videos: Video[] = [
     featured: false,
     publishedDate: '2026-12-09',
   },
+  {
+    id: '107',
+    slug: 'mrbeast-vyro',
+    companySlug: 'whop',
+    title: 'MrBeast × Whop',
+    company: 'Whop',
+    companyLogoUrl: 'https://img.logo.dev/whop.com?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark',
+    companyFounded: 2021,
+    description: 'A partnership film announcing that Vyro — MrBeast\'s campaign platform paying creators to post — runs on Whop. It cuts from his early webcam vows through a decade of Beast footage to a rising Vyro payout balance, closing on a shared Whop | Vyro lockup.',
+    videoUrl: 'https://stream.mux.com/vRgtMpu1cZX4QsTAe4TwtnsqXGfuXQU8dOldTpYwfMI.m3u8',
+    thumbnailUrl: 'https://image.mux.com/vRgtMpu1cZX4QsTAe4TwtnsqXGfuXQU8dOldTpYwfMI/thumbnail.webp?time=5',
+    duration: 38,
+    aspectRatio: '16:9',
+    websiteUrl: 'https://whop.com',
+    twitterUrl: 'https://x.com/whop',
+    sourceUrl: 'https://x.com/whop/status/2130784613756723624',
+    credits: [
+      { role: 'In-house', name: 'Whop', handle: 'whop', url: 'https://whop.com', bio: 'The marketplace and infrastructure layer for internet businesses — storefronts, memberships, payments, and payouts in one place.', contactUrl: 'https://x.com/whop', imageUrl: 'https://img.logo.dev/whop.com?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark', twitterHandle: 'whop' }
+    ],
+    featured: false,
+    publishedDate: '2026-12-09',
+  },
   // INGEST_ANCHOR — scripts/ingest.mjs inserts new video drafts above this line. Keep it.
 ]
 

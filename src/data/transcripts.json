@@ -8094,5 +8094,45 @@
         "text": "It's changed how our teams work, and we think it'll do the same for yours."
       }
     ]
+  },
+  "107": {
+    "language": "en",
+    "segments": [
+      {
+        "start": 0,
+        "end": 6,
+        "text": "If I don't have a million subscribers when you see this video, my entire life has been a failure."
+      },
+      {
+        "start": 6,
+        "end": 11,
+        "text": "When I was 11, I just said, I'm going to be a YouTuber, I'm going to die trying, and I meant it."
+      },
+      {
+        "start": 11,
+        "end": 15,
+        "text": "But I'm just the most competitive, stubborn person you'll ever meet, and I just never give up."
+      },
+      {
+        "start": 15,
+        "end": 21,
+        "text": "What brings us happiness is winning, and building companies, and changing the world."
+      },
+      {
+        "start": 21,
+        "end": 23,
+        "text": "I love building businesses, and I love making content."
+      },
+      {
+        "start": 23,
+        "end": 25,
+        "text": "Those are the two things I exist on this planet for."
+      },
+      {
+        "start": 25,
+        "end": 31,
+        "text": "The sheer volume of creators, and the fact that all of them get these multi-dollar CPMs at scale, it's pretty beautiful."
+      }
+    ]
   }
 }
