@@ -7949,5 +7949,150 @@
         "text": "Cellino. Driving a healthspan renaissance."
       }
     ]
+  },
+  "106": {
+    "language": "en",
+    "segments": [
+      {
+        "start": 0,
+        "end": 3,
+        "text": "The way that work gets done is changing."
+      },
+      {
+        "start": 3,
+        "end": 7,
+        "text": "Teams are often spread out and increasingly working side-by-side with AI agents."
+      },
+      {
+        "start": 7,
+        "end": 12,
+        "text": "The most valuable decisions and creative ideas still come from people talking to each other,"
+      },
+      {
+        "start": 12,
+        "end": 17,
+        "text": "but so much of that can be lost across different tools, notes, and in people's heads."
+      },
+      {
+        "start": 17,
+        "end": 22,
+        "text": "At 11 Labs, we wanted something that could securely capture that context across our global teams."
+      },
+      {
+        "start": 22,
+        "end": 24,
+        "text": "So we built 11AI."
+      },
+      {
+        "start": 24,
+        "end": 27,
+        "text": "It lets you speak instead of type in any app that you work in,"
+      },
+      {
+        "start": 27,
+        "end": 34,
+        "text": "take notes in your meetings, online or in person, and bring all of that context into your tools."
+      },
+      {
+        "start": 34,
+        "end": 37,
+        "text": "We're also building a range of solutions for enterprise,"
+      },
+      {
+        "start": 37,
+        "end": 41,
+        "text": "supporting specific data residency needs, creating custom integrations,"
+      },
+      {
+        "start": 41,
+        "end": 46,
+        "text": "configuring agents for follow-up work, and bringing libra systems to contact center teams."
+      },
+      {
+        "start": 46,
+        "end": 49,
+        "text": "Meetings and conversations hold a lot of nuance."
+      },
+      {
+        "start": 49,
+        "end": 52,
+        "text": "Who agreed to what, names, and technical terms."
+      },
+      {
+        "start": 52,
+        "end": 55,
+        "text": "We built 11AI to get that right."
+      },
+      {
+        "start": 55,
+        "end": 59,
+        "text": "It uses our most accurate speech-to-text model, Scribe V3."
+      },
+      {
+        "start": 59,
+        "end": 62,
+        "text": "It supports more than 90 languages."
+      },
+      {
+        "start": 62,
+        "end": 67,
+        "text": "It can even pick up when people whisper and understand speech when there's a lot of background noise."
+      },
+      {
+        "start": 67,
+        "end": 73,
+        "text": "And in meetings, it can tell exactly who said what, even with many people in the room."
+      },
+      {
+        "start": 73,
+        "end": 76,
+        "text": "When a meeting ends, transcripts automatically turn into notes,"
+      },
+      {
+        "start": 76,
+        "end": 80,
+        "text": "action items, follow-up drafts, and context to your tools."
+      },
+      {
+        "start": 80,
+        "end": 82,
+        "text": "It makes sure that everything stays in sync."
+      },
+      {
+        "start": 82,
+        "end": 85,
+        "text": "It's crucial that data from meetings stays secure."
+      },
+      {
+        "start": 85,
+        "end": 92,
+        "text": "11AI can store transcripts and notes on-device, and has the admin controls enterprises expect."
+      },
+      {
+        "start": 92,
+        "end": 95,
+        "text": "We believe that the best ideas come from conversation."
+      },
+      {
+        "start": 95,
+        "end": 101,
+        "text": "With 11Agents, companies build the agents that speak with their customers and work alongside their teams."
+      },
+      {
+        "start": 101,
+        "end": 103,
+        "text": "And 11AI naturally fits into that,"
+      },
+      {
+        "start": 103,
+        "end": 109,
+        "text": "letting your team be more present without losing anything between a conversation and the work that follows."
+      },
+      {
+        "start": 109,
+        "end": 112,
+        "text": "It's changed how our teams work, and we think it'll do the same for yours."
+      }
+    ]
   }
 }

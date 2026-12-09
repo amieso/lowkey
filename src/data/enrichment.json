@@ -6713,5 +6713,123 @@
       "#d1cdc4"
     ],
     "lightDark": "dark"
+  },
+  "106": {
+    "launchType": "product-launch",
+    "styleTags": [
+      "live-action",
+      "talking-head",
+      "screen-recording",
+      "motion-graphics",
+      "kinetic-typography",
+      "cinematic"
+    ],
+    "visualSummary": "A graded, documentary-style piece where ElevenLabs' Field CTO and Research Lead speak to camera in warm, plant-filled interiors, intercut with office meetings, close-ups of laptops and macOS dock and dictation UI. Clean dark motion-graphics cards introduce Scribe v3 Live, a 90-language ticker and waveforms, before the product walkthrough of transcripts, action items, follow-up drafts and privacy settings closes on a white ElevenAI wordmark.",
+    "onScreenText": [
+      {
+        "time": 1,
+        "text": "Alex Holt, Field CTO"
+      },
+      {
+        "time": 19,
+        "text": "ElevenLabs"
+      },
+      {
+        "time": 22,
+        "text": "ElevenAI"
+      },
+      {
+        "time": 38,
+        "text": "Data residency needs"
+      },
+      {
+        "time": 40,
+        "text": "Custom integrations"
+      },
+      {
+        "time": 42,
+        "text": "Agents on ElevenAgents"
+      },
+      {
+        "time": 44,
+        "text": "Live assistance"
+      },
+      {
+        "time": 47,
+        "text": "Angelos Perivolaropoulos, Research Lead"
+      },
+      {
+        "time": 50,
+        "text": "Who agreed to what · Names · Technical terms"
+      },
+      {
+        "time": 54,
+        "text": "To get that right"
+      },
+      {
+        "time": 57,
+        "text": "Scribe v3 Live"
+      },
+      {
+        "time": 60,
+        "text": "Supports more than 90 languages"
+      },
+      {
+        "time": 76,
+        "text": "Action items"
+      },
+      {
+        "time": 77,
+        "text": "Draft a follow up email"
+      },
+      {
+        "time": 80,
+        "text": "Everything stays in sync"
+      },
+      {
+        "time": 87,
+        "text": "Privacy — Save transcript history"
+      },
+      {
+        "time": 91,
+        "text": "User Provisioning — SCIM"
+      },
+      {
+        "time": 98,
+        "text": "Speak with their customers"
+      },
+      {
+        "time": 99,
+        "text": "Work alongside their teams"
+      },
+      {
+        "time": 101,
+        "text": "ElevenAI Sync — Join & Record"
+      },
+      {
+        "time": 114,
+        "text": "ElevenAI"
+      }
+    ],
+    "pacing": {
+      "cuts": 44,
+      "cutsPerMinute": 22.4,
+      "avgShotSeconds": 2.6
+    },
+    "audio": {
+      "hasAudio": true,
+      "hasSpeech": true,
+      "speechShare": 0.95,
+      "language": "en",
+      "hasMusic": true
+    },
+    "palette": [
+      "#2a2826",
+      "#141518",
+      "#4e4e4a",
+      "#c3c6c6",
+      "#a09f9e"
+    ],
+    "lightDark": "dark"
   }
 }

@@ -761,6 +761,14 @@ const videoChapters: Record<string, Chapter[]> = {
     { id: 'c3', title: 'Nebula Runs 24/7', startTime: 27, beat: 'solution' },
     { id: 'c4', title: 'Access Scales', startTime: 36, beat: 'cta' },
   ],
+  '106': [ // ElevenLabs — ElevenAI (118s)
+    { id: 'c1', title: 'Context Gets Lost', startTime: 0, beat: 'problem' },
+    { id: 'c2', title: 'Speak Instead of Type', startTime: 22, beat: 'solution' },
+    { id: 'c3', title: 'Enterprise Rollouts', startTime: 35, beat: 'in-action' },
+    { id: 'c4', title: 'Scribe v3 Accuracy', startTime: 46, beat: 'proof' },
+    { id: 'c5', title: 'Meetings Into Follow-ups', startTime: 68, beat: 'in-action' },
+    { id: 'c6', title: 'Built for Conversation', startTime: 92, beat: 'cta' },
+  ],
 }
 
 export function getChaptersForVideo(videoId: string): Chapter[] {

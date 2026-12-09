@@ -2249,6 +2249,28 @@ export const videos: Video[] = [
     featured: false,
     publishedDate: '2026-12-09',
   },
+  {
+    id: '106',
+    slug: 'elevenai',
+    companySlug: 'elevenlabs',
+    title: 'ElevenAI',
+    company: 'ElevenLabs',
+    companyLogoUrl: 'https://img.logo.dev/elevenlabs.io?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark',
+    companyFounded: 2022,
+    description: 'ElevenAI is ElevenLabs\' desktop app for everyday work — it captures every meeting, lets you dictate into any text field, and runs on the company\'s most accurate speech-to-text model across 90+ languages. Launched in early access.',
+    videoUrl: 'https://stream.mux.com/yPqO27FinCP3oL6C7B2Z8cxSFFOjiCnNGk8P7nSykPo.m3u8',
+    thumbnailUrl: 'https://image.mux.com/yPqO27FinCP3oL6C7B2Z8cxSFFOjiCnNGk8P7nSykPo/thumbnail.webp?time=5',
+    duration: 118,
+    aspectRatio: '16:9',
+    websiteUrl: 'https://elevenlabs.io',
+    twitterUrl: 'https://x.com/elevenlabsio',
+    sourceUrl: 'https://x.com/ElevenLabs/status/2130695211269623915',
+    credits: [
+      { role: 'In-house', name: 'ElevenLabs', handle: 'elevenlabsio', url: 'https://elevenlabs.io', bio: 'AI audio research and deployment company. Building voice synthesis, dubbing, Scribe for speech-to-text, ElevenAgents, and the ElevenAI desktop app.', contactUrl: 'https://x.com/elevenlabsio', imageUrl: 'https://img.logo.dev/elevenlabs.io?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark', twitterHandle: 'elevenlabsio' }
+    ],
+    featured: false,
+    publishedDate: '2026-12-09',
+  },
   // INGEST_ANCHOR — scripts/ingest.mjs inserts new video drafts above this line. Keep it.
 ]
 

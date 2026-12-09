@@ -898,5 +898,50 @@
     "bookmarks": 935,
     "impressions": 159548,
     "fetchedAt": "2026-12-08T18:25:35.199Z"
+  },
+  "2130385992041599239": {
+    "likes": 6586,
+    "replies": 496,
+    "retweets": 302,
+    "quotes": 171,
+    "bookmarks": 2639,
+    "impressions": 713400,
+    "fetchedAt": "2026-12-09T22:02:19.449Z"
+  },
+  "2130331582435307988": {
+    "likes": 3824,
+    "replies": 78,
+    "retweets": 163,
+    "quotes": 17,
+    "bookmarks": 1507,
+    "impressions": 265191,
+    "fetchedAt": "2026-12-09T22:02:19.449Z"
+  },
+  "2130738235211129256": {
+    "likes": 10819,
+    "replies": 472,
+    "retweets": 616,
+    "quotes": 663,
+    "bookmarks": 5213,
+    "impressions": 1244878,
+    "fetchedAt": "2026-12-09T22:02:19.449Z"
+  },
+  "2130695117954535564": {
+    "likes": 7463,
+    "replies": 330,
+    "retweets": 768,
+    "quotes": 296,
+    "bookmarks": 2618,
+    "impressions": 355645,
+    "fetchedAt": "2026-12-09T22:02:19.449Z"
+  },
+  "2130695211269623915": {
+    "likes": 592,
+    "replies": 52,
+    "retweets": 52,
+    "quotes": 67,
+    "bookmarks": 457,
+    "impressions": 181067,
+    "fetchedAt": "2026-12-09T22:02:19.449Z"
   }
 }
