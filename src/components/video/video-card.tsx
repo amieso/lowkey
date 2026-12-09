@@ -28,7 +28,9 @@ const WHEEL_CLOSE_THRESHOLD = 140
 const WHEEL_RESET_MS = 180
 // Wheel silence that ends the swallowed close gesture, and its hard cap.
 const MOMENTUM_QUIET_MS = 400
-const MOMENTUM_MAX_MS = 4000
+const MOMENTUM_MAX_MS = 2500
+// Consecutive non-rising deltas that mark the finger lifted (momentum phase).
+const MOMENTUM_DECAY_RUN = 3
 // On phones the expanded video is pinned near the top rather than centered, and
 // all its chrome stacks in the letterbox space below (see MobilePlayerPanel), so
 // the box is capped at just over half the viewport height to leave room.
@@ -470,18 +472,21 @@ export const VideoCard = memo(function VideoCard({
   }, [closeForVerticalGesture])
 
   // After a scroll-to-close, hold the scroll lock AND swallow the rest of the
-  // gesture that closed it: the finger is usually still moving when the
-  // threshold trips, and the trackpad's momentum tail follows. That whole
-  // stream belongs to the close; only the NEXT gesture may scroll the page.
-  // DOM wheel events carry no phase info, and delta shape is useless here (the
-  // live-finger part rises and falls arbitrarily, so a "rising delta = new
-  // gesture" rule released mid-swipe and leaked into a page scroll). So a new
-  // gesture is: a quiet gap, or a reversal of direction. The hard cap only
-  // exists so a pathological stream can't hold the page hostage.
-  // Runs independently of `isExpanded` so it survives the close it triggers.
+  // gesture that closed it, so only the NEXT gesture scrolls the page. DOM
+  // wheel events carry no phase info, so the stream is read by shape:
+  //  1. Live finger: the threshold usually trips mid-swipe, and those deltas
+  //     rise and fall arbitrarily. Swallow everything.
+  //  2. Momentum: once deltas have decayed for a few events in a row, the
+  //     finger is off the trackpad and the OS is coasting. From then on a
+  //     rising delta can only be a fresh swipe, so release on it.
+  // A quiet gap or a direction reversal also ends it, and the hard cap keeps a
+  // pathological stream from holding the page. Runs independently of
+  // `isExpanded` so it survives the close it triggers.
   const guardScrollMomentum = useCallback((direction: number) => {
     setMomentumGuard(true)
     const started = performance.now()
+    let last = Infinity
+    let decayRun = 0
     let idle = setTimeout(end, MOMENTUM_QUIET_MS)
     function end() {
       clearTimeout(idle)
@@ -490,12 +495,16 @@ export const VideoCard = memo(function VideoCard({
     }
     function swallow(event: WheelEvent) {
       const mag = Math.abs(event.deltaY)
+      const coasting = decayRun >= MOMENTUM_DECAY_RUN
+      const freshSwipe = coasting && mag > last * 1.3 + 4
       const reversed = mag > 2 && Math.sign(event.deltaY) !== direction
       const sideways = Math.abs(event.deltaX) > mag
-      if (reversed || sideways || performance.now() - started > MOMENTUM_MAX_MS) {
+      if (freshSwipe || reversed || sideways || performance.now() - started > MOMENTUM_MAX_MS) {
         end()
         return
       }
+      decayRun = mag <= last ? decayRun + 1 : 0
+      last = mag
       event.preventDefault()
       clearTimeout(idle)
       idle = setTimeout(end, MOMENTUM_QUIET_MS)

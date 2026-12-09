@@ -42,8 +42,10 @@ interface LowkeyLightProps {
   /**
    * Off: the fixture is dark and no light falls. Flipping to on plays the
    * switch-on (lens flickers, beam drops, floor pool blooms), then the beam
-   * breathes slowly, glancing toward the cursor or looking around when idle. The
-   * header flips this when the intro completes.
+   * holds steady, glancing toward the cursor or looking around when idle. No
+   * endless breathe: an opacity loop on SVG children can't be composited, so
+   * it cost a main-thread frame on every display refresh. The header flips
+   * this when the intro completes.
    */
   on?: boolean
 }
@@ -59,14 +61,11 @@ const STYLES = `
 [data-lk-light][data-on="false"] .lk-beam,[data-lk-light][data-on="false"] .lk-pool{opacity:0}
 [data-lk-light][data-on="true"] .lk-lit{animation:lk-flicker .9s linear both}
 [data-lk-light][data-on="true"] .lk-halo{animation:lk-flicker .9s linear both}
-[data-lk-light][data-on="true"] .lk-beam{animation:lk-drop .8s .35s cubic-bezier(.23,1,.32,1) both,lk-breathe 7s 1.6s ease-in-out infinite}
-[data-lk-light][data-on="true"] .lk-pool{animation:lk-bloom .9s .6s cubic-bezier(.23,1,.32,1) both,lk-breathe 7s 1.6s ease-in-out infinite}
+[data-lk-light][data-on="true"] .lk-beam{animation:lk-drop .8s .35s cubic-bezier(.23,1,.32,1) both}
+[data-lk-light][data-on="true"] .lk-pool{animation:lk-bloom .9s .6s cubic-bezier(.23,1,.32,1) both}
 @keyframes lk-flicker{0%{opacity:0}9%{opacity:.85}15%{opacity:.1}26%{opacity:1}33%{opacity:.45}44%,100%{opacity:1}}
 @keyframes lk-drop{from{opacity:0;transform:scaleY(.15)}to{opacity:1;transform:scaleY(1)}}
 @keyframes lk-bloom{from{opacity:0}to{opacity:1}}
-@keyframes lk-breathe{0%,100%{opacity:1}50%{opacity:.8}}
-/* Covered by a video modal: a breathing SVG repaints every frame for nothing. */
-html[data-video-modal] [data-lk-light] *{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){
   [data-lk-light] .lk-lit,[data-lk-light] .lk-halo,[data-lk-light] .lk-beam,[data-lk-light] .lk-pool{animation:none!important}
 }`

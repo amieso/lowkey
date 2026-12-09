@@ -71,7 +71,7 @@ End-to-end flow for turning a source URL (x.com / YouTube / local file) into a l
 
 **Brand mark** (`src/lib/brand-mark.ts`):
 - The logo is a "lowkey light" (recessed downlight, warm beam, floor pool), defined once as SVG strings in three variants: `glow` (header, OG), `tile` (apple icon, email), `small` (favicon)
-- `LowkeyLight` (`src/components/ui/lowkey-light.tsx`) renders it in the header; `on` flips at intro completion and plays a CSS switch-on flicker, then a slow breathe
+- `LowkeyLight` (`src/components/ui/lowkey-light.tsx`) renders it in the header; `on` flips at intro completion and plays a CSS switch-on flicker, then holds steady (no infinite CSS loop on the SVG: it can't be composited and forced a main-thread frame every refresh)
 - `npm run brand` regenerates `src/app/icon.{svg,png}`, `apple-icon.png`, `public/logo-{black,email}.png` and `public/og.png` (headless Chrome for the Kanit wordmark). Re-run after changing the mark
 
 **Data Layer**:
