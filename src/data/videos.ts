@@ -2205,6 +2205,28 @@ export const videos: Video[] = [
     featured: false,
     publishedDate: '2026-12-08',
   },
+  {
+    id: '104',
+    slug: 'explore',
+    companySlug: 'anthropic',
+    title: 'Claude Explore',
+    company: 'Anthropic',
+    companyLogoUrl: 'https://img.logo.dev/anthropic.com?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark',
+    companyFounded: 2021,
+    description: 'Anthropic introduces Explore, a new page in Claude for browsing artifacts other people have shared and remixing them into your own version — with a public gallery for everyone and private Explore pages for Team and Enterprise orgs.',
+    videoUrl: 'https://stream.mux.com/rVoOwG4AkrK3HQmxoywEsSLFmJgr4HgAQljzHEQkIIQ.m3u8',
+    thumbnailUrl: 'https://image.mux.com/rVoOwG4AkrK3HQmxoywEsSLFmJgr4HgAQljzHEQkIIQ/thumbnail.webp?time=5',
+    duration: 56,
+    aspectRatio: '16:9',
+    websiteUrl: 'https://claude.com',
+    twitterUrl: 'https://x.com/claudeai',
+    sourceUrl: 'https://x.com/claudeai/status/2130738235211129256',
+    credits: [
+      { role: 'In-house', name: 'Anthropic', handle: 'AnthropicAI', url: 'https://anthropic.com', bio: 'AI safety and research company, and the maker of Claude. Builds frontier models with a focus on safety and reliability.', contactUrl: 'https://x.com/AnthropicAI', imageUrl: 'https://img.logo.dev/anthropic.com?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark', twitterHandle: 'AnthropicAI' }
+    ],
+    featured: false,
+    publishedDate: '2026-12-09',
+  },
   // INGEST_ANCHOR — scripts/ingest.mjs inserts new video drafts above this line. Keep it.
 ]
 

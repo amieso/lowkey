@@ -6571,5 +6571,85 @@
       "#81878a"
     ],
     "lightDark": "dark"
+  },
+  "104": {
+    "launchType": "feature-release",
+    "styleTags": [
+      "product-ui",
+      "motion-graphics",
+      "kinetic-typography",
+      "3d-render"
+    ],
+    "visualSummary": "A warm off-white, serif-typed piece that opens with multiplayer cursors gathering around a single line of text, then bursts into an orbit of artifact thumbnails before sweeping through Claude's Explore gallery. A cursor named June opens an office-plan artifact, makes her own copy and asks Claude to show how the building holds heat, turning the 3D floor plate into a glowing day-to-night thermal map that she shares back to her team before the Claude wordmark closes.",
+    "onScreenText": [
+      {
+        "time": 0,
+        "text": "Start with a good idea"
+      },
+      {
+        "time": 2,
+        "text": "Start with everyone's good ideas"
+      },
+      {
+        "time": 4,
+        "text": "Introducing Explore"
+      },
+      {
+        "time": 14,
+        "text": "I'm in the mood for anything"
+      },
+      {
+        "time": 18,
+        "text": "Find inspiration and make it yours"
+      },
+      {
+        "time": 20,
+        "text": "Explore — My team · Everyone"
+      },
+      {
+        "time": 25,
+        "text": "Make your own"
+      },
+      {
+        "time": 28,
+        "text": "Show me how the building holds heat so I can plan the ductwork."
+      },
+      {
+        "time": 41,
+        "text": "Needs more heat"
+      },
+      {
+        "time": 43,
+        "text": "Share"
+      },
+      {
+        "time": 51,
+        "text": "Make room for new ideas"
+      },
+      {
+        "time": 54,
+        "text": "Claude"
+      }
+    ],
+    "pacing": {
+      "cuts": 2,
+      "cutsPerMinute": 2.1,
+      "avgShotSeconds": 18.7
+    },
+    "audio": {
+      "hasAudio": true,
+      "hasSpeech": false,
+      "speechShare": 0,
+      "language": null,
+      "hasMusic": true
+    },
+    "palette": [
+      "#fafbf6",
+      "#f2f3ed",
+      "#5d5e62",
+      "#dbdcd5",
+      "#faf8f3"
+    ],
+    "lightDark": "light"
   }
 }

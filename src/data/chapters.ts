@@ -748,6 +748,13 @@ const videoChapters: Record<string, Chapter[]> = {
     { id: 'c4', title: 'Bridge Jump, Late Winner', startTime: 34, beat: 'in-action' },
     { id: 'c5', title: 'Change the Ending', startTime: 48, beat: 'cta' },
   ],
+  '104': [ // Anthropic — Claude Explore (56s)
+    { id: 'c1', title: 'Everyone\'s Good Ideas', startTime: 0, beat: 'hook' },
+    { id: 'c2', title: 'Browsing the Gallery', startTime: 8, beat: 'solution' },
+    { id: 'c3', title: 'Team Picks', startTime: 18, beat: 'in-action' },
+    { id: 'c4', title: 'Remixing a Heat Map', startTime: 27, beat: 'in-action' },
+    { id: 'c5', title: 'Make Room for Ideas', startTime: 50, beat: 'cta' },
+  ],
 }
 
 export function getChaptersForVideo(videoId: string): Chapter[] {
