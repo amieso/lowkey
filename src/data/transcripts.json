@@ -7905,5 +7905,15 @@
         "text": "We're teaching it to let the right agents in."
       }
     ]
+  },
+  "103": {
+    "language": "en",
+    "segments": [
+      {
+        "start": 0,
+        "end": 23.1,
+        "text": "Now, imagine that for everything you've ever shot."
+      }
+    ]
   }
 }

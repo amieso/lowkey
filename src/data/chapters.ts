@@ -741,6 +741,13 @@ const videoChapters: Record<string, Chapter[]> = {
     { id: 'c5', title: 'Telling Agents Apart', startTime: 46, beat: 'proof' },
     { id: 'c6', title: 'Trusted Agents Through', startTime: 56, beat: 'cta' },
   ],
+  '103': [ // ORB Dynamics — Altera (54s)
+    { id: 'c1', title: 'Iceberg Dead Ahead', startTime: 0, beat: 'hook' },
+    { id: 'c2', title: 'Reshooting the Collision', startTime: 10, beat: 'solution' },
+    { id: 'c3', title: 'Redrawing the Battlefield', startTime: 24, beat: 'in-action' },
+    { id: 'c4', title: 'Bridge Jump, Late Winner', startTime: 34, beat: 'in-action' },
+    { id: 'c5', title: 'Change the Ending', startTime: 48, beat: 'cta' },
+  ],
 }
 
 export function getChaptersForVideo(videoId: string): Chapter[] {

@@ -2184,6 +2184,27 @@ export const videos: Video[] = [
     featured: false,
     publishedDate: '2026-12-08',
   },
+  {
+    id: '103',
+    slug: 'altera',
+    companySlug: 'orb-dynamics',
+    title: 'Altera',
+    company: 'ORB Dynamics',
+    companyLogoUrl: 'https://img.logo.dev/orbstudio.ai?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark',
+    description: 'ORB Dynamics unveils Altera, a post-production reshoot tool that turns recorded footage into editable 3D environments — a liner steered clear of its iceberg, an army redrawn across a battlefield, a car dropped onto a collapsing bridge and a penalty kick rerouted into the net. Each shot dissolves into a point cloud, gets re-blocked in ORB Studio\'s editor, then re-renders as finished film; now in private beta.',
+    videoUrl: 'https://stream.mux.com/5VZzJQdVTPyWcinpmegPJyj01UaCeog9qSQ3TwcpP2eA.m3u8',
+    thumbnailUrl: 'https://image.mux.com/5VZzJQdVTPyWcinpmegPJyj01UaCeog9qSQ3TwcpP2eA/thumbnail.webp?time=5',
+    duration: 54,
+    aspectRatio: '16:9',
+    websiteUrl: 'https://orbstudio.ai',
+    sourceUrl: 'https://x.com/berktugmutlu/status/2130331582435307988',
+    credits: [
+      { role: 'In-house', name: 'ORB Dynamics', handle: 'orbstudio.ai', url: 'https://orbstudio.ai', bio: 'Maker of ORB Studio, a browser-based AI film studio for writing, previsualizing, shooting and editing a film in one place.', contactUrl: 'https://orbstudio.ai', imageUrl: 'https://img.logo.dev/orbstudio.ai?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark' },
+      { role: 'Founder', name: 'Berktug Mutlu', handle: 'berktugmutlu', url: 'https://orbstudio.ai', bio: 'Co-founder & CEO of ORB Dynamics, the company behind ORB Studio and Altera.', contactUrl: 'https://x.com/berktugmutlu', imageUrl: 'https://unavatar.io/x/berktugmutlu', twitterHandle: 'berktugmutlu' }
+    ],
+    featured: false,
+    publishedDate: '2026-12-08',
+  },
   // INGEST_ANCHOR — scripts/ingest.mjs inserts new video drafts above this line. Keep it.
 ]
 

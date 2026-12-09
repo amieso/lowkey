@@ -6507,5 +6507,69 @@
       "#000206"
     ],
     "lightDark": "dark"
+  },
+  "103": {
+    "launchType": "product-launch",
+    "styleTags": [
+      "cinematic",
+      "3d-render",
+      "product-ui",
+      "live-action"
+    ],
+    "visualSummary": "A dark, blockbuster-graded film that stages famous-looking scenes — an ocean liner nearing an iceberg, torch-lit armies, a car leaping a broken canyon bridge, a stadium penalty kick — then shatters each shot into a glowing point cloud inside a sleek editor UI where objects are dragged and re-pathed before cutting back to the re-rendered live-action result. A co-founder delivers one line on deck before white-on-black type closes it out.",
+    "onScreenText": [
+      {
+        "time": 0,
+        "text": "ALTERA"
+      },
+      {
+        "time": 11,
+        "text": "RESHOOT"
+      },
+      {
+        "time": 19,
+        "text": "Berktug Mutlu, Co-founder, CEO"
+      },
+      {
+        "time": 20,
+        "text": "Now imagine that for everything you've ever shot."
+      },
+      {
+        "time": 48,
+        "text": "What if you could change the ending of everything you see?"
+      },
+      {
+        "time": 50,
+        "text": "Altera is now in private beta"
+      },
+      {
+        "time": 51,
+        "text": "Join the waitlist at orbstudio.ai"
+      },
+      {
+        "time": 52,
+        "text": "ORB Dynamics"
+      }
+    ],
+    "pacing": {
+      "cuts": 7,
+      "cutsPerMinute": 7.8,
+      "avgShotSeconds": 6.8
+    },
+    "audio": {
+      "hasAudio": true,
+      "hasSpeech": true,
+      "speechShare": 0.43,
+      "language": "en",
+      "hasMusic": true
+    },
+    "palette": [
+      "#020305",
+      "#323941",
+      "#17171b",
+      "#4a525b",
+      "#81878a"
+    ],
+    "lightDark": "dark"
   }
 }
