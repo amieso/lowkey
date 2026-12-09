@@ -26,6 +26,9 @@ const SOLO_DELAY_MS = 450
 const SWIPE_CLOSE_THRESHOLD = 56
 const WHEEL_CLOSE_THRESHOLD = 140
 const WHEEL_RESET_MS = 180
+// Wheel silence that ends the swallowed close gesture, and its hard cap.
+const MOMENTUM_QUIET_MS = 400
+const MOMENTUM_MAX_MS = 4000
 // On phones the expanded video is pinned near the top rather than centered, and
 // all its chrome stacks in the letterbox space below (see MobilePlayerPanel), so
 // the box is capped at just over half the viewport height to leave room.
@@ -466,21 +469,20 @@ export const VideoCard = memo(function VideoCard({
     closeForVerticalGesture(touch.clientX - start.x, touch.clientY - start.y)
   }, [closeForVerticalGesture])
 
-  // After a scroll-to-close, hold the scroll lock AND swallow the trackpad's
-  // momentum tail so it can't scroll the page once the lock releases. DOM
-  // wheel events carry no gesture-phase info, and the tail's delivered events
-  // can gap well past 100ms (coalescing, tiny deltas) — any quiet-window
-  // timer races those gaps and loses, letting leftovers scroll the
-  // just-unlocked page. So identify the tail by its shape instead: momentum
-  // deltas only decay, so swallow while they do and release the moment a
-  // rising delta or a direction flip shows up (that's a NEW gesture, which
-  // must scroll normally). Quiet timer and hard cap remain as backstops.
+  // After a scroll-to-close, hold the scroll lock AND swallow the rest of the
+  // gesture that closed it: the finger is usually still moving when the
+  // threshold trips, and the trackpad's momentum tail follows. That whole
+  // stream belongs to the close; only the NEXT gesture may scroll the page.
+  // DOM wheel events carry no phase info, and delta shape is useless here (the
+  // live-finger part rises and falls arbitrarily, so a "rising delta = new
+  // gesture" rule released mid-swipe and leaked into a page scroll). So a new
+  // gesture is: a quiet gap, or a reversal of direction. The hard cap only
+  // exists so a pathological stream can't hold the page hostage.
   // Runs independently of `isExpanded` so it survives the close it triggers.
-  const guardScrollMomentum = useCallback(() => {
+  const guardScrollMomentum = useCallback((direction: number) => {
     setMomentumGuard(true)
     const started = performance.now()
-    let last = Infinity
-    let idle = setTimeout(end, 450)
+    let idle = setTimeout(end, MOMENTUM_QUIET_MS)
     function end() {
       clearTimeout(idle)
       window.removeEventListener('wheel', swallow, true)
@@ -488,18 +490,15 @@ export const VideoCard = memo(function VideoCard({
     }
     function swallow(event: WheelEvent) {
       const mag = Math.abs(event.deltaY)
-      const freshGesture =
-        mag > last * 1.3 + 4 ||
-        Math.abs(event.deltaX) > mag ||
-        performance.now() - started > 2000
-      if (freshGesture) {
+      const reversed = mag > 2 && Math.sign(event.deltaY) !== direction
+      const sideways = Math.abs(event.deltaX) > mag
+      if (reversed || sideways || performance.now() - started > MOMENTUM_MAX_MS) {
         end()
         return
       }
-      last = mag
       event.preventDefault()
       clearTimeout(idle)
-      idle = setTimeout(end, 450)
+      idle = setTimeout(end, MOMENTUM_QUIET_MS)
     }
     window.addEventListener('wheel', swallow, { passive: false, capture: true })
   }, [])
@@ -518,7 +517,7 @@ export const VideoCard = memo(function VideoCard({
 
       if (Math.abs(wheelDeltaRef.current) >= WHEEL_CLOSE_THRESHOLD) {
         wheelDeltaRef.current = 0
-        guardScrollMomentum()
+        guardScrollMomentum(Math.sign(event.deltaY))
         onClose?.()
       }
     }
