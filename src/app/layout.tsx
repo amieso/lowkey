@@ -35,6 +35,12 @@ export const viewport = {
 const TAGLINE = 'The rumors are true. These are the best product launch videos.'
 const DESCRIPTION = `${TAGLINE} Subscribe to get the latest launches delivered to your inbox.`
 
+// Link previews are cached by image URL; bump ?v= whenever og.png changes.
+const OG_IMAGE = '/og.png?v=2'
+// X overlays the card title on the image and has no setting to hide it. An
+// invisible character (U+200E) blanks it there; og:title still serves everyone else.
+const X_BLANK_TITLE = '\u200E'
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -50,7 +56,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/og.png',
+        url: OG_IMAGE,
         width: 1200,
         height: 630,
         alt: `Lowkey - ${TAGLINE}`,
@@ -59,9 +65,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Lowkey - The best product launch videos',
+    title: X_BLANK_TITLE,
     description: DESCRIPTION,
-    images: ['/og.png'],
+    images: [OG_IMAGE],
   },
 }
 
