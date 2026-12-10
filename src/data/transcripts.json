@@ -8134,5 +8134,85 @@
         "text": "The sheer volume of creators, and the fact that all of them get these multi-dollar CPMs at scale, it's pretty beautiful."
       }
     ]
+  },
+  "108": {
+    "language": "en",
+    "segments": [
+      {
+        "start": 0,
+        "end": 3,
+        "text": "I'm Mohamed, founder and CEO of Idogram."
+      },
+      {
+        "start": 3,
+        "end": 10,
+        "text": "Today we are excited to release our new open image model, Idogram 4.6 Dev."
+      },
+      {
+        "start": 10,
+        "end": 15,
+        "text": "Fine-tune it, modify it, own it and build it into your own products."
+      },
+      {
+        "start": 15,
+        "end": 21,
+        "text": "It's a 9 billion parameter diffusion model and the most precise edit model in the industry."
+      },
+      {
+        "start": 21,
+        "end": 26,
+        "text": "It only changes what you ask for and keeps everything else the same."
+      },
+      {
+        "start": 26,
+        "end": 34,
+        "text": "It's especially strong at color variations, adding and removing objects and keeping your characters consistent."
+      },
+      {
+        "start": 34,
+        "end": 36,
+        "text": "All in native 4K."
+      },
+      {
+        "start": 36,
+        "end": 43,
+        "text": "Best of all, you can run it on your own device at home without uploading your IP to the cloud."
+      },
+      {
+        "start": 43,
+        "end": 46,
+        "text": "I'm grateful to the open source community."
+      },
+      {
+        "start": 46,
+        "end": 50,
+        "text": "We heard your feedback on our 4.0 launch and got back to work."
+      },
+      {
+        "start": 50,
+        "end": 57,
+        "text": "The new model understands natural language and the safety filter doesn't block harmless content."
+      },
+      {
+        "start": 57,
+        "end": 64,
+        "text": "The full precision weights are available to the smaller versions ready for everyday GPUs."
+      },
+      {
+        "start": 64,
+        "end": 71,
+        "text": "And the license is much more open, free for commercial use if your business makes under a million dollars a year."
+      },
+      {
+        "start": 71,
+        "end": 77,
+        "text": "We are partnering with Hugging Face and Comfy UI to bring it to you across platforms."
+      },
+      {
+        "start": 77,
+        "end": 83,
+        "text": "Thank you, keep your feedback coming and as always, think it, make it, own it."
+      }
+    ]
   }
 }

@@ -6893,5 +6893,129 @@
       "#301d1e"
     ],
     "lightDark": "dark"
+  },
+  "108": {
+    "launchType": "model-release",
+    "styleTags": [
+      "talking-head",
+      "kinetic-typography",
+      "motion-graphics",
+      "mixed-media"
+    ],
+    "visualSummary": "A founder-to-camera film with Mohammad Norouzi in a blue striped sweater in a warm, plant-filled living room, intercut with serif kinetic captions and dark motion-graphic cards. Mid-film the model edits him live — his sweater cycles through red, checkerboard and plaid — before a run of painterly portraits shows consistent-character edits, then quantized-weight 3D glyphs, Hugging Face and Comfy logos, and a clean white end card with a QR code.",
+    "onScreenText": [
+      {
+        "time": 0,
+        "text": "Ideogram 4.6 Dev"
+      },
+      {
+        "time": 1,
+        "text": "Mohammad Norouzi, Founder & CEO, Ideogram"
+      },
+      {
+        "time": 6,
+        "text": "Open Image Model"
+      },
+      {
+        "time": 10,
+        "text": "Fine-tune"
+      },
+      {
+        "time": 11,
+        "text": "Modify"
+      },
+      {
+        "time": 12,
+        "text": "Own it"
+      },
+      {
+        "time": 13,
+        "text": "Build it"
+      },
+      {
+        "time": 16,
+        "text": "9 Billion"
+      },
+      {
+        "time": 18,
+        "text": "The most precise Edit model"
+      },
+      {
+        "time": 34,
+        "text": "Native 4K"
+      },
+      {
+        "time": 46,
+        "text": "#1 Text-to-image model"
+      },
+      {
+        "time": 50,
+        "text": "Got back to work"
+      },
+      {
+        "time": 52,
+        "text": "Natural Language"
+      },
+      {
+        "time": 54,
+        "text": "No more overfiltering"
+      },
+      {
+        "time": 58,
+        "text": "Full precision weights are available"
+      },
+      {
+        "time": 63,
+        "text": "Full precision · 8-bit · 4-bit"
+      },
+      {
+        "time": 67,
+        "text": "Free for Commercial"
+      },
+      {
+        "time": 69,
+        "text": "under $1 million"
+      },
+      {
+        "time": 72,
+        "text": "We're partnering with Hugging Face, Comfy"
+      },
+      {
+        "time": 79,
+        "text": "Feedback Coming"
+      },
+      {
+        "time": 82,
+        "text": "Think it. Make it. Own it."
+      },
+      {
+        "time": 84,
+        "text": "Ideogram 4.6 Dev Open-weights"
+      },
+      {
+        "time": 86,
+        "text": "Learn more & download the weights now. ideogram.ai/models/4.6-dev"
+      }
+    ],
+    "pacing": {
+      "cuts": 16,
+      "cutsPerMinute": 10.8,
+      "avgShotSeconds": 5.2
+    },
+    "audio": {
+      "hasAudio": true,
+      "hasSpeech": true,
+      "speechShare": 0.93,
+      "language": "en",
+      "hasMusic": true
+    },
+    "palette": [
+      "#161821",
+      "#533e38",
+      "#b1a399",
+      "#927d6e",
+      "#d7c7bf"
+    ],
+    "lightDark": "dark"
   }
 }

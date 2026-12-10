@@ -2293,6 +2293,28 @@ export const videos: Video[] = [
     featured: false,
     publishedDate: '2026-12-09',
   },
+  {
+    id: '108',
+    slug: '4-6-dev',
+    companySlug: 'ideogram',
+    title: 'Ideogram 4.6 Dev',
+    company: 'Ideogram',
+    companyLogoUrl: 'https://img.logo.dev/ideogram.ai?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark',
+    companyFounded: 2022,
+    description: 'Ideogram 4.6 Dev is the company\'s new open-weights image model — a 9B-parameter diffusion model pitched as the most precise editor around, taking instructions in natural language or JSON and shipping full weights under a permissive license for teams to fine-tune and build into their own products.',
+    videoUrl: 'https://stream.mux.com/ypPzn601N01s1vX9qiBx302uPUhNj02a8w3Gj01500IBACaMs.m3u8',
+    thumbnailUrl: 'https://image.mux.com/ypPzn601N01s1vX9qiBx302uPUhNj02a8w3Gj01500IBACaMs/thumbnail.webp?time=5',
+    duration: 89,
+    aspectRatio: '16:9',
+    websiteUrl: 'https://ideogram.ai',
+    twitterUrl: 'https://x.com/ideogram_ai',
+    sourceUrl: 'https://x.com/ideogram_ai/status/2130708995627507861',
+    credits: [
+      { role: 'In-house', name: 'Ideogram', handle: 'ideogram_ai', url: 'https://ideogram.ai', bio: 'AI image generation company known for accurate in-image typography, building text-to-image and editing models for designers and creators.', contactUrl: 'https://x.com/ideogram_ai', imageUrl: 'https://img.logo.dev/ideogram.ai?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark', twitterHandle: 'ideogram_ai' }
+    ],
+    featured: false,
+    publishedDate: '2026-12-09',
+  },
   // INGEST_ANCHOR — scripts/ingest.mjs inserts new video drafts above this line. Keep it.
 ]
 

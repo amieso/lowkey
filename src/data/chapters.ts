@@ -775,6 +775,14 @@ const videoChapters: Record<string, Chapter[]> = {
     { id: 'c3', title: 'Creators Paid at Scale', startTime: 25, beat: 'solution' },
     { id: 'c4', title: 'Whop Powers Vyro', startTime: 31, beat: 'cta' },
   ],
+  '108': [ // Ideogram — Ideogram 4.6 Dev (89s)
+    { id: 'c1', title: 'An Open Image Model', startTime: 0, beat: 'hook' },
+    { id: 'c2', title: 'Edits That Stay Put', startTime: 15, beat: 'solution' },
+    { id: 'c3', title: 'Native 4K at Home', startTime: 34, beat: 'in-action' },
+    { id: 'c4', title: 'Heeding the Community', startTime: 43, beat: 'proof' },
+    { id: 'c5', title: 'Weights and License', startTime: 57, beat: 'solution' },
+    { id: 'c6', title: 'Hugging Face and Comfy', startTime: 72, beat: 'cta' },
+  ],
 }
 
 export function getChaptersForVideo(videoId: string): Chapter[] {
