@@ -7017,5 +7017,80 @@
       "#d7c7bf"
     ],
     "lightDark": "dark"
+  },
+  "109": {
+    "launchType": "product-launch",
+    "styleTags": [
+      "product-ui",
+      "cinematic",
+      "kinetic-typography"
+    ],
+    "visualSummary": "Rendered iPhone, iPad and MacBook devices float in front of softly blurred, warmly lit interiors — dawn bedroom, sunlit office, a dim living room at night — as the camera pushes into crisp Moonstone UI: Lock Screen live activities, agent chats, automations, approval prompts, a glowing-avatar voice call and boarding passes. Short white captions punctuate each section before a dark Moonstone wordmark and moonstone.chat end card.",
+    "onScreenText": [
+      {
+        "time": 1,
+        "text": "OpenClaw · Hermes"
+      },
+      {
+        "time": 11,
+        "text": "Just say it"
+      },
+      {
+        "time": 18,
+        "text": "A chat for every topic"
+      },
+      {
+        "time": 25,
+        "text": "Automations, built in"
+      },
+      {
+        "time": 32,
+        "text": "Approve with a tap"
+      },
+      {
+        "time": 39,
+        "text": "Plans. Goals. Subagents."
+      },
+      {
+        "time": 46,
+        "text": "Make it yours"
+      },
+      {
+        "time": 52,
+        "text": "Jump on a call"
+      },
+      {
+        "time": 60,
+        "text": "Watch it work"
+      },
+      {
+        "time": 74,
+        "text": "Moonstone"
+      },
+      {
+        "time": 76,
+        "text": "moonstone.chat · Now in beta for iPhone, iPad, and Mac"
+      }
+    ],
+    "pacing": {
+      "cuts": 16,
+      "cutsPerMinute": 12.2,
+      "avgShotSeconds": 4.6
+    },
+    "audio": {
+      "hasAudio": true,
+      "hasSpeech": false,
+      "speechShare": 0,
+      "language": null,
+      "hasMusic": true
+    },
+    "palette": [
+      "#150e0c",
+      "#b2aaa6",
+      "#645250",
+      "#f6f6f6",
+      "#ececec"
+    ],
+    "lightDark": "mixed"
   }
 }

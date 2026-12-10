@@ -2315,6 +2315,27 @@ export const videos: Video[] = [
     featured: false,
     publishedDate: '2026-12-09',
   },
+  {
+    id: '109',
+    slug: 'launch',
+    companySlug: 'moonstone',
+    title: 'Moonstone',
+    company: 'Moonstone',
+    companyLogoUrl: 'https://img.logo.dev/moonstone.chat?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark',
+    description: 'Moonstone is a native iPhone, iPad and Mac client for self-hosted OpenClaw and Hermes agents — connecting straight to your gateway for per-task chats, live-streamed steps, an approvals inbox, Lock Screen updates and voice calls, instead of squeezing agents through a Telegram bot.',
+    videoUrl: 'https://stream.mux.com/ho4uL5yTmuWUYZSX2rvJvFqN7uRxxv1Q7tbV2kG6SEY.m3u8',
+    thumbnailUrl: 'https://image.mux.com/ho4uL5yTmuWUYZSX2rvJvFqN7uRxxv1Q7tbV2kG6SEY/thumbnail.webp?time=5',
+    duration: 79,
+    aspectRatio: '16:9',
+    websiteUrl: 'https://moonstone.chat',
+    twitterUrl: 'https://x.com/linuz90',
+    sourceUrl: 'https://x.com/linuz90/status/2131038681184280668',
+    credits: [
+      { role: 'Creator', name: 'Fabrizio Rinaldi', handle: 'linuz90', url: 'https://moonstone.chat', bio: 'Designer and indie maker, co-founder of Typefully. Built Moonstone, native Apple apps for OpenClaw and Hermes agents.', contactUrl: 'https://x.com/linuz90', imageUrl: 'https://unavatar.io/x/linuz90', twitterHandle: 'linuz90' }
+    ],
+    featured: false,
+    publishedDate: '2026-12-10',
+  },
   // INGEST_ANCHOR — scripts/ingest.mjs inserts new video drafts above this line. Keep it.
 ]
 

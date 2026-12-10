@@ -783,6 +783,14 @@ const videoChapters: Record<string, Chapter[]> = {
     { id: 'c5', title: 'Weights and License', startTime: 57, beat: 'solution' },
     { id: 'c6', title: 'Hugging Face and Comfy', startTime: 72, beat: 'cta' },
   ],
+  '109': [ // Moonstone — Moonstone (79s)
+    { id: 'c1', title: 'Agents on the Lock Screen', startTime: 0, beat: 'hook' },
+    { id: 'c2', title: 'Voice and Topic Chats', startTime: 11, beat: 'solution' },
+    { id: 'c3', title: 'Automations and Approvals', startTime: 25, beat: 'in-action' },
+    { id: 'c4', title: 'Subagents on Mac', startTime: 39, beat: 'in-action' },
+    { id: 'c5', title: 'Custom Agents, Voice Calls', startTime: 46, beat: 'in-action' },
+    { id: 'c6', title: 'Lisbon Trip Check-in', startTime: 60, beat: 'proof' },
+  ],
 }
 
 export function getChaptersForVideo(videoId: string): Chapter[] {
