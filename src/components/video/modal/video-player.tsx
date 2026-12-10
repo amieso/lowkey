@@ -16,7 +16,7 @@ export interface VideoPlayerHandle {
   getQualityLevels: () => QualityLevel[]
   getCurrentQuality: () => number
   setQuality: (index: number) => void
-  /** Pre-fetch the top rendition (hover/expand) so it's already sharp by click. */
+  /** Load the top rendition from the next segment on. */
   setUpscale: (on: boolean) => void
   /** Jump to the start in full quality, dropping any low-res preview buffer. */
   restart: () => void
@@ -38,13 +38,23 @@ interface VideoPlayerProps {
 // video is expanded and actually being watched.
 // 3s is under one ~5s Mux segment on purpose: a preview fetches its second
 // segment only ~2s into playback, so when a screenful of cards starts at once
-// every card's first segment goes ahead of anyone's second.
+// every card's first segment goes ahead of anyone's second. (Deepening it once
+// a card plays was tried: on 25Mbps it made the grid stall more, not less.)
 const PREVIEW_BUFFER_LENGTH = 3
+// Switch to the sharp rendition only with this much still to play (seconds).
+const UPSCALE_MIN_AHEAD = 2
 const WATCHING_BUFFER_LENGTH = 30
 // maxBufferLength alone is only a FLOOR: hls.js keeps filling up to 60MB, i.e.
 // the whole video, per preview. maxMaxBufferLength is the actual cap.
 const WATCHING_BUFFER_CAP = 120
 const MAX_MEDIA_RECOVERIES = 3
+// Shift the media timeline slightly off zero. hls.js aligns timestamps to the
+// first segment it loads; when that isn't segment 0 (previews start at 5s),
+// segment 0 can land a few ms BEFORE zero, where the browser drops its only
+// keyframe. Going back to the start then hangs, refetching it forever. That hit
+// 14 of 107 videos. Seeks to the start are nudged past the shift.
+const TIMELINE_OFFSET = 0.1
+const EARLIEST_TIME = 0.15
 const MAX_RETRY_DELAY_MS = 8000
 
 export const VideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(
@@ -77,7 +87,16 @@ export const VideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(
       if (!hls || hls.levels.length === 0) return
       if (upscaleRef.current) {
         hls.config.capLevelToPlayerSize = false
-        hls.nextLevel = hls.levels.length - 1
+        // Nearly out of buffer mid-play: get one more small segment first (it's
+        // re-applied when that lands), or the video freezes waiting for a big one.
+        const videoEl = videoRef.current
+        if (videoEl && videoEl.readyState >= 2 && videoEl.currentTime > 0.1) {
+          const { buffered, currentTime } = videoEl
+          const end = buffered.length > 0 ? buffered.end(buffered.length - 1) : 0
+          if (end - currentTime < UPSCALE_MIN_AHEAD) return
+        }
+        // loadLevel, not nextLevel: that one aborts the segment in flight.
+        hls.loadLevel = hls.levels.length - 1
       } else {
         // On a fresh preview this also overrides startLevel, so ABR picks the
         // first rendition (usually 480p). That's wanted: the first segment is
@@ -96,7 +115,7 @@ export const VideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(
     const restart = useCallback(() => {
       const videoEl = videoRef.current
       if (!videoEl) return
-      if (videoEl.currentTime > 0.1) videoEl.currentTime = 0
+      if (videoEl.currentTime > 0.2) videoEl.currentTime = 0
       const hls = hlsRef.current
       // currentLevel (unlike nextLevel) flushes everything buffered. Otherwise
       // the preview's small segment plays full-screen once playback reaches it.
@@ -122,7 +141,11 @@ export const VideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(
     useEffect(() => {
       const videoEl = videoRef.current
       if (!videoEl || !src) return
-      const initialTime = initialTimeRef.current
+      // In this player's own timeline, which hls.js runs slightly shifted.
+      const initialTime =
+        initialTimeRef.current > 0 && Hls.isSupported()
+          ? initialTimeRef.current + TIMELINE_OFFSET
+          : initialTimeRef.current
       let hasAppliedInitialTime = false
 
       const applyInitialTime = () => {
@@ -182,6 +205,7 @@ export const VideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(
           // Skip the bandwidth probe; commit to the start level immediately.
           testBandwidth: false,
           // Fetch the segment at the start point first, not segment 0.
+          timelineOffset: TIMELINE_OFFSET,
           startPosition: initialTime > 0 ? initialTime : -1,
           maxBufferLength: PREVIEW_BUFFER_LENGTH,
           maxMaxBufferLength: PREVIEW_BUFFER_LENGTH,
@@ -189,6 +213,11 @@ export const VideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(
         hlsRef.current = hls
         hls.loadSource(src)
         hls.attachMedia(videoEl)
+
+        const keepOffZero = () => {
+          if (videoEl.currentTime < EARLIEST_TIME - 0.01) videoEl.currentTime = EARLIEST_TIME
+        }
+        videoEl.addEventListener('seeking', keepOffZero)
 
         hls.on(Hls.Events.MANIFEST_PARSED, (_event, data) => {
           const levels: QualityLevel[] = data.levels.map((level, index) => ({
@@ -209,7 +238,10 @@ export const VideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(
         let failures = 0
         let mediaFailures = 0 // never reset: a bad segment can buffer, then fail to decode
         let recoveryTimer: number | undefined
-        hls.on(Hls.Events.FRAG_BUFFERED, () => { failures = 0 })
+        hls.on(Hls.Events.FRAG_BUFFERED, () => {
+          failures = 0
+          if (upscaleRef.current && hls.autoLevelEnabled) applyUpscale()
+        })
         hls.on(Hls.Events.ERROR, (_event, data) => {
           if (!data.fatal) return
           const isMediaError = data.type === Hls.ErrorTypes.MEDIA_ERROR
@@ -238,6 +270,7 @@ export const VideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(
           videoEl.removeEventListener('loadedmetadata', handleLoadedMetadata)
           videoEl.removeEventListener('ended', handleEnded)
           window.clearTimeout(recoveryTimer)
+          videoEl.removeEventListener('seeking', keepOffZero)
           hls.destroy()
           hlsRef.current = null
           setQualityLevels([])
