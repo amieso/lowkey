@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
-    "prebuild": "node scripts/sync-metrics.mjs",
+    "prebuild": "node scripts/sync-metrics.mjs && node scripts/sync-placeholders.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",

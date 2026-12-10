@@ -18,6 +18,8 @@ export interface VideoPlayerHandle {
   setQuality: (index: number) => void
   /** Pre-fetch the top rendition (hover/expand) so it's already sharp by click. */
   setUpscale: (on: boolean) => void
+  /** Jump to the start in full quality, dropping any low-res preview buffer. */
+  restart: () => void
 }
 
 interface VideoPlayerProps {
@@ -49,6 +51,8 @@ export const VideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(
   function VideoPlayer({ src, className = '', startMuted = true, initialTime = 0, expanded = false, backgrounded = false, onQualityLevelsChange }, ref) {
     const videoRef = useRef<HTMLVideoElement>(null)
     const hlsRef = useRef<Hls | null>(null)
+    // Latched: only where playback STARTS. A later change must not rebuild hls.
+    const initialTimeRef = useRef(initialTime)
     const upscaleRef = useRef(false)
     const [qualityLevels, setQualityLevels] = useState<QualityLevel[]>([])
     const [currentQuality, setCurrentQuality] = useState(-1) // -1 = auto
@@ -89,6 +93,16 @@ export const VideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(
       applyUpscale()
     }, [applyUpscale])
 
+    const restart = useCallback(() => {
+      const videoEl = videoRef.current
+      if (!videoEl) return
+      if (videoEl.currentTime > 0.1) videoEl.currentTime = 0
+      const hls = hlsRef.current
+      // currentLevel (unlike nextLevel) flushes everything buffered. Otherwise
+      // the preview's small segment plays full-screen once playback reaches it.
+      if (hls && upscaleRef.current && hls.levels.length > 0) hls.currentLevel = hls.levels.length - 1
+    }, [])
+
     useImperativeHandle(ref, () => ({
       play: () => videoRef.current?.play().catch(() => {}),
       pause: () => videoRef.current?.pause(),
@@ -102,11 +116,13 @@ export const VideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(
       getCurrentQuality,
       setQuality,
       setUpscale,
-    }), [getQualityLevels, getCurrentQuality, setQuality, setUpscale])
+      restart,
+    }), [getQualityLevels, getCurrentQuality, setQuality, setUpscale, restart])
 
     useEffect(() => {
       const videoEl = videoRef.current
       if (!videoEl || !src) return
+      const initialTime = initialTimeRef.current
       let hasAppliedInitialTime = false
 
       const applyInitialTime = () => {
@@ -162,6 +178,8 @@ export const VideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(
           capLevelToPlayerSize: true,
           // Skip the bandwidth probe; commit to the start level immediately.
           testBandwidth: false,
+          // Fetch the segment at the start point first, not segment 0.
+          startPosition: initialTime > 0 ? initialTime : -1,
           maxBufferLength: PREVIEW_BUFFER_LENGTH,
           maxMaxBufferLength: PREVIEW_BUFFER_LENGTH,
         })
@@ -237,7 +255,7 @@ export const VideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(
         videoEl.removeEventListener('loadedmetadata', handleLoadedMetadata)
         videoEl.removeEventListener('ended', handleEnded)
       }
-    }, [src, initialTime, onQualityLevelsChange, applyUpscale])
+    }, [src, onQualityLevelsChange, applyUpscale])
 
     // Deepen the buffer once expanded (and shrink it back on collapse) by
     // mutating the live config — HLS.js reads this continuously, so no reload.

@@ -27,11 +27,17 @@ const config: Config = {
       },
       animation: {
         shimmer: 'shimmer 2s linear infinite',
+        settle: 'settle 5s cubic-bezier(0.3, 0.6, 0.5, 1)',
       },
       keyframes: {
         shimmer: {
           '0%': { backgroundPosition: '-200% 0' },
           '100%': { backgroundPosition: '200% 0' },
+        },
+        // Ends on no transform at all, so a settled card costs nothing.
+        settle: {
+          '0%': { transform: 'scale(1.04)' },
+          '100%': { transform: 'none' },
         },
       },
     },

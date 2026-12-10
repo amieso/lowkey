@@ -45,6 +45,12 @@ export function sizedThumbnail(url: string, width: number): string {
   return `${url}${url.includes('?') ? '&' : '?'}width=${width}`
 }
 
+// The moment (seconds) a Mux thumbnail was grabbed at, from its `time` param.
+export function thumbnailTime(url: string | undefined): number {
+  const time = Number(url?.match(/[?&]time=([\d.]+)/)?.[1])
+  return Number.isFinite(time) ? time : 0
+}
+
 // Turns a company slug back into a display name for pages we don't have data
 // for (e.g. the request page). Display-only — never used as a key.
 export function unslugifyCompany(slug: string): string {

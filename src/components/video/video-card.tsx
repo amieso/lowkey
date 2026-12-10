@@ -4,7 +4,8 @@ import { memo, useCallback, useEffect, useRef, useState, type CSSProperties, typ
 import { motion } from 'framer-motion'
 import { Chapter, Video } from '@/types/video'
 import { getChaptersForVideo } from '@/data/chapters'
-import { sizedThumbnail, platformName } from '@/lib/utils'
+import { sizedThumbnail, thumbnailTime, platformName } from '@/lib/utils'
+import placeholders from '@/data/placeholders.json'
 import { lockScroll, unlockScroll } from '@/lib/scroll-lock'
 import { CompanyLink } from '@/components/ui/company-link'
 import { PlayIcon, PauseIcon, CloseIcon } from '@/components/ui/player-icons'
@@ -29,6 +30,14 @@ const MOUNT_DWELL_MS = 150
 // Players further away than this unmount. Chrome refuses new media players past
 // ~75 per page, and the grid is longer than that.
 const UNMOUNT_MARGIN = '1500px'
+// Opening a card this soon into its preview restarts the video from the top.
+const RESTART_WINDOW_S = 5
+// Head start the focused video gets before its arrow-key neighbours load.
+const NEIGHBOUR_DELAY_MS = 800
+// Stretches 16-235 levels to 0-255, for thumbnails Mux renders too flat (see
+// scripts/sync-placeholders.mjs), so they match the video that replaces them.
+const RANGE_FIX = 'contrast(1.164) brightness(1.009)'
+const MUX_IMAGE_HOST = 'https://image.mux.com/'
 const SWIPE_CLOSE_THRESHOLD = 56
 const WHEEL_CLOSE_THRESHOLD = 140
 const WHEEL_RESET_MS = 180
@@ -194,6 +203,45 @@ export const VideoCard = memo(function VideoCard({
   // avoid reload churn while scrolling, until the card is far away.
   const shouldMountPlayer = isInteractive && (inView || isExpanded || isCollapsing || preload)
 
+  // A preview starts on the exact frame its thumbnail shows, so the still seems
+  // to come alive instead of cutting to another picture. (Thumbnails sit on a
+  // segment boundary, so this costs no extra data.) Not for cards that mount
+  // to be watched, and not so late that it would loop right away.
+  const thumbTime = thumbnailTime(video.thumbnailUrl)
+  const previewStart = thumbTime < video.duration - 5 ? thumbTime : 0
+  const startRef = useRef(0)
+  // While it waits, the media is slightly zoomed in and eases back to 100%; the
+  // video takes over mid-move, which hides the handover. Skipped for cards that
+  // mount behind the intro: its pieces land on them pixel for pixel.
+  const settleRef = useRef(true)
+  const wasMountedRef = useRef(false)
+  if (shouldMountPlayer !== wasMountedRef.current) {
+    wasMountedRef.current = shouldMountPlayer
+    if (shouldMountPlayer) {
+      startRef.current = isExpanded || preload ? 0 : previewStart
+      settleRef.current = !isExpanded && (!shouldShowIntro || introComplete)
+    }
+  }
+  const placeholder = video.thumbnailUrl
+    ? (placeholders as Record<string, { blur: string; washed: boolean }>)[video.thumbnailUrl.replace(MUX_IMAGE_HOST, '')]
+    : undefined
+
+  // Arrow-key neighbours rewind to the top and keep loading behind the modal,
+  // so a switch starts at once (previews buffer around the thumbnail's frame,
+  // not the beginning).
+  const [neighbourReady, setNeighbourReady] = useState(false)
+  useEffect(() => {
+    if (!preload || !videoEl) return
+    const timer = window.setTimeout(() => {
+      playerRef.current?.restart()
+      setNeighbourReady(true)
+    }, NEIGHBOUR_DELAY_MS)
+    return () => {
+      window.clearTimeout(timer)
+      setNeighbourReady(false)
+    }
+  }, [preload, videoEl])
+
   // Pre-fetch the sharp rendition on hover, while expanded, or when queued as
   // an arrow-nav neighbour — so it's already high-quality by the time it fills
   // the screen instead of visibly ramping up afterwards.
@@ -295,11 +343,19 @@ export const VideoCard = memo(function VideoCard({
       setHasRenderedFrame(true)
       markMediaLoaded(video.id)
     }
-    if (videoEl.readyState >= 2) mark()
-    videoEl.addEventListener('loadeddata', mark)
+    // Not while it's still on its way to the start frame, or the thumbnail
+    // would fade to the wrong picture.
+    const markIfAtStart = () => {
+      if (videoEl.readyState < 2 || videoEl.seeking) return
+      if (videoEl.currentTime >= startRef.current - 0.5) mark()
+    }
+    markIfAtStart()
+    videoEl.addEventListener('loadeddata', markIfAtStart)
+    videoEl.addEventListener('seeked', markIfAtStart)
     videoEl.addEventListener('playing', mark)
     return () => {
-      videoEl.removeEventListener('loadeddata', mark)
+      videoEl.removeEventListener('loadeddata', markIfAtStart)
+      videoEl.removeEventListener('seeked', markIfAtStart)
       videoEl.removeEventListener('playing', mark)
     }
   }, [videoEl, video.id, markMediaLoaded])
@@ -373,14 +429,19 @@ export const VideoCard = memo(function VideoCard({
   // Opening via keyboard navigation swaps to a card that was looping off-screen
   // in the grid, so it "appears from nowhere" mid-playback. Restart it from the
   // top in that case. A direct click keeps its position so the morph from the
-  // visible grid frame stays seamless.
+  // visible grid frame stays seamless, unless the preview has only just started:
+  // then the viewer has seen nothing yet and would miss the opening.
   useEffect(() => {
-    if (!isExpanded || !instant) return
+    if (!isExpanded) return
     const el = videoElRef.current
     if (!el) return
-    el.currentTime = 0
+    const justStarted =
+      el.currentTime >= previewStart - 0.5 && el.currentTime < previewStart + RESTART_WINDOW_S
+    if (!instant && !justStarted) return
+    // An arrow-key neighbour is already waiting at 0 with the right buffer.
+    if (el.currentTime > 0.1) playerRef.current?.restart()
     el.play().catch(() => {})
-  }, [isExpanded, instant])
+  }, [isExpanded, instant, previewStart])
 
   // Handle Escape while expanded.
   useEffect(() => {
@@ -629,7 +690,16 @@ export const VideoCard = memo(function VideoCard({
               className="absolute inset-0 h-full w-full object-cover"
             />
           ) : (
-            <>
+            <div
+              className={`absolute inset-0 bg-cover bg-center ${
+                !shouldMountPlayer
+                  ? 'motion-safe:scale-[1.04]'
+                  : settleRef.current
+                    ? 'motion-safe:animate-settle'
+                    : ''
+              }`}
+              style={placeholder ? { backgroundImage: `url(${placeholder.blur})` } : undefined}
+            >
               <img
                 src={sizedThumbnail(video.thumbnailUrl, 640)}
                 alt=""
@@ -637,11 +707,13 @@ export const VideoCard = memo(function VideoCard({
                 className={`absolute inset-0 z-20 h-full w-full object-cover transition-opacity duration-150 ${
                   hasRenderedFrame ? 'opacity-0' : 'opacity-100'
                 }`}
+                style={placeholder?.washed ? { filter: RANGE_FIX } : undefined}
               />
               {shouldMountPlayer && (
                 <VideoPlayer
                   ref={playerRef}
                   src={video.videoUrl}
+                  initialTime={startRef.current}
                   startMuted={!isExpanded}
                   expanded={isExpanded}
                   backgrounded={
@@ -650,13 +722,13 @@ export const VideoCard = memo(function VideoCard({
                     // stuck. Before paint, let it finish; after, stop fetching
                     // when off-screen, behind a modal, or in a backgrounded tab.
                     hasRenderedFrame &&
-                    (backgrounded || (!isExpanded && !preload && (!isVisible || !pageVisible)))
+                    ((backgrounded && !neighbourReady) || (!isExpanded && !preload && (!isVisible || !pageVisible)))
                   }
                   onQualityLevelsChange={setQualityLevels}
                   className="absolute inset-0 z-10 !rounded-none"
                 />
               )}
-            </>
+            </div>
           )}
 
           {/* Expanded chrome */}
