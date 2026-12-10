@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 // The eye-blink intro (IntroAnimation) is kept in intro-animation.tsx —
 // swap the import back to restore it over the supercut.
 import { SupercutIntro } from '@/components/intro/supercut-intro'
-import { useFirstVisit } from '@/hooks/use-first-visit'
+import { useFirstVisit, SKIP_COVER_SCRIPT } from '@/hooks/use-first-visit'
 import { IntroProvider, useIntroContext } from '@/context/intro-context'
 
 interface HomePageWrapperProps {
@@ -82,9 +82,11 @@ function NoScriptCover() {
     <>
       <style>{`@keyframes lk-cover-release{to{opacity:0;visibility:hidden}}`}</style>
       <div
+        suppressHydrationWarning
         className="fixed inset-0 z-[100] bg-[#0a0a0a]"
         style={{ animation: `lk-cover-release 0.5s ease-out ${NOSCRIPT_COVER_S}s forwards` }}
       />
+      <script dangerouslySetInnerHTML={{ __html: SKIP_COVER_SCRIPT }} />
     </>
   )
 }
