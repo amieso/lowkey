@@ -176,6 +176,9 @@ export const VideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(
           // Never fetch a rendition larger than the element: tiny in the grid,
           // full resolution once expanded — adjusts automatically, no reload.
           capLevelToPlayerSize: true,
+          // ...counting at most 2 device pixels per CSS pixel. Phones report 3,
+          // which made a 358px-wide preview stream 720p at twice the bitrate.
+          maxDevicePixelRatio: 2,
           // Skip the bandwidth probe; commit to the start level immediately.
           testBandwidth: false,
           // Fetch the segment at the start point first, not segment 0.

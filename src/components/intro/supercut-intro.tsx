@@ -227,7 +227,11 @@ const ITEMS = videos
 // 640px, not 1280: each frame flashes for a few ticks under the halftone
 // screen, so the resolution is invisible — and 640 is the exact variant the
 // grid cards request, so the Mux CDN always has it hot.
-const FLASH_SRCS = [...ITEMS.slice(1)]
+// Only the newest MAX_FRAMES: the intro waits for every frame to download, and
+// single mode plays them all, so an uncapped list made the intro start later
+// and run longer with each video added to the catalog.
+const MAX_FRAMES = 60
+const FLASH_SRCS = [...ITEMS.slice(1, MAX_FRAMES)]
   .reverse()
   .map((v) => sizedThumbnail(v.thumbnailUrl!, 640))
   .concat(sizedThumbnail(ITEMS[0].thumbnailUrl!, 640))
@@ -255,6 +259,7 @@ export function SupercutIntro({ onComplete, onContentReady, safe }: SupercutIntr
 
   const overlayRef = useRef<HTMLDivElement>(null)
   const mirrorRef = useRef<HTMLCanvasElement>(null)
+  const overlayHalftoneRef = useRef<HTMLDivElement>(null)
   const frameEls = useRef<(HTMLImageElement | null)[]>([])
   const pieceRefs = useRef<(HTMLDivElement | null)[]>([])
   const pieceShardRefs = useRef<(HTMLImageElement | null)[]>([])
@@ -507,18 +512,35 @@ export function SupercutIntro({ onComplete, onContentReady, safe }: SupercutIntr
     const startLeft = (vw - startW) / 2
     const startTop = (vh - startH) / 2
 
-    // Single mode's descent: geometry, not a uniform scale. A portrait rect
-    // can't reach a 16:9 card by scaling (that would either distort the frames
-    // or keep the portrait shape all the way down), so left/top/width/height are
-    // interpolated per tick and object-cover re-crops each frame as the box
-    // widens — the landing is the card's exact media box.
-    const layoutSingle = (p: number) => {
-      const card = mediaEls[0].getBoundingClientRect()
-      overlay.style.left = `${lerp(startLeft, card.left, p).toFixed(2)}px`
-      overlay.style.top = `${lerp(startTop, card.top, p).toFixed(2)}px`
-      overlay.style.width = `${lerp(startW, card.width, p).toFixed(2)}px`
-      overlay.style.height = `${lerp(startH, card.height, p).toFixed(2)}px`
-      overlay.style.borderRadius = `${(CARD_RADIUS * p).toFixed(2)}px`
+    // Single mode's descent. A portrait rect can't reach a 16:9 card by scaling
+    // alone, so the visible WINDOW (position + size) is interpolated per tick —
+    // but never through left/top/width/height: that relayouts every frame of a
+    // phone's most loaded second, and counts as layout shift. Instead the
+    // overlay sits on the card's media box for the whole flight, scaled up just
+    // enough to cover the window, with clip-path cutting the window out of it.
+    const singleRect: Rect = { left: 0, top: 0, width: 0, height: 0 }
+    let singleS0 = 1
+    const layoutSingle = (p: number, entryScale = 1) => {
+      const card = syncRect(mediaEls[0], overlay, singleRect)
+      const w = lerp(startW, card.width, p)
+      const h = lerp(startH, card.height, p)
+      const s = Math.max(w / card.width, h / card.height)
+      const dx = lerp(startLeft + startW / 2, card.left + card.width / 2, p) - (card.left + card.width / 2)
+      const dy = lerp(startTop + startH / 2, card.top + card.height / 2, p) - (card.top + card.height / 2)
+      overlay.style.transform = `translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px) scale(${(s * entryScale).toFixed(4)})`
+      const ix = Math.max(0, (card.width - w / s) / 2)
+      const iy = Math.max(0, (card.height - h / s) / 2)
+      overlay.style.clipPath = `inset(${iy.toFixed(2)}px ${ix.toFixed(2)}px round ${((CARD_RADIUS * p) / s).toFixed(2)}px)`
+      // The halftone's dots keep their on-screen size: laid out once at the
+      // starting scale, then counter-scaled.
+      const ht = overlayHalftoneRef.current
+      if (ht) {
+        if (p === 0) {
+          singleS0 = s
+          ht.style.inset = `${(-(s - 1) * 50).toFixed(2)}%`
+        }
+        ht.style.transform = `scale(${(1 / Math.min(s, singleS0)).toFixed(4)})`
+      }
     }
 
     // The big rectangle never flies in split mode: it holds the centered
@@ -921,6 +943,7 @@ export function SupercutIntro({ onComplete, onContentReady, safe }: SupercutIntr
     }
     overlay.style.visibility = 'visible'
     overlay.style.borderRadius = '0px'
+    overlay.style.clipPath = ''
     frameEls.current.forEach((el) => {
       if (el) el.style.visibility = 'hidden'
     })
@@ -971,11 +994,10 @@ export function SupercutIntro({ onComplete, onContentReady, safe }: SupercutIntr
           const p = easeInOutCubic(
             clamp01((tc / splitTime - SINGLE_HOLD_FRAC) / (1 - SINGLE_HOLD_FRAC)),
           )
-          layoutSingle(p)
           // Fullscreen has no room to ease in from: scaling a screen-filling
           // rect down to ENTRY_SCALE would open black gutters along every
           // edge, so portrait enters on opacity alone.
-          overlay.style.transform = portrait ? 'none' : `scale(${lerp(ENTRY_SCALE, 1, entry)})`
+          layoutSingle(p, portrait ? 1 : lerp(ENTRY_SCALE, 1, entry))
           // Same beat as the split's fall: the shrinking rect has uncovered
           // the hero well before it seats.
           if (p >= HERO_REVEAL_AT) revealHero()
@@ -1074,7 +1096,6 @@ export function SupercutIntro({ onComplete, onContentReady, safe }: SupercutIntr
           }
           setIntroLandedCount(1) // single mode: reveal card one at touchdown
           layoutSingle(1) // seat exactly on the card's media box
-          overlay.style.transform = 'none'
         }
         finish((splitMode ? 'supercut_split' : 'supercut') + (mode ? `_safe${mode}` : ''))
       }
@@ -1238,7 +1259,11 @@ export function SupercutIntro({ onComplete, onContentReady, safe }: SupercutIntr
         />
         {/* Halftone screen — dot texture riding the flashes (z above the
             rising per-frame z of the safe modes' crossfade stack) */}
-        <div className="absolute inset-0" style={{ ...halftoneStyle, zIndex: 1001 }} />
+        <div
+          ref={overlayHalftoneRef}
+          className="absolute inset-0"
+          style={{ ...halftoneStyle, zIndex: 1001 }}
+        />
       </div>
 
       {/* The four pieces — born at the split as the rectangle's quadrants

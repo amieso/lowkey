@@ -23,6 +23,8 @@ interface VideoGridProps {
 // before starting their stagger. They lead the header logo, which trails the
 // same signal by its own offset (LOGO_LEAD_S in header.tsx).
 const NON_TARGET_LEAD_S = 0.1
+// Two desktop rows; further down, thumbnails load as they near the viewport.
+const EAGER_THUMBNAILS = 8
 
 export function VideoGrid({ videos, columns = 4, partnerCardAt }: VideoGridProps) {
   const { expandedVideoId, instant, open, close } = useExpandedVideo(videos, { basePath: '/' })
@@ -132,6 +134,7 @@ export function VideoGrid({ videos, columns = 4, partnerCardAt }: VideoGridProps
               isExpanded={expandedVideoId === item.video.id}
               instant={instant}
               preload={neighborIds.has(item.video.id)}
+              eagerThumbnail={index < EAGER_THUMBNAILS}
               backgrounded={
                 (expandedVideoId !== null && expandedVideoId !== item.video.id) || partner.expanded
               }

@@ -140,6 +140,9 @@ interface VideoCardProps {
   disablePlayback?: boolean
   /** Mount + pre-upscale this card even off-screen (e.g. arrow-nav neighbours). */
   preload?: boolean
+  /** First rows: load the thumbnail right away. The rest wait until near the
+   *  viewport (their blur placeholder is inline). */
+  eagerThumbnail?: boolean
   /** Another card is focused — pause this player's loading to free bandwidth. */
   backgrounded?: boolean
 }
@@ -152,6 +155,7 @@ export const VideoCard = memo(function VideoCard({
   instant = false,
   disablePlayback = false,
   preload = false,
+  eagerThumbnail = false,
   backgrounded = false,
 }: VideoCardProps) {
   const playerRef = useRef<VideoPlayerHandle>(null)
@@ -701,6 +705,9 @@ export const VideoCard = memo(function VideoCard({
               style={placeholder ? { backgroundImage: `url(${placeholder.blur})` } : undefined}
             >
               <img
+                // `loading` must precede `src`, or the fetch starts eagerly.
+                loading={eagerThumbnail ? 'eager' : 'lazy'}
+                decoding="async"
                 src={sizedThumbnail(video.thumbnailUrl, 640)}
                 alt=""
                 aria-hidden="true"
