@@ -53,6 +53,7 @@ const MAX_MEDIA_RECOVERIES = 3
 const TIMELINE_OFFSET = 0.1
 const EARLIEST_TIME = 0.15
 const MAX_RETRY_DELAY_MS = 8000
+const RESCUE_AFTER_MS = 5000
 
 export const VideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(
   function VideoPlayer({ src, className = '', startMuted = true, initialTime = 0, expanded = false, backgrounded = false, onQualityLevelsChange }, ref) {
@@ -61,6 +62,8 @@ export const VideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(
     // Latched: only where playback STARTS. A later change must not rebuild hls.
     const initialTimeRef = useRef(initialTime)
     const upscaleRef = useRef(false)
+    const isDownloadingRef = useRef(false)
+    const segmentsLoadedRef = useRef(0)
     const [qualityLevels, setQualityLevels] = useState<QualityLevel[]>([])
     const [currentQuality, setCurrentQuality] = useState(-1) // -1 = auto
 
@@ -223,6 +226,12 @@ export const VideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(
         let failures = 0
         let mediaFailures = 0 // never reset: a bad segment can buffer, then fail to decode
         let recoveryTimer: number | undefined
+        isDownloadingRef.current = false
+        hls.on(Hls.Events.FRAG_LOADING, () => { isDownloadingRef.current = true })
+        hls.on(Hls.Events.FRAG_LOADED, () => {
+          isDownloadingRef.current = false
+          segmentsLoadedRef.current += 1
+        })
         hls.on(Hls.Events.FRAG_BUFFERED, () => { failures = 0 })
         hls.on(Hls.Events.ERROR, (_event, data) => {
           if (!data.fatal) return
@@ -283,6 +292,37 @@ export const VideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(
       hls.config.maxBufferLength = expanded ? WATCHING_BUFFER_LENGTH : PREVIEW_BUFFER_LENGTH
       hls.config.maxMaxBufferLength = expanded ? WATCHING_BUFFER_CAP : PREVIEW_BUFFER_LENGTH
     }, [expanded])
+
+    // Safety net for the video being watched. Jumping back can, rarely, leave
+    // hls.js idle or refetching one segment forever. If the video wants to play
+    // but stands still, and it isn't just a slow download, rebuild the stream
+    // where it stopped.
+    useEffect(() => {
+      if (!expanded) return
+      let lastTime = -1
+      let stillSince = performance.now()
+      let segmentsBefore = segmentsLoadedRef.current
+      const timer = window.setInterval(() => {
+        const videoEl = videoRef.current
+        const hls = hlsRef.current
+        if (!videoEl || !hls) return
+        const now = performance.now()
+        if (videoEl.paused || videoEl.readyState >= 3 || videoEl.currentTime !== lastTime) {
+          lastTime = videoEl.currentTime
+          stillSince = now
+          segmentsBefore = segmentsLoadedRef.current
+          return
+        }
+        if (now - stillSince < RESCUE_AFTER_MS) return
+        const isLooping = segmentsLoadedRef.current - segmentsBefore >= 3
+        if (isDownloadingRef.current && !isLooping) return
+        stillSince = now
+        segmentsBefore = segmentsLoadedRef.current
+        hls.config.startPosition = Math.max(videoEl.currentTime, EARLIEST_TIME)
+        hls.loadSource(src)
+      }, 1000)
+      return () => window.clearInterval(timer)
+    }, [expanded, src])
 
     // While another video is focused, halt this player's segment fetching so the
     // focused player gets the entire bandwidth budget — the grid previews are
