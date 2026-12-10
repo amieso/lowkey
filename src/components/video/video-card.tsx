@@ -5,7 +5,6 @@ import { motion } from 'framer-motion'
 import { Chapter, Video } from '@/types/video'
 import { getChaptersForVideo } from '@/data/chapters'
 import { sizedThumbnail, thumbnailTime, platformName } from '@/lib/utils'
-import { queueAhead, trackLoading, keepMounted, forgetMounted } from '@/lib/preview-queue'
 import placeholders from '@/data/placeholders.json'
 import { lockScroll, unlockScroll } from '@/lib/scroll-lock'
 import { CompanyLink } from '@/components/ui/company-link'
@@ -28,9 +27,13 @@ const SOLO_DELAY_MS = 450
 // A card must stay near the viewport this long before its player mounts, so a
 // fast scroll doesn't start a stream for every card it flies past.
 const MOUNT_DWELL_MS = 150
-// How far ahead of the viewport previews load (see preview-queue): ~4 rows.
-const AHEAD_MARGIN = '1000px'
-const NEIGHBOUR_DELAY_MS = 2000
+// Players further away than this unmount. Chrome refuses new media players past
+// ~75 per page, and the grid is longer than that.
+const UNMOUNT_MARGIN = '1500px'
+// Opening a card this soon into its preview restarts the video from the top.
+const RESTART_WINDOW_S = 5
+// Head start the focused video gets before its arrow-key neighbours load.
+const NEIGHBOUR_DELAY_MS = 800
 // Stretches 16-235 levels to 0-255, for thumbnails Mux renders too flat (see
 // scripts/sync-placeholders.mjs), so they match the video that replaces them.
 const RANGE_FIX = 'contrast(1.164) brightness(1.009)'
@@ -137,9 +140,6 @@ interface VideoCardProps {
   disablePlayback?: boolean
   /** Mount + pre-upscale this card even off-screen (e.g. arrow-nav neighbours). */
   preload?: boolean
-  /** First rows: load the thumbnail right away. The rest wait until near the
-   *  viewport (their blur placeholder is inline). */
-  eagerThumbnail?: boolean
   /** Another card is focused — pause this player's loading to free bandwidth. */
   backgrounded?: boolean
 }
@@ -152,7 +152,6 @@ export const VideoCard = memo(function VideoCard({
   instant = false,
   disablePlayback = false,
   preload = false,
-  eagerThumbnail = false,
   backgrounded = false,
 }: VideoCardProps) {
   const playerRef = useRef<VideoPlayerHandle>(null)
@@ -175,8 +174,7 @@ export const VideoCard = memo(function VideoCard({
   // stays true until the card is far away, to keep the player mounted), this toggles as the
   // card scrolls in and out so we can pause off-screen previews.
   const [isVisible, setIsVisible] = useState(false)
-  const [isOnScreen, setIsOnScreen] = useState(false)
-  const [isAhead, setIsAhead] = useState(false)
+  const [isHovered, setIsHovered] = useState(false)
   const [hasRenderedFrame, setHasRenderedFrame] = useState(false)
   const hasRenderedFrameRef = useRef(false)
   hasRenderedFrameRef.current = hasRenderedFrame
@@ -203,12 +201,7 @@ export const VideoCard = memo(function VideoCard({
   // fold previews all load in parallel (fastest first paint). Expanded or
   // preloaded (arrow-nav) cards always mount. Once started, stay mounted to
   // avoid reload churn while scrolling, until the card is far away.
-  // While another video is open, a preview that hasn't painted yet steps aside
-  // completely: it can't be paused mid-load, and a screenful of them would
-  // starve the video being watched.
-  const stepAside = backgrounded && !hasRenderedFrame
-  const shouldMountPlayer =
-    isInteractive && ((inView && !stepAside) || isExpanded || isCollapsing || preload)
+  const shouldMountPlayer = isInteractive && (inView || isExpanded || isCollapsing || preload)
 
   // A preview starts on the exact frame its thumbnail shows, so the still seems
   // to come alive instead of cutting to another picture. (Thumbnails sit on a
@@ -249,19 +242,10 @@ export const VideoCard = memo(function VideoCard({
     }
   }, [preload, videoEl])
 
-  // Load the sharp rendition while expanded, or when queued as an arrow-nav
-  // neighbour. Not on hover: every preview on screen still shares the connection
-  // then, so the big segment arrives late and the video freezes. Opening pauses
-  // the others. Not before the first frame either: a small segment shows
-  // something much sooner. Exceptions that start sharp: neighbours (hidden, so
-  // they have time) and deep links (waiting for a click anyway), but not a
-  // neighbour reached by a quick arrow key before it painted.
-  const reachedByArrowRef = useRef(false)
-  if (!isExpanded) reachedByArrowRef.current = false
-  else if (instant) reachedByArrowRef.current = true
-  const startsSharp = startRef.current === 0 && !reachedByArrowRef.current
-  const wantsHighRes =
-    isInteractive && (isExpanded || preload) && (hasRenderedFrame || startsSharp)
+  // Pre-fetch the sharp rendition on hover, while expanded, or when queued as
+  // an arrow-nav neighbour — so it's already high-quality by the time it fills
+  // the screen instead of visibly ramping up afterwards.
+  const wantsHighRes = isInteractive && (isHovered || isExpanded || preload)
   useEffect(() => {
     playerRef.current?.setUpscale(wantsHighRes)
   }, [wantsHighRes, videoEl])
@@ -272,75 +256,39 @@ export const VideoCard = memo(function VideoCard({
     if (!el) return
     let dwell: number | undefined
     let first = true
-    const aheadObserver = new IntersectionObserver(
-      (entries) => setIsAhead(entries[entries.length - 1].isIntersecting),
-      { rootMargin: AHEAD_MARGIN },
-    )
     const nearObserver = new IntersectionObserver(
       (entries) => {
         const near = entries[entries.length - 1].isIntersecting
         setIsVisible(near)
-        // Scrolled past before painting: drop it, so it can't compete for
-        // bandwidth with the cards now on screen; it re-queues as an ahead
-        // card. (Unmounting is the safe way to cancel; stopLoad before the
-        // manifest parses wedges hls.js.)
-        if (!near && !hasRenderedFrameRef.current) setInView(false)
+        window.clearTimeout(dwell)
+        if (near) {
+          // Already on screen at mount (page load): start right away.
+          if (first) setInView(true)
+          else dwell = window.setTimeout(() => setInView(true), MOUNT_DWELL_MS)
+        } else if (!hasRenderedFrameRef.current) {
+          // Left before painting: drop it, so it can't compete for bandwidth
+          // with the cards now on screen. (Unmounting is the safe way to
+          // cancel; stopLoad before the manifest parses wedges hls.js.)
+          setInView(false)
+        }
+        first = false
       },
       { rootMargin: '200px' },
     )
-    const onScreenObserver = new IntersectionObserver((entries) => {
-      const on = entries[entries.length - 1].isIntersecting
-      setIsOnScreen(on)
-      window.clearTimeout(dwell)
-      if (on) {
-        // Already on screen at mount (page load): start right away.
-        if (first) setInView(true)
-        else dwell = window.setTimeout(() => setInView(true), MOUNT_DWELL_MS)
-      }
-      first = false
-    })
-    onScreenObserver.observe(el)
+    const farObserver = new IntersectionObserver(
+      (entries) => {
+        if (!entries[entries.length - 1].isIntersecting) setInView(false)
+      },
+      { rootMargin: UNMOUNT_MARGIN },
+    )
     nearObserver.observe(el)
-    aheadObserver.observe(el)
+    farObserver.observe(el)
     return () => {
       window.clearTimeout(dwell)
-      onScreenObserver.disconnect()
       nearObserver.disconnect()
-      aheadObserver.disconnect()
+      farObserver.disconnect()
     }
   }, [isInteractive])
-
-  // Off screen but close: load the first segment when it's our turn, then hold
-  // still (paused, fetching stopped) until scrolled into view.
-  useEffect(() => {
-    if (!isInteractive || !isAhead || isOnScreen || inView || backgrounded || !pageVisible) return
-    if ((navigator as { connection?: { saveData?: boolean } }).connection?.saveData) return
-    const distance = () => {
-      const rect = slotRef.current?.getBoundingClientRect()
-      if (!rect) return Infinity
-      return rect.top > 0 ? rect.top - window.innerHeight : -rect.bottom
-    }
-    return queueAhead(video.id, distance, () => setInView(true))
-  }, [isInteractive, isAhead, isOnScreen, inView, backgrounded, pageVisible, video.id])
-  useEffect(() => {
-    if (!shouldMountPlayer || hasRenderedFrame) return
-    return trackLoading(video.id, isOnScreen)
-  }, [shouldMountPlayer, hasRenderedFrame, isOnScreen, video.id])
-
-  // Stay mounted after scrolling away, until too many newer ones are.
-  const evictableRef = useRef(false)
-  evictableRef.current = !isAhead && !isExpanded && !isCollapsing && !preload
-  useEffect(() => {
-    if (!shouldMountPlayer) return
-    keepMounted(video.id, () => {
-      if (!evictableRef.current) return false
-      setInView(false)
-      return true
-    })
-  }, [shouldMountPlayer, isOnScreen, video.id])
-  useEffect(() => {
-    if (shouldMountPlayer) return () => forgetMounted(video.id)
-  }, [shouldMountPlayer, video.id])
 
   // A grid preview should only run when it's actually worth running: on-screen,
   // in a foregrounded tab, and not hidden behind an open modal. Players stay
@@ -481,19 +429,19 @@ export const VideoCard = memo(function VideoCard({
   // Opening via keyboard navigation swaps to a card that was looping off-screen
   // in the grid, so it "appears from nowhere" mid-playback. Restart it from the
   // top in that case. A direct click keeps its position so the morph from the
-  // visible grid frame stays seamless. Don't rewind there: the beginning isn't
-  // buffered, so the video would freeze full-screen until it loads (0.5-2.7s on
-  // a 25Mbps line).
+  // visible grid frame stays seamless, unless the preview has only just started:
+  // then the viewer has seen nothing yet and would miss the opening.
   useEffect(() => {
-    if (!isExpanded || !instant) return
+    if (!isExpanded) return
     const el = videoElRef.current
     if (!el) return
-    // Neighbours prepare the beginning behind the modal. On a quick key press
-    // it isn't there yet: carry on from the preview rather than freeze.
-    const hasBeginning = el.buffered.length > 0 && el.buffered.start(0) < 0.5
-    if (hasBeginning && el.currentTime > 0.2) el.currentTime = 0
+    const justStarted =
+      el.currentTime >= previewStart - 0.5 && el.currentTime < previewStart + RESTART_WINDOW_S
+    if (!instant && !justStarted) return
+    // An arrow-key neighbour is already waiting at 0 with the right buffer.
+    if (el.currentTime > 0.2) playerRef.current?.restart()
     el.play().catch(() => {})
-  }, [isExpanded, instant])
+  }, [isExpanded, instant, previewStart])
 
   // Handle Escape while expanded.
   useEffect(() => {
@@ -705,6 +653,8 @@ export const VideoCard = memo(function VideoCard({
       tabIndex={isInteractive ? 0 : undefined}
       onClick={handleSelect}
       onKeyDown={handleKeyDown}
+      onPointerEnter={() => isInteractive && setIsHovered(true)}
+      onPointerLeave={() => setIsHovered(false)}
       className={`group relative ${isInteractive ? 'cursor-pointer' : ''} ${elevated ? 'z-[130]' : 'hover:z-20'} ${isExpanded ? 'pointer-events-none' : ''}`}
     >
       {/* Reserved grid slot — keeps layout stable while the box expands.
@@ -751,9 +701,6 @@ export const VideoCard = memo(function VideoCard({
               style={placeholder ? { backgroundImage: `url(${placeholder.blur})` } : undefined}
             >
               <img
-                // `loading` must precede `src`, or the fetch starts eagerly.
-                loading={eagerThumbnail ? 'eager' : 'lazy'}
-                decoding="async"
                 src={sizedThumbnail(video.thumbnailUrl, 640)}
                 alt=""
                 aria-hidden="true"

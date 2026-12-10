@@ -103,7 +103,7 @@ export function CompanyView({ videos: companyVideos, initialVideoSlug }: Company
 
         {/* Video grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {companyVideos.map((video, index) => (
+          {companyVideos.map(video => (
             <div key={video.id} className="relative">
               <VideoCard
                 video={video}
@@ -111,7 +111,6 @@ export function CompanyView({ videos: companyVideos, initialVideoSlug }: Company
                 onClose={close}
                 isExpanded={expandedVideoId === video.id}
                 instant={instant}
-                eagerThumbnail={index < 8}
                 // Behind the modal the other previews would otherwise keep
                 // decoding and streaming (the home grid already does this).
                 backgrounded={expandedVideoId !== null && expandedVideoId !== video.id}
