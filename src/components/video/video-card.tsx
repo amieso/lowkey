@@ -5,6 +5,7 @@ import { motion } from 'framer-motion'
 import { Chapter, Video } from '@/types/video'
 import { getChaptersForVideo } from '@/data/chapters'
 import { sizedThumbnail, thumbnailTime, platformName } from '@/lib/utils'
+import { queueAhead, trackLoading, keepMounted, forgetMounted } from '@/lib/preview-queue'
 import placeholders from '@/data/placeholders.json'
 import { lockScroll, unlockScroll } from '@/lib/scroll-lock'
 import { CompanyLink } from '@/components/ui/company-link'
@@ -27,13 +28,8 @@ const SOLO_DELAY_MS = 450
 // A card must stay near the viewport this long before its player mounts, so a
 // fast scroll doesn't start a stream for every card it flies past.
 const MOUNT_DWELL_MS = 150
-// Cards just outside the viewport wait longer, so the ones you're looking at
-// get the connection to themselves first. Scrolling into view cuts it short.
-const OFFSCREEN_DWELL_MS = 1500
-// Players further away than this unmount. Chrome refuses new media players past
-// ~75 per page, and the grid is longer than that.
-const UNMOUNT_MARGIN = '1500px'
-// Head start the focused video gets before its arrow-key neighbours load.
+// How far ahead of the viewport previews load (see preview-queue): ~4 rows.
+const AHEAD_MARGIN = '1000px'
 const NEIGHBOUR_DELAY_MS = 2000
 // Stretches 16-235 levels to 0-255, for thumbnails Mux renders too flat (see
 // scripts/sync-placeholders.mjs), so they match the video that replaces them.
@@ -179,6 +175,8 @@ export const VideoCard = memo(function VideoCard({
   // stays true until the card is far away, to keep the player mounted), this toggles as the
   // card scrolls in and out so we can pause off-screen previews.
   const [isVisible, setIsVisible] = useState(false)
+  const [isOnScreen, setIsOnScreen] = useState(false)
+  const [isAhead, setIsAhead] = useState(false)
   const [hasRenderedFrame, setHasRenderedFrame] = useState(false)
   const hasRenderedFrameRef = useRef(false)
   hasRenderedFrameRef.current = hasRenderedFrame
@@ -274,49 +272,75 @@ export const VideoCard = memo(function VideoCard({
     if (!el) return
     let dwell: number | undefined
     let first = true
-    let onScreen = false
+    const aheadObserver = new IntersectionObserver(
+      (entries) => setIsAhead(entries[entries.length - 1].isIntersecting),
+      { rootMargin: AHEAD_MARGIN },
+    )
     const nearObserver = new IntersectionObserver(
       (entries) => {
         const near = entries[entries.length - 1].isIntersecting
         setIsVisible(near)
-        if (!near || !onScreen) window.clearTimeout(dwell)
-        if (near) {
-          if (!onScreen) dwell = window.setTimeout(() => setInView(true), OFFSCREEN_DWELL_MS)
-        } else if (!hasRenderedFrameRef.current) {
-          // Left before painting: drop it, so it can't compete for bandwidth
-          // with the cards now on screen. (Unmounting is the safe way to
-          // cancel; stopLoad before the manifest parses wedges hls.js.)
-          setInView(false)
-        }
+        // Scrolled past before painting: drop it, so it can't compete for
+        // bandwidth with the cards now on screen; it re-queues as an ahead
+        // card. (Unmounting is the safe way to cancel; stopLoad before the
+        // manifest parses wedges hls.js.)
+        if (!near && !hasRenderedFrameRef.current) setInView(false)
       },
       { rootMargin: '200px' },
     )
     const onScreenObserver = new IntersectionObserver((entries) => {
-      onScreen = entries[entries.length - 1].isIntersecting
-      if (onScreen) {
-        window.clearTimeout(dwell)
+      const on = entries[entries.length - 1].isIntersecting
+      setIsOnScreen(on)
+      window.clearTimeout(dwell)
+      if (on) {
         // Already on screen at mount (page load): start right away.
         if (first) setInView(true)
         else dwell = window.setTimeout(() => setInView(true), MOUNT_DWELL_MS)
       }
       first = false
     })
-    const farObserver = new IntersectionObserver(
-      (entries) => {
-        if (!entries[entries.length - 1].isIntersecting) setInView(false)
-      },
-      { rootMargin: UNMOUNT_MARGIN },
-    )
     onScreenObserver.observe(el)
     nearObserver.observe(el)
-    farObserver.observe(el)
+    aheadObserver.observe(el)
     return () => {
       window.clearTimeout(dwell)
       onScreenObserver.disconnect()
       nearObserver.disconnect()
-      farObserver.disconnect()
+      aheadObserver.disconnect()
     }
   }, [isInteractive])
+
+  // Off screen but close: load the first segment when it's our turn, then hold
+  // still (paused, fetching stopped) until scrolled into view.
+  useEffect(() => {
+    if (!isInteractive || !isAhead || isOnScreen || inView || backgrounded || !pageVisible) return
+    if ((navigator as { connection?: { saveData?: boolean } }).connection?.saveData) return
+    const distance = () => {
+      const rect = slotRef.current?.getBoundingClientRect()
+      if (!rect) return Infinity
+      return rect.top > 0 ? rect.top - window.innerHeight : -rect.bottom
+    }
+    return queueAhead(video.id, distance, () => setInView(true))
+  }, [isInteractive, isAhead, isOnScreen, inView, backgrounded, pageVisible, video.id])
+  useEffect(() => {
+    if (!shouldMountPlayer || hasRenderedFrame) return
+    return trackLoading(video.id, isOnScreen)
+  }, [shouldMountPlayer, hasRenderedFrame, isOnScreen, video.id])
+
+  // Stay mounted after scrolling away, until too many newer ones are.
+  const evictableRef = useRef(false)
+  evictableRef.current = !isAhead && !isExpanded && !isCollapsing && !preload
+  useEffect(() => {
+    if (!shouldMountPlayer) return
+    keepMounted(video.id, () => {
+      if (!evictableRef.current) return false
+      setInView(false)
+      return true
+    })
+  }, [shouldMountPlayer, isOnScreen, video.id])
+  useEffect(() => {
+    if (shouldMountPlayer) return () => forgetMounted(video.id)
+  }, [shouldMountPlayer, video.id])
 
   // A grid preview should only run when it's actually worth running: on-screen,
   // in a foregrounded tab, and not hidden behind an open modal. Players stay

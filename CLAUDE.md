@@ -57,6 +57,11 @@ End-to-end flow for turning a source URL (x.com / YouTube / local file) into a l
 - Custom SVG icons in `src/components/ui/player-icons.tsx` (not Lucide)
 - iOS fullscreen via `webkitEnterFullscreen` API
 
+**Grid preview loading** (`video-card.tsx`, `video-player.tsx`, `src/lib/preview-queue.ts`, `src/lib/link-speed.ts`):
+- On-screen cards load at once; cards up to 1000px ahead load their first segment only when nothing on screen is waiting. Seen players stay mounted up to a cap (Chrome allows ~75)
+- A preview loops an 8s window that stays in memory, then stops fetching. On a slow connection (measured from real downloads) previews use the smallest rendition
+- Test changes throttled to 25 and 60Mbps, counting painted frames, not `currentTime`
+
 **Card-to-Modal Animation**:
 - Framer Motion `layoutId` for shared layout morphing between video cards and modal
 - `AnimatePresence` with `mode="wait"` for mount/unmount transitions
