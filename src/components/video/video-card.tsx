@@ -23,6 +23,12 @@ import { LiquidGlass } from '@/components/ui/liquid-glass'
 const SHARED_LAYOUT_TRANSITION = { duration: 0.3, ease: [0.22, 1, 0.36, 1] } as const
 // Open morph (0.3s) plus margin, so the page never vanishes mid-transition.
 const SOLO_DELAY_MS = 450
+// A card must stay near the viewport this long before its player mounts, so a
+// fast scroll doesn't start a stream for every card it flies past.
+const MOUNT_DWELL_MS = 150
+// Players further away than this unmount. Chrome refuses new media players past
+// ~75 per page, and the grid is longer than that.
+const UNMOUNT_MARGIN = '1500px'
 const SWIPE_CLOSE_THRESHOLD = 56
 const WHEEL_CLOSE_THRESHOLD = 140
 const WHEEL_RESET_MS = 180
@@ -156,11 +162,13 @@ export const VideoCard = memo(function VideoCard({
   const [videoEl, setVideoEl] = useState<HTMLVideoElement | null>(null)
   const [inView, setInView] = useState(false)
   // Whether the card is *currently* near the viewport. Unlike `inView` (which
-  // latches true on first sight to keep the player mounted), this toggles as the
+  // stays true until the card is far away, to keep the player mounted), this toggles as the
   // card scrolls in and out so we can pause off-screen previews.
   const [isVisible, setIsVisible] = useState(false)
   const [isHovered, setIsHovered] = useState(false)
   const [hasRenderedFrame, setHasRenderedFrame] = useState(false)
+  const hasRenderedFrameRef = useRef(false)
+  hasRenderedFrameRef.current = hasRenderedFrame
   const [isPlaying, setIsPlaying] = useState(true)
   const [showPlayIcon, setShowPlayIcon] = useState(false)
   const [lastAction, setLastAction] = useState<'play' | 'pause'>('play')
@@ -183,8 +191,8 @@ export const VideoCard = memo(function VideoCard({
   // Mount the HLS player as soon as the card nears the viewport so above-the-
   // fold previews all load in parallel (fastest first paint). Expanded or
   // preloaded (arrow-nav) cards always mount. Once started, stay mounted to
-  // avoid reload churn while scrolling.
-  const shouldMountPlayer = isInteractive && (inView || isExpanded || preload)
+  // avoid reload churn while scrolling, until the card is far away.
+  const shouldMountPlayer = isInteractive && (inView || isExpanded || isCollapsing || preload)
 
   // Pre-fetch the sharp rendition on hover, while expanded, or when queued as
   // an arrow-nav neighbour — so it's already high-quality by the time it fills
@@ -198,17 +206,40 @@ export const VideoCard = memo(function VideoCard({
     if (!isInteractive) return
     const el = slotRef.current
     if (!el) return
-    const observer = new IntersectionObserver(
+    let dwell: number | undefined
+    let first = true
+    const nearObserver = new IntersectionObserver(
       (entries) => {
-        const entry = entries[entries.length - 1]
-        if (!entry) return
-        setIsVisible(entry.isIntersecting)
-        if (entry.isIntersecting) setInView(true)
+        const near = entries[entries.length - 1].isIntersecting
+        setIsVisible(near)
+        window.clearTimeout(dwell)
+        if (near) {
+          // Already on screen at mount (page load): start right away.
+          if (first) setInView(true)
+          else dwell = window.setTimeout(() => setInView(true), MOUNT_DWELL_MS)
+        } else if (!hasRenderedFrameRef.current) {
+          // Left before painting: drop it, so it can't compete for bandwidth
+          // with the cards now on screen. (Unmounting is the safe way to
+          // cancel; stopLoad before the manifest parses wedges hls.js.)
+          setInView(false)
+        }
+        first = false
       },
       { rootMargin: '200px' },
     )
-    observer.observe(el)
-    return () => observer.disconnect()
+    const farObserver = new IntersectionObserver(
+      (entries) => {
+        if (!entries[entries.length - 1].isIntersecting) setInView(false)
+      },
+      { rootMargin: UNMOUNT_MARGIN },
+    )
+    nearObserver.observe(el)
+    farObserver.observe(el)
+    return () => {
+      window.clearTimeout(dwell)
+      nearObserver.disconnect()
+      farObserver.disconnect()
+    }
   }, [isInteractive])
 
   // A grid preview should only run when it's actually worth running: on-screen,
@@ -242,6 +273,12 @@ export const VideoCard = memo(function VideoCard({
     const el = playerRef.current?.getVideoElement() ?? null
     videoElRef.current = el
     setVideoEl(el)
+    return () => {
+      // Player unmounted: forget the element and bring the thumbnail back.
+      videoElRef.current = null
+      setVideoEl(null)
+      setHasRenderedFrame(false)
+    }
   }, [shouldMountPlayer, video.id])
 
   // Register on-screen previews with the intro so it can hold the reveal until

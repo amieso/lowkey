@@ -34,8 +34,16 @@ interface VideoPlayerProps {
 
 // Shallow buffer for looping grid previews (less wasted data); deeper once a
 // video is expanded and actually being watched.
-const PREVIEW_BUFFER_LENGTH = 6
+// 3s is under one ~5s Mux segment on purpose: a preview fetches its second
+// segment only ~2s into playback, so when a screenful of cards starts at once
+// every card's first segment goes ahead of anyone's second.
+const PREVIEW_BUFFER_LENGTH = 3
 const WATCHING_BUFFER_LENGTH = 30
+// maxBufferLength alone is only a FLOOR: hls.js keeps filling up to 60MB, i.e.
+// the whole video, per preview. maxMaxBufferLength is the actual cap.
+const WATCHING_BUFFER_CAP = 120
+const MAX_MEDIA_RECOVERIES = 3
+const MAX_RETRY_DELAY_MS = 8000
 
 export const VideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(
   function VideoPlayer({ src, className = '', startMuted = true, initialTime = 0, expanded = false, backgrounded = false, onQualityLevelsChange }, ref) {
@@ -67,6 +75,10 @@ export const VideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(
         hls.config.capLevelToPlayerSize = false
         hls.nextLevel = hls.levels.length - 1
       } else {
+        // On a fresh preview this also overrides startLevel, so ABR picks the
+        // first rendition (usually 480p). That's wanted: the first segment is
+        // what shows full-screen for ~5s after an arrow-key switch, and the
+        // lowest rendition (270p) looks bad there.
         hls.nextLevel = -1
         hls.config.capLevelToPlayerSize = true
       }
@@ -151,6 +163,7 @@ export const VideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(
           // Skip the bandwidth probe; commit to the start level immediately.
           testBandwidth: false,
           maxBufferLength: PREVIEW_BUFFER_LENGTH,
+          maxMaxBufferLength: PREVIEW_BUFFER_LENGTH,
         })
         hlsRef.current = hls
         hls.loadSource(src)
@@ -168,6 +181,30 @@ export const VideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(
           videoEl.play().catch(() => {})
         })
 
+        // A fatal error stops hls.js for good, so without this one timed-out
+        // request leaves the player dead until a page reload. Network errors
+        // retry for as long as the card is mounted (it may just be offline);
+        // media errors give up, since a broken asset won't fix itself.
+        let failures = 0
+        let mediaFailures = 0 // never reset: a bad segment can buffer, then fail to decode
+        let recoveryTimer: number | undefined
+        hls.on(Hls.Events.FRAG_BUFFERED, () => { failures = 0 })
+        hls.on(Hls.Events.ERROR, (_event, data) => {
+          if (!data.fatal) return
+          const isMediaError = data.type === Hls.ErrorTypes.MEDIA_ERROR
+          if (!isMediaError && data.type !== Hls.ErrorTypes.NETWORK_ERROR) return
+          if (isMediaError && ++mediaFailures > MAX_MEDIA_RECOVERIES) return
+          const delay = Math.min(500 * 2 ** failures, MAX_RETRY_DELAY_MS)
+          failures += 1
+          window.clearTimeout(recoveryTimer)
+          recoveryTimer = window.setTimeout(() => {
+            if (isMediaError) hls.recoverMediaError()
+            // startLoad can't re-request a manifest that never parsed.
+            else if (hls.levels.length === 0) hls.loadSource(src)
+            else hls.startLoad()
+          }, delay)
+        })
+
         hls.on(Hls.Events.LEVEL_SWITCHED, (_event, data) => {
           if (hls.autoLevelEnabled) {
             setCurrentQuality(-1)
@@ -179,6 +216,7 @@ export const VideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(
         return () => {
           videoEl.removeEventListener('loadedmetadata', handleLoadedMetadata)
           videoEl.removeEventListener('ended', handleEnded)
+          window.clearTimeout(recoveryTimer)
           hls.destroy()
           hlsRef.current = null
           setQualityLevels([])
@@ -207,6 +245,7 @@ export const VideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(
       const hls = hlsRef.current
       if (!hls) return
       hls.config.maxBufferLength = expanded ? WATCHING_BUFFER_LENGTH : PREVIEW_BUFFER_LENGTH
+      hls.config.maxMaxBufferLength = expanded ? WATCHING_BUFFER_CAP : PREVIEW_BUFFER_LENGTH
     }, [expanded])
 
     // While another video is focused, halt this player's segment fetching so the
