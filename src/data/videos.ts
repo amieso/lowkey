@@ -2358,6 +2358,28 @@ export const videos: Video[] = [
     featured: false,
     publishedDate: '2026-12-10',
   },
+  {
+    id: '111',
+    slug: 'explore',
+    companySlug: 'executor',
+    title: 'Executor Explore',
+    company: 'Executor',
+    companyLogoUrl: 'https://img.logo.dev/executor.sh?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark',
+    companyFounded: 2026,
+    description: 'Executor Explore is an open-source answer to Claude Explore — a gallery of Executor Apps, real software rather than artifacts, that you preview in the browser and remix with any agent. Apps, skills and MCPs are published over the AT Protocol, so your own domain is your identity instead of a handle in a walled-garden store.',
+    videoUrl: 'https://stream.mux.com/zUs00Smb01iDrI8nL8il023LIqvsKQKMAaUCtVA02vMMJXM.m3u8',
+    thumbnailUrl: 'https://image.mux.com/zUs00Smb01iDrI8nL8il023LIqvsKQKMAaUCtVA02vMMJXM/thumbnail.webp?time=5',
+    duration: 34,
+    aspectRatio: '16:9',
+    websiteUrl: 'https://executor.sh',
+    twitterUrl: 'https://x.com/executorsh',
+    sourceUrl: 'https://x.com/RhysSullivan/status/2131168050133213470',
+    credits: [
+      { role: 'Founder', name: 'Rhys Sullivan', handle: 'RhysSullivan', url: 'https://executor.sh', bio: 'Founder of Executor (YC S26), the open-source tool gateway for AI agents. Previously worked on OpenCode.', contactUrl: 'https://x.com/RhysSullivan', imageUrl: 'https://unavatar.io/x/RhysSullivan', twitterHandle: 'RhysSullivan' }
+    ],
+    featured: false,
+    publishedDate: '2026-12-10',
+  },
   // INGEST_ANCHOR — scripts/ingest.mjs inserts new video drafts above this line. Keep it.
 ]
 

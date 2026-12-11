@@ -7164,5 +7164,64 @@
       "#1b1e20"
     ],
     "lightDark": "dark"
+  },
+  "111": {
+    "launchType": "feature-release",
+    "styleTags": [
+      "screen-recording",
+      "product-ui",
+      "kinetic-typography"
+    ],
+    "visualSummary": "A clean product walkthrough set over a blue alpine wallpaper: a cloud of floating app windows settles into the Executor Explore gallery, a Company Brain app is previewed in the browser and then extended from a terminal agent, before a wall of apps gives way to minimal white type cards on domain-based identity and a closing tagline.",
+    "onScreenText": [
+      {
+        "time": 6,
+        "text": "Executor Explore"
+      },
+      {
+        "time": 8,
+        "text": "Preview right in your browser"
+      },
+      {
+        "time": 15,
+        "text": "Make it yours with any agent"
+      },
+      {
+        "time": 22,
+        "text": "Not just artifacts, real software."
+      },
+      {
+        "time": 24,
+        "text": "Full apps, static skills, and turn anything into an MCP."
+      },
+      {
+        "time": 28,
+        "text": "No handles to claim. Your domain is your identity."
+      },
+      {
+        "time": 32,
+        "text": "A new way to distribute apps, skills, MCPs, software."
+      }
+    ],
+    "pacing": {
+      "cuts": 0,
+      "cutsPerMinute": 0,
+      "avgShotSeconds": 34
+    },
+    "audio": {
+      "hasAudio": true,
+      "hasSpeech": false,
+      "speechShare": 0,
+      "language": null,
+      "hasMusic": true
+    },
+    "palette": [
+      "#2e4354",
+      "#ecf0f2",
+      "#a9c9db",
+      "#fbfbfa",
+      "#ffffff"
+    ],
+    "lightDark": "light"
   }
 }

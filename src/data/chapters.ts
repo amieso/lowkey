@@ -799,6 +799,11 @@ const videoChapters: Record<string, Chapter[]> = {
     { id: 'c5', title: 'Prototype on the Walk', startTime: 75, beat: 'in-action' },
     { id: 'c6', title: 'A New Rhythm', startTime: 88, beat: 'cta' },
   ],
+  '111': [ // Executor — Executor Explore (34s)
+    { id: 'c1', title: 'The Explore Gallery', startTime: 0, beat: 'hook' },
+    { id: 'c2', title: 'Preview and Remix', startTime: 8, beat: 'in-action' },
+    { id: 'c3', title: 'Domains as Identity', startTime: 22, beat: 'solution' },
+  ],
 }
 
 export function getChaptersForVideo(videoId: string): Chapter[] {
