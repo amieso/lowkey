@@ -804,6 +804,11 @@ const videoChapters: Record<string, Chapter[]> = {
     { id: 'c2', title: 'Preview and Remix', startTime: 8, beat: 'in-action' },
     { id: 'c3', title: 'Domains as Identity', startTime: 22, beat: 'solution' },
   ],
+  '112': [ // Plasma — Plasma Local Rewards (17s)
+    { id: 'c1', title: 'A Hall of Doors', startTime: 0, beat: 'hook' },
+    { id: 'c2', title: 'Doorways to Partner Venues', startTime: 3, beat: 'in-action' },
+    { id: 'c3', title: 'New York, London, Dubai', startTime: 11, beat: 'cta' },
+  ],
 }
 
 export function getChaptersForVideo(videoId: string): Chapter[] {

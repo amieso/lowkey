@@ -2380,6 +2380,28 @@ export const videos: Video[] = [
     featured: false,
     publishedDate: '2026-12-10',
   },
+  {
+    id: '112',
+    slug: 'local-rewards',
+    companySlug: 'plasma',
+    title: 'Plasma Local Rewards',
+    company: 'Plasma',
+    companyLogoUrl: 'https://img.logo.dev/plasma.org?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark',
+    companyFounded: 2024,
+    description: 'Local rewards land on the Plasma One card in New York, London and Dubai — 20% back at hand-picked spots like Equinox, Everyman, Bathhouse, Ounass and Selfridges. A short city-hopping spot for the dollar account and card built for people who live and spend across borders.',
+    videoUrl: 'https://stream.mux.com/JVplI00hvAv3N01Ay8KQhjAyjzr8fCZfnX01ySdeagb7l8.m3u8',
+    thumbnailUrl: 'https://image.mux.com/JVplI00hvAv3N01Ay8KQhjAyjzr8fCZfnX01ySdeagb7l8/thumbnail.webp?time=5',
+    duration: 17,
+    aspectRatio: '16:9',
+    websiteUrl: 'https://www.plasma.org',
+    twitterUrl: 'https://x.com/Plasma',
+    sourceUrl: 'https://x.com/Plasma/status/2131392983048335649',
+    credits: [
+      { role: 'In-house', name: 'Plasma', handle: 'Plasma', url: 'https://www.plasma.org', bio: 'Financial technology company behind Plasma One, a US dollar account and Visa card for people who live and spend across borders.', contactUrl: 'https://x.com/Plasma', imageUrl: 'https://img.logo.dev/plasma.org?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark', twitterHandle: 'Plasma' }
+    ],
+    featured: false,
+    publishedDate: '2026-12-11',
+  },
   // INGEST_ANCHOR — scripts/ingest.mjs inserts new video drafts above this line. Keep it.
 ]
 

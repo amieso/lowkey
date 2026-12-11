@@ -7223,5 +7223,48 @@
       "#ffffff"
     ],
     "lightDark": "light"
+  },
+  "112": {
+    "launchType": "feature-release",
+    "styleTags": [
+      "live-action",
+      "3d-render",
+      "kinetic-typography"
+    ],
+    "visualSummary": "A woman in a camel coat walks through a stark white void lined with freestanding brushed-steel doors; as the camera glides past, each door swings open onto a different venue — an Equinox gym, a cinema, a department-store floor — before whip-panning faster and dissolving to white. Minimal serif captions name the cities and tagline, closing on the Plasma wordmark.",
+    "onScreenText": [
+      {
+        "time": 11,
+        "text": "New York. London. Dubai."
+      },
+      {
+        "time": 13,
+        "text": "Local rewards for global people."
+      },
+      {
+        "time": 15,
+        "text": "Plasma"
+      }
+    ],
+    "pacing": {
+      "cuts": 0,
+      "cutsPerMinute": 0,
+      "avgShotSeconds": 17
+    },
+    "audio": {
+      "hasAudio": true,
+      "hasSpeech": false,
+      "speechShare": 0,
+      "language": null,
+      "hasMusic": false
+    },
+    "palette": [
+      "#fbfbfb",
+      "#7f746f",
+      "#f4f4f5",
+      "#fafafa",
+      "#fcfafb"
+    ],
+    "lightDark": "light"
   }
 }
