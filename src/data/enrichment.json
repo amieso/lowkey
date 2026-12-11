@@ -7266,5 +7266,83 @@
       "#fcfafb"
     ],
     "lightDark": "light"
+  },
+  "113": {
+    "launchType": "model-release",
+    "styleTags": [
+      "3d-render",
+      "cinematic",
+      "product-ui",
+      "motion-graphics",
+      "animation",
+      "mixed-media"
+    ],
+    "visualSummary": "A continuous camera journey from orbit down through clouds into a container port that dissolves into wireframe data views with ChatGPT-style prompts, then a white-canvas code explosion, a breaching whale with sound and motion readouts, a watercolor reef turned claymation then pixel-art game, wingsuiters over a neon city, and a rain-soaked night Grand Prix. Dark, filmic grade with orange accents, ending on the OpenAI wordmark.",
+    "onScreenText": [
+      {
+        "time": 3,
+        "text": "Introducing GPT-6.3 Astra"
+      },
+      {
+        "time": 15,
+        "text": "Everything you are seeing was created by GPT-6.3 Astra"
+      },
+      {
+        "time": 29,
+        "text": "Find conflicting terms across all 3,000 supplier contracts."
+      },
+      {
+        "time": 33,
+        "text": "How would a 5% increase in fuel prices affect our margins?"
+      },
+      {
+        "time": 37,
+        "text": "Predict shipping delays using 10 years of historical data."
+      },
+      {
+        "time": 45,
+        "text": "Rebuild our platform. Give us a completely new look."
+      },
+      {
+        "time": 51,
+        "text": "Freight in motion."
+      },
+      {
+        "time": 74,
+        "text": "make this claymation"
+      },
+      {
+        "time": 79,
+        "text": "make this a video game"
+      },
+      {
+        "time": 99,
+        "text": "Lift coefficient"
+      },
+      {
+        "time": 127,
+        "text": "OpenAI"
+      }
+    ],
+    "pacing": {
+      "cuts": 1,
+      "cutsPerMinute": 0.5,
+      "avgShotSeconds": 64.5
+    },
+    "audio": {
+      "hasAudio": true,
+      "hasSpeech": true,
+      "speechShare": 0.91,
+      "language": "en",
+      "hasMusic": true
+    },
+    "palette": [
+      "#242633",
+      "#4b5761",
+      "#050b13",
+      "#eee6d3",
+      "#66bc9b"
+    ],
+    "lightDark": "dark"
   }
 }

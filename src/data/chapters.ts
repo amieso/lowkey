@@ -809,6 +809,14 @@ const videoChapters: Record<string, Chapter[]> = {
     { id: 'c2', title: 'Doorways to Partner Venues', startTime: 3, beat: 'in-action' },
     { id: 'c3', title: 'New York, London, Dubai', startTime: 11, beat: 'cta' },
   ],
+  '113': [ // OpenAI — GPT-6.3 Astra (129s)
+    { id: 'c1', title: 'Made by the Model', startTime: 0, beat: 'hook' },
+    { id: 'c2', title: 'Port Logistics Analysis', startTime: 22, beat: 'in-action' },
+    { id: 'c3', title: 'Platform Redesign in Code', startTime: 43, beat: 'in-action' },
+    { id: 'c4', title: 'Perceiving Motion and Sound', startTime: 54, beat: 'solution' },
+    { id: 'c5', title: 'Claymation to Arcade', startTime: 68, beat: 'in-action' },
+    { id: 'c6', title: 'Wingsuits to Grand Prix', startTime: 91, beat: 'cta' },
+  ],
 }
 
 export function getChaptersForVideo(videoId: string): Chapter[] {

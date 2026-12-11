@@ -2402,6 +2402,28 @@ export const videos: Video[] = [
     featured: false,
     publishedDate: '2026-12-11',
   },
+  {
+    id: '113',
+    slug: 'gpt-6-3-astra',
+    companySlug: 'openai',
+    title: 'GPT-6.3 Astra',
+    company: 'OpenAI',
+    companyLogoUrl: 'https://img.logo.dev/openai.com?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark',
+    companyFounded: 2015,
+    description: 'OpenAI launches GPT-6.3 Astra — its strongest model yet for coding, visual design, and professional work, and the first to natively perceive motion and sound. The film itself was made by the model, from supply-chain analysis and a platform redesign to claymation, an arcade game, and a rain-soaked Grand Prix.',
+    videoUrl: 'https://stream.mux.com/CgFkn4i8h2ZJotJkaOErgEF5H6muCrM9s6fjwLKpn44.m3u8',
+    thumbnailUrl: 'https://image.mux.com/CgFkn4i8h2ZJotJkaOErgEF5H6muCrM9s6fjwLKpn44/thumbnail.webp?time=5',
+    duration: 129,
+    aspectRatio: '16:9',
+    websiteUrl: 'https://openai.com',
+    twitterUrl: 'https://x.com/openai',
+    sourceUrl: 'https://x.com/OpenAI/status/2131466959531442389',
+    credits: [
+      { role: 'In-house', name: 'OpenAI', handle: 'openai', url: 'https://openai.com', bio: 'OpenAI in-house product and creative team. Building ChatGPT, Codex, and the GPT model family.', contactUrl: 'https://x.com/openai', imageUrl: 'https://img.logo.dev/openai.com?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark', twitterHandle: 'OpenAI' }
+    ],
+    featured: false,
+    publishedDate: '2026-12-11',
+  },
   // INGEST_ANCHOR — scripts/ingest.mjs inserts new video drafts above this line. Keep it.
 ]
 

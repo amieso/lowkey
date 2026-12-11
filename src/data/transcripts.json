@@ -8331,5 +8331,120 @@
   "112": {
     "language": null,
     "segments": []
+  },
+  "113": {
+    "language": "en",
+    "segments": [
+      {
+        "start": 0,
+        "end": 8.3,
+        "text": "Today, we're launching GPT 6.3 Astra, built for your hardest projects across professional"
+      },
+      {
+        "start": 8.3,
+        "end": 11.8,
+        "text": "work and coding."
+      },
+      {
+        "start": 11.8,
+        "end": 15.2,
+        "text": "It's our best visual model ever."
+      },
+      {
+        "start": 15.2,
+        "end": 21.4,
+        "text": "In fact, everything you're seeing was created by GPT 6.3 Astra using code and animation"
+      },
+      {
+        "start": 21.4,
+        "end": 23.4,
+        "text": "software."
+      },
+      {
+        "start": 24.4,
+        "end": 32.4,
+        "text": "GPT 6.3 Astra excels at solving complex problems for businesses, from law to finance to data"
+      },
+      {
+        "start": 32.4,
+        "end": 33.6,
+        "text": "science."
+      },
+      {
+        "start": 33.6,
+        "end": 38.2,
+        "text": "It's better at keeping track of important details over long projects and connecting"
+      },
+      {
+        "start": 38.2,
+        "end": 41,
+        "text": "information across different sources."
+      },
+      {
+        "start": 41,
+        "end": 47.2,
+        "text": "It's also our best coding model ever, especially for code migration and front-end development,"
+      },
+      {
+        "start": 47.2,
+        "end": 52.4,
+        "text": "creating websites and apps that are as stylistically creative as they are functional."
+      },
+      {
+        "start": 52.4,
+        "end": 59.5,
+        "text": "And for the first time ever, the model is able to perceive motion and sound natively,"
+      },
+      {
+        "start": 59.5,
+        "end": 68.9,
+        "text": "simultaneously, capturing what words alone can miss."
+      },
+      {
+        "start": 68.9,
+        "end": 75.3,
+        "text": "Its multimodal capabilities, combined with advances in coding and computer use, mean"
+      },
+      {
+        "start": 75.3,
+        "end": 81.1,
+        "text": "it can bring your ideas to life more accurately and vividly than ever before."
+      },
+      {
+        "start": 81.1,
+        "end": 85.2,
+        "text": "GPT 6.3 Astra is also a better collaborator."
+      },
+      {
+        "start": 85.2,
+        "end": 93.3,
+        "text": "It communicates clearly, uses your context effectively and gets what you mean."
+      },
+      {
+        "start": 93.3,
+        "end": 99.2,
+        "text": "It's also stronger at engineering, turning ideas into detailed designs that you can continue"
+      },
+      {
+        "start": 99.2,
+        "end": 105.6,
+        "text": "to refine."
+      },
+      {
+        "start": 105.8,
+        "end": 111.8,
+        "text": "You see, GPT 6.3 Astra expands what people can accomplish with AI."
+      },
+      {
+        "start": 116.8,
+        "end": 121.8,
+        "text": "It's for the things you know, the things you've always wanted to be."
+      },
+      {
+        "start": 121.8,
+        "end": 123.8,
+        "text": "Just bring your ideas."
+      }
+    ]
   }
 }
