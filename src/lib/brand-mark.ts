@@ -18,8 +18,8 @@
 // The lk-aim-* wrappers take the aim transforms (set as SVG attributes from
 // JS) so they never fight the CSS animations on the inner groups.
 
-/** Beam geometry, shared with the aiming code in LowkeyLight. */
-export const BEAM = { cx: 16, top: 8.3, floor: 25.6 }
+/** Pendant geometry shared with the aiming code in LowkeyLight. */
+export const HEADER_LIGHT = { cx: 16, pivotY: 1, apertureY: 10, floorY: 25.6 }
 
 export type MarkVariant = 'header' | 'glow' | 'tile' | 'small'
 
@@ -90,14 +90,24 @@ function glowBody(p: string): string {
 }
 
 function headerBody(p: string): string {
-  const { cx, top, floor } = BEAM
+  const { cx, pivotY, apertureY, floorY } = HEADER_LIGHT
   return `
-<g class="lk-aim-pool"><g class="lk-pool"><ellipse cx="${cx}" cy="${floor}" rx="12" ry="3.4" fill="url(#${p}pool)" filter="url(#${p}soft)" opacity=".26"/></g></g>
-<g class="lk-aim-beam"><g class="lk-beam" mask="url(#${p}beamMask)"><path d="M12.4 ${top}H19.6L26.5 ${floor}H5.5Z" fill="url(#${p}beam)" filter="url(#${p}soft)" opacity=".58"/></g></g>
-<g class="lk-aim-lens"><g class="lk-halo"><ellipse cx="${cx}" cy="9.2" rx="4.8" ry="1.6" fill="${WARM.beam}" filter="url(#${p}halo)" opacity=".28"/></g></g>
-<path d="M16 1.5V5.4" stroke="#716B61" stroke-width=".8" stroke-linecap="round"/>
-<path d="M14.4 4.9H17.6Q18.6 4.9 19.1 5.8L20.8 8.5H11.2L12.9 5.8Q13.4 4.9 14.4 4.9Z" fill="#393631" stroke="#777065" stroke-width=".45" stroke-linejoin="round"/>
-<g class="lk-aim-lens"><g class="lk-lit"><rect x="12.4" y="7.8" width="7.2" height="1.1" rx=".55" fill="url(#${p}lens)"/></g></g>`
+<defs>
+  <linearGradient id="${p}shade" x1="0" y1="0" x2=".85" y2=".8">
+    <stop offset="0" stop-color="#BD8550"/>
+    <stop offset=".55" stop-color="#775134"/>
+    <stop offset="1" stop-color="#3B291F"/>
+  </linearGradient>
+</defs>
+<g class="lk-aim-pool"><g class="lk-pool"><ellipse cx="${cx}" cy="${floorY}" rx="12.4" ry="3.8" fill="url(#${p}pool)" filter="url(#${p}soft)" opacity=".32"/></g></g>
+<g class="lk-aim-beam"><g class="lk-beam" mask="url(#${p}beamMask)"><path d="M11.5 ${apertureY}H20.5L27 ${floorY}H5Z" fill="url(#${p}beam)" filter="url(#${p}soft)" opacity=".72"/></g></g>
+<g class="lk-aim-fixture">
+  <g class="lk-aim-lens"><g class="lk-halo"><ellipse cx="${cx}" cy="${apertureY}" rx="5.1" ry="1.8" fill="${WARM.beam}" filter="url(#${p}halo)" opacity=".33"/></g></g>
+  <path d="M${cx} ${pivotY}V4" stroke="#837362" stroke-width=".75" stroke-linecap="round"/>
+  <path d="M15 3.5H17V4.4C19.5 4.8 20.25 7.25 22.05 9.55Q22.55 10.3 21.6 10.3H10.4Q9.45 10.3 9.95 9.55C11.75 7.25 12.5 4.8 15 4.4Z" fill="url(#${p}shade)" stroke="#AC794C" stroke-width=".35"/>
+  <path d="M12.1 7.9Q13 5.85 14.65 5.3" stroke="#FAD5A5" stroke-opacity=".42" stroke-width=".45" stroke-linecap="round"/>
+  <g class="lk-aim-lens"><g class="lk-lit"><rect x="10.7" y="${apertureY - 0.55}" width="10.6" height="1.1" rx=".55" fill="url(#${p}lens)"/></g></g>
+</g>`
 }
 
 function attrs(viewBox: string, size?: number): string {

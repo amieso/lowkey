@@ -2,13 +2,13 @@
 
 import { useEffect, useId, useMemo, useRef } from 'react'
 import { animate, useMotionValue, useSpring, type MotionValue } from 'framer-motion'
-import { BEAM, markSvg } from '@/lib/brand-mark'
+import { HEADER_LIGHT, markSvg } from '@/lib/brand-mark'
 import { useVideoModalOpen } from '@/hooks/use-video-modal-open'
 
 // The light is a small character. It doesn't track the cursor like a turret;
 // it holds, then glances, with the classic animation principles doing the
 // work at a scale small enough to stay quiet in the header:
-// - overlapping action: the lens leads, the beam follows, the floor pool
+// - overlapping action: the fixture leads, the beam follows, the floor pool
 //   drags behind and settles last (three springs, stiff to loose)
 // - anticipation: a glance starts with a tiny move the other way
 // - blinks: the light dims for a beat now and then, and often when it
@@ -21,10 +21,12 @@ const GLANCE_MIN_DEG = 2.5 // hold still until the cursor asks for this much
 const GLANCE_GAP_MS = 220 // at most one glance per this long
 const ANTICIPATION_MS = 90
 const IDLE_AFTER_MS = 4000
-const LENS_SPRING = { stiffness: 320, damping: 22 }
+const FIXTURE_SPRING = { stiffness: 320, damping: 22 }
 const BEAM_SPRING = { stiffness: 200, damping: 17 }
 const POOL_SPRING = { stiffness: 110, damping: 11 }
-const DROP = BEAM.floor - BEAM.top
+const { cx, pivotY, apertureY, floorY } = HEADER_LIGHT
+const PIVOT_TO_APERTURE = apertureY - pivotY
+const BEAM_DROP = floorY - apertureY
 
 // Idle beats when nobody is pointing: [angle | 'blink', hold ms].
 type Beat = [number | 'blink', number]
@@ -70,7 +72,7 @@ const STYLES = `
   [data-lk-light] .lk-lit,[data-lk-light] .lk-halo,[data-lk-light] .lk-beam,[data-lk-light] .lk-pool{animation:none!important}
 }`
 
-export function LowkeyLight({ className = '', size = 44, on = true }: LowkeyLightProps) {
+export function LowkeyLight({ className = '', size = 56, on = true }: LowkeyLightProps) {
   // useId yields ":r0:"-style ids; strip the colons so they're valid in url(#…).
   const id = `lk${useId().replace(/[^a-zA-Z0-9]/g, '')}`
   // Memoize the props object itself: React 19 rewrites innerHTML whenever it
@@ -79,7 +81,7 @@ export function LowkeyLight({ className = '', size = 44, on = true }: LowkeyLigh
   const html = useMemo(() => ({ __html: markSvg('header', { id }) }), [id])
   const rootRef = useRef<HTMLSpanElement>(null)
   const target = useMotionValue(0)
-  const lens = useSpring(target, LENS_SPRING)
+  const fixture = useSpring(target, FIXTURE_SPRING)
   const beam = useSpring(target, BEAM_SPRING)
   const pool = useSpring(target, POOL_SPRING)
   const blink = useMotionValue(0) // 0 open .. 1 closed
@@ -98,6 +100,7 @@ export function LowkeyLight({ className = '', size = 44, on = true }: LowkeyLigh
       // replaces the SVG can never leave the aim writing to detached nodes.
       const root = rootRef.current
       if (!root) return
+      const fixtureEl = root.querySelector('.lk-aim-fixture')
       const beamEl = root.querySelector('.lk-aim-beam')
       const poolEl = root.querySelector('.lk-aim-pool')
       const lensEls = root.querySelectorAll('.lk-aim-lens')
@@ -105,33 +108,35 @@ export function LowkeyLight({ className = '', size = 44, on = true }: LowkeyLigh
       const sq = squash.get()
       const bl = blink.get()
 
+      const tilt = -fixture.get() * 0.7 + sq * 4
+      const tiltRad = rad(tilt)
+      const emitterX = cx - Math.sin(tiltRad) * PIVOT_TO_APERTURE
+      const emitterY = pivotY + Math.cos(tiltRad) * PIVOT_TO_APERTURE
       const beamSy = 1 - sq * 0.08
-      const floorY = BEAM.top + DROP * beamSy
+      const poolY = emitterY + BEAM_DROP * beamSy
       const poolRad = rad(pool.get())
       const speed = Math.min(Math.abs(pool.getVelocity()) / 90, 1)
-      const dx = Math.tan(poolRad) * DROP * beamSy
+      const dx = Math.tan(poolRad) * BEAM_DROP * beamSy
       const sx = (1 / Math.cos(poolRad)) * (1 + speed * 0.1) * (1 + sq * 0.18)
       const sy = (1 - speed * 0.08) * (1 - sq * 0.25)
 
-      beamEl?.setAttribute('transform', `translate(${BEAM.cx} ${BEAM.top}) skewX(${beam.get()}) scale(1 ${beamSy}) translate(${-BEAM.cx} ${-BEAM.top})`)
+      fixtureEl?.setAttribute('transform', `rotate(${tilt} ${cx} ${pivotY})`)
+      beamEl?.setAttribute('transform', `translate(${emitterX} ${emitterY}) skewX(${beam.get()}) scale(1 ${beamSy}) translate(${-cx} ${-apertureY})`)
       beamEl?.setAttribute('opacity', String(1 - bl * 0.5))
-      poolEl?.setAttribute('transform', `translate(${BEAM.cx + dx} ${floorY}) scale(${sx} ${sy}) translate(${-BEAM.cx} ${-BEAM.floor})`)
+      poolEl?.setAttribute('transform', `translate(${emitterX + dx} ${poolY}) scale(${sx} ${sy}) translate(${-cx} ${-floorY})`)
       poolEl?.setAttribute('opacity', String(1 - bl * 0.35))
-      lensEls.forEach((l) => {
-        l.setAttribute('transform', `translate(${Math.sin(rad(lens.get())) * 0.9} ${sq * 0.25})`)
-        l.setAttribute('opacity', String(1 - bl * 0.85))
-      })
+      lensEls.forEach((l) => l.setAttribute('opacity', String(1 - bl * 0.85)))
     }
     const schedule = () => {
       if (!raf) raf = requestAnimationFrame(draw)
     }
     draw()
-    const unsubs = [lens, beam, pool, blink, squash].map((mv: MotionValue<number>) => mv.on('change', schedule))
+    const unsubs = [fixture, beam, pool, blink, squash].map((mv: MotionValue<number>) => mv.on('change', schedule))
     return () => {
       cancelAnimationFrame(raf)
       unsubs.forEach((u) => u())
     }
-  }, [lens, beam, pool, blink, squash])
+  }, [fixture, beam, pool, blink, squash])
 
   // Behaviour: glance at the cursor, blink, hop on hover, idle when alone.
   useEffect(() => {
@@ -228,7 +233,7 @@ export function LowkeyLight({ className = '', size = 44, on = true }: LowkeyLigh
       if (!r) return
       lastPointer = Date.now()
       const fx = r.left + r.width / 2
-      const fy = r.top + r.height * (BEAM.top / 32)
+      const fy = r.top + r.height * (apertureY / 32)
       const deg = (Math.atan2(e.clientX - fx, Math.max(e.clientY - fy, 120)) * 180) / Math.PI
       desired = Math.max(-MAX_AIM_DEG, Math.min(MAX_AIM_DEG, deg * AIM_GAIN))
       if (Math.abs(desired - committed) > GLANCE_MIN_DEG && Date.now() - lastGlance > GLANCE_GAP_MS) glance(desired)

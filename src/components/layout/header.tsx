@@ -24,10 +24,10 @@ export function Header() {
           top and scrolls away with the content, while the nav bar below stays
           fixed. This block also reserves the bar's 72px (h-16 row + pb-2).
           z-50 keeps it above the bar's backdrop blur, which would smear it. */}
-      <div className="relative z-50 h-[72px] shrink-0 px-4 md:px-6">
+      <div className="pointer-events-none relative z-50 h-[72px] shrink-0 px-4 md:px-6">
         <div className="flex h-16 items-center justify-center pt-6 sm:pt-9">
           {/* Fades in on the same beat as the partner button. */}
-          <Link href="/" className="flex items-center">
+          <Link href="/" className="pointer-events-auto flex items-center">
             <motion.div
               initial={{ opacity: shouldShowIntro ? 0 : 1 }}
               animate={{ opacity: showLogo ? 1 : 0 }}
@@ -68,7 +68,7 @@ export function Header() {
                 <LiquidGlass className="[html[data-video-modal]_&]:![backdrop-filter:none]">
                   <Link
                     href="/partner"
-                    className="inline-flex h-9 items-center rounded-full bg-foreground/5 px-4 text-sm text-foreground hover:bg-foreground/10 transition-colors"
+                    className="inline-flex h-9 items-center rounded-full bg-foreground/5 px-3 text-xs text-foreground hover:bg-foreground/10 transition-colors min-[375px]:px-4 min-[375px]:text-sm"
                   >
                     Partner with us
                   </Link>
