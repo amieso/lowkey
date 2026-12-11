@@ -1,13 +1,12 @@
-// The Lowkey mark: a recessed downlight throwing a soft cone onto the floor.
+// The Lowkey mark casts a warm light onto the floor.
 //
-// Single source of truth for the mark's geometry. The header component
-// (src/components/ui/lowkey-light.tsx) renders these strings inline, and
-// scripts/generate-brand-assets.mjs rasterizes them into the favicon, apple
-// icon, email logo and OG image. Change the mark here, then re-run
-// `npm run brand` to regenerate the static files.
+// The header component renders its variant inline.
+// `npm run brand` rasterizes the static variants into the favicon, apple
+// icon, email logo and OG image.
 //
 // Variants:
-// - 'glow'  — free-floating light on a 32-unit grid; for dark backgrounds.
+// - 'header' — hanging light with a muted beam on a 32-unit grid.
+// - 'glow'  — recessed light on a 32-unit grid; for dark backgrounds.
 // - 'tile'  — the glow inside a dark rounded tile; carries its own background
 //             so it reads on light and dark (email, app icons). `bleed` drops
 //             the rounding for platforms that mask the icon themselves.
@@ -22,7 +21,7 @@
 /** Beam geometry, shared with the aiming code in LowkeyLight. */
 export const BEAM = { cx: 16, top: 8.3, floor: 25.6 }
 
-export type MarkVariant = 'glow' | 'tile' | 'small'
+export type MarkVariant = 'header' | 'glow' | 'tile' | 'small'
 
 export interface MarkOptions {
   /** Prefix for gradient/filter ids; must be unique per inline instance. */
@@ -90,6 +89,17 @@ function glowBody(p: string): string {
 <g class="lk-aim-lens"><g class="lk-lit"><ellipse cx="16" cy="8.15" rx="5.2" ry="1.5" fill="url(#${p}lens)"/></g></g>`
 }
 
+function headerBody(p: string): string {
+  const { cx, top, floor } = BEAM
+  return `
+<g class="lk-aim-pool"><g class="lk-pool"><ellipse cx="${cx}" cy="${floor}" rx="12" ry="3.4" fill="url(#${p}pool)" filter="url(#${p}soft)" opacity=".26"/></g></g>
+<g class="lk-aim-beam"><g class="lk-beam" mask="url(#${p}beamMask)"><path d="M12.4 ${top}H19.6L26.5 ${floor}H5.5Z" fill="url(#${p}beam)" filter="url(#${p}soft)" opacity=".58"/></g></g>
+<g class="lk-aim-lens"><g class="lk-halo"><ellipse cx="${cx}" cy="9.2" rx="4.8" ry="1.6" fill="${WARM.beam}" filter="url(#${p}halo)" opacity=".28"/></g></g>
+<path d="M16 1.5V5.4" stroke="#716B61" stroke-width=".8" stroke-linecap="round"/>
+<path d="M14.4 4.9H17.6Q18.6 4.9 19.1 5.8L20.8 8.5H11.2L12.9 5.8Q13.4 4.9 14.4 4.9Z" fill="#393631" stroke="#777065" stroke-width=".45" stroke-linejoin="round"/>
+<g class="lk-aim-lens"><g class="lk-lit"><rect x="12.4" y="7.8" width="7.2" height="1.1" rx=".55" fill="url(#${p}lens)"/></g></g>`
+}
+
 function attrs(viewBox: string, size?: number): string {
   const dims = size ? ` width="${size}" height="${size}"` : ''
   return `xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}"${dims} fill="none" role="img" aria-label="Lowkey"`
@@ -135,6 +145,6 @@ ${opts.bleed ? '' : `<rect x="1.15" y="1.15" width="29.7" height="29.7" rx="7.35
 
   return `<svg ${attrs('0 0 32 32', opts.size)}>
 <defs>${glowDefs(p)}</defs>
-${glowBody(p)}
+${variant === 'header' ? headerBody(p) : glowBody(p)}
 </svg>`
 }

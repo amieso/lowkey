@@ -76,7 +76,7 @@ export function LowkeyLight({ className = '', size = 44, on = true }: LowkeyLigh
   // Memoize the props object itself: React 19 rewrites innerHTML whenever it
   // gets a new dangerouslySetInnerHTML object, and the header re-renders on
   // every intro phase, which would rebuild the SVG and restart its animations.
-  const html = useMemo(() => ({ __html: markSvg('glow', { id }) }), [id])
+  const html = useMemo(() => ({ __html: markSvg('header', { id }) }), [id])
   const rootRef = useRef<HTMLSpanElement>(null)
   const target = useMotionValue(0)
   const lens = useSpring(target, LENS_SPRING)
