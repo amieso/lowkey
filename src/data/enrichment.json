@@ -7092,5 +7092,77 @@
       "#ececec"
     ],
     "lightDark": "mixed"
+  },
+  "110": {
+    "launchType": "product-launch",
+    "styleTags": [
+      "live-action",
+      "cinematic",
+      "product-ui",
+      "motion-graphics"
+    ],
+    "visualSummary": "A filmic day-in-the-life of an Anthropic product manager — dawn coffee in a dim kitchen, a commute through autumnal city streets dictating to his phone, a sunlit open-plan office — narrated in his own voice. A glowing orange light trail threads through every scene, sweeping away a wall of notifications and unfurling floating Duet UI cards (morning brief, weekly update draft, a 'Listening…' voice prompt, a prototype task list) before writing the 'Work has a new rhythm' tagline and the Claude Duet app-icon end card over a dusk house.",
+    "onScreenText": [
+      {
+        "time": 11,
+        "text": "Morning, Karan. Hope you had a good weekend away."
+      },
+      {
+        "time": 14,
+        "text": "Claude Duet"
+      },
+      {
+        "time": 18,
+        "text": "Morning, Karan!"
+      },
+      {
+        "time": 30,
+        "text": "Thanks. Add week over week increases. Then good to send."
+      },
+      {
+        "time": 64,
+        "text": "Thinking it through"
+      },
+      {
+        "time": 65,
+        "text": "Searching Slack"
+      },
+      {
+        "time": 75,
+        "text": "Listening…"
+      },
+      {
+        "time": 79,
+        "text": "Prototype onboarding v2"
+      },
+      {
+        "time": 89,
+        "text": "Work has a new rhythm"
+      },
+      {
+        "time": 94,
+        "text": "Claude Duet"
+      }
+    ],
+    "pacing": {
+      "cuts": 21,
+      "cutsPerMinute": 13,
+      "avgShotSeconds": 4.4
+    },
+    "audio": {
+      "hasAudio": true,
+      "hasSpeech": true,
+      "speechShare": 0.87,
+      "language": "en",
+      "hasMusic": true
+    },
+    "palette": [
+      "#0e1111",
+      "#97a0a4",
+      "#444c4d",
+      "#2c2723",
+      "#1b1e20"
+    ],
+    "lightDark": "dark"
   }
 }

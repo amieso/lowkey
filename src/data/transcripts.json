@@ -8218,5 +8218,110 @@
   "109": {
     "language": null,
     "segments": []
+  },
+  "110": {
+    "language": "en",
+    "segments": [
+      {
+        "start": 0,
+        "end": 8.4,
+        "text": "I used to wake up to hundreds of notifications and this feeling of dread, but with Cloud"
+      },
+      {
+        "start": 8.4,
+        "end": 17.4,
+        "text": "Duet, the joy of building is back."
+      },
+      {
+        "start": 17.4,
+        "end": 21.9,
+        "text": "I start every workday with my morning brief, so I wake up knowing what I need to focus"
+      },
+      {
+        "start": 21.9,
+        "end": 23.4,
+        "text": "on."
+      },
+      {
+        "start": 23.4,
+        "end": 28.2,
+        "text": "I work on the product team at Anthropic, and I'm also a dad, so on any given day, there's"
+      },
+      {
+        "start": 28.2,
+        "end": 30.2,
+        "text": "a lot to hold in my head."
+      },
+      {
+        "start": 30.2,
+        "end": 34.6,
+        "text": "What I love is that Duet knows what I care about, so I can give it bigger goals, or I"
+      },
+      {
+        "start": 34.6,
+        "end": 40.2,
+        "text": "can just brain dump on my way into the office and Duet makes sense of it."
+      },
+      {
+        "start": 40.2,
+        "end": 42.6,
+        "text": "Create a dashboard that shows product usage over time."
+      },
+      {
+        "start": 42.6,
+        "end": 46.9,
+        "text": "Move my 3pm, I actually need an hour to think, thanks for the reminder."
+      },
+      {
+        "start": 46.9,
+        "end": 50.1,
+        "text": "Ellie's school form is in my email, find it and get started."
+      },
+      {
+        "start": 50.1,
+        "end": 58.9,
+        "text": "Summarize the key takeaways from user research, organize them into themes."
+      },
+      {
+        "start": 58.9,
+        "end": 62.6,
+        "text": "Having a partner that keeps work moving in the background takes so much of the weight"
+      },
+      {
+        "start": 62.6,
+        "end": 63.6,
+        "text": "off."
+      },
+      {
+        "start": 63.6,
+        "end": 67,
+        "text": "It's really freeing."
+      },
+      {
+        "start": 67,
+        "end": 70.2,
+        "text": "It lets me show up for the parts of the job that I love."
+      },
+      {
+        "start": 70.2,
+        "end": 78.5,
+        "text": "Yeah, go ahead and draft a prototype."
+      },
+      {
+        "start": 78.5,
+        "end": 80.8,
+        "text": "Give me three variants."
+      },
+      {
+        "start": 80.8,
+        "end": 83,
+        "text": "Also pull in the thoughts Lydia sent over Slack."
+      },
+      {
+        "start": 83,
+        "end": 84.2,
+        "text": "I'll look at it in the morning."
+      }
+    ]
   }
 }

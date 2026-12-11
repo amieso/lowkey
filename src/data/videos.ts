@@ -2336,6 +2336,28 @@ export const videos: Video[] = [
     featured: false,
     publishedDate: '2026-12-10',
   },
+  {
+    id: '110',
+    slug: 'duet',
+    companySlug: 'anthropic',
+    title: 'Claude Duet',
+    company: 'Anthropic',
+    companyLogoUrl: 'https://img.logo.dev/anthropic.com?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark',
+    companyFounded: 2021,
+    description: 'Claude Duet leaves research preview — a proactive agent that watches connected tools like email and calendar and picks up work without waiting to be asked. Now open to Pro, Max, Ultra, and Team plans in more than 150 countries, with no waitlist.',
+    videoUrl: 'https://stream.mux.com/stybkpU4azX1qo6Mt007vTAk202JDJl5n78r01zU00bFB02Q.m3u8',
+    thumbnailUrl: 'https://image.mux.com/stybkpU4azX1qo6Mt007vTAk202JDJl5n78r01zU00bFB02Q/thumbnail.webp?time=5',
+    duration: 97,
+    aspectRatio: '16:9',
+    websiteUrl: 'https://claude.com',
+    twitterUrl: 'https://x.com/claudeai',
+    sourceUrl: 'https://x.com/claudeai/status/2131090969177334183',
+    credits: [
+      { role: 'In-house', name: 'Anthropic', handle: 'claudeai', url: 'https://claude.ai', bio: 'AI safety company and maker of Claude. Founded in 2021; builds Claude, Claude Code, Cowork, and Duet.', contactUrl: 'https://x.com/claudeai', imageUrl: 'https://img.logo.dev/claude.ai?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark', twitterHandle: 'claudeai' }
+    ],
+    featured: false,
+    publishedDate: '2026-12-10',
+  },
   // INGEST_ANCHOR — scripts/ingest.mjs inserts new video drafts above this line. Keep it.
 ]
 

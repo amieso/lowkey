@@ -791,6 +791,14 @@ const videoChapters: Record<string, Chapter[]> = {
     { id: 'c5', title: 'Custom Agents, Voice Calls', startTime: 46, beat: 'in-action' },
     { id: 'c6', title: 'Lisbon Trip Check-in', startTime: 60, beat: 'proof' },
   ],
+  '110': [ // Anthropic — Claude Duet (97s)
+    { id: 'c1', title: 'Drowning in Notifications', startTime: 0, beat: 'problem' },
+    { id: 'c2', title: 'The Morning Brief', startTime: 16, beat: 'solution' },
+    { id: 'c3', title: 'Brain Dump on the Commute', startTime: 36, beat: 'in-action' },
+    { id: 'c4', title: 'Work Moving in Background', startTime: 56, beat: 'proof' },
+    { id: 'c5', title: 'Prototype on the Walk', startTime: 75, beat: 'in-action' },
+    { id: 'c6', title: 'A New Rhythm', startTime: 88, beat: 'cta' },
+  ],
 }
 
 export function getChaptersForVideo(videoId: string): Chapter[] {
