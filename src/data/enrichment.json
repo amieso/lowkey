@@ -7344,5 +7344,76 @@
       "#66bc9b"
     ],
     "lightDark": "dark"
+  },
+  "114": {
+    "launchType": "feature-release",
+    "styleTags": [
+      "kinetic-typography",
+      "product-ui",
+      "motion-graphics"
+    ],
+    "visualSummary": "A minimal, silent square film on pure white: blur-in black type poses the problem, the AI tool logos cycle into the title, then a mocked chat window types a prompt and returns a sliding carousel of real app screens from Duolingo, Coinbase and Hinge before stacking text lines name the supported agents and close on the Mobbin mark.",
+    "onScreenText": [
+      {
+        "time": 1,
+        "text": "Your AI agent doesn't know what good design looks like."
+      },
+      {
+        "time": 3,
+        "text": "Until now."
+      },
+      {
+        "time": 5,
+        "text": "Introducing Mobbin MCP"
+      },
+      {
+        "time": 11,
+        "text": "Find delightful and visual success screens from most popular apps on Mobbin"
+      },
+      {
+        "time": 15,
+        "text": "Finding the best results from 1,428 apps on Mobbin"
+      },
+      {
+        "time": 18,
+        "text": "Here's what I found"
+      },
+      {
+        "time": 23,
+        "text": "Over 600,000 shipped screens."
+      },
+      {
+        "time": 24,
+        "text": "Now inside Claude. Cursor. Codex. Antigravity. ChatGPT."
+      },
+      {
+        "time": 28,
+        "text": "And many more."
+      },
+      {
+        "time": 29,
+        "text": "mobbin.com/mcp"
+      }
+    ],
+    "pacing": {
+      "cuts": 1,
+      "cutsPerMinute": 1.8,
+      "avgShotSeconds": 16.5
+    },
+    "audio": {
+      "hasAudio": true,
+      "hasSpeech": false,
+      "speechShare": 0,
+      "language": null,
+      "hasMusic": false
+    },
+    "palette": [
+      "#ffffff",
+      "#51596d",
+      "#fffffd",
+      "#eef3ec",
+      "#e5ffd1"
+    ],
+    "lightDark": "light"
   }
 }

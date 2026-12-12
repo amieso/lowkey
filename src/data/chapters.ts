@@ -817,6 +817,11 @@ const videoChapters: Record<string, Chapter[]> = {
     { id: 'c5', title: 'Claymation to Arcade', startTime: 68, beat: 'in-action' },
     { id: 'c6', title: 'Wingsuits to Grand Prix', startTime: 91, beat: 'cta' },
   ],
+  '114': [ // Mobbin — Mobbin MCP (33s)
+    { id: 'c1', title: 'Agents Lack Taste', startTime: 0, beat: 'hook' },
+    { id: 'c2', title: 'Prompting for Success Screens', startTime: 9, beat: 'in-action' },
+    { id: 'c3', title: 'Inside Claude, Cursor, ChatGPT', startTime: 23, beat: 'cta' },
+  ],
 }
 
 export function getChaptersForVideo(videoId: string): Chapter[] {

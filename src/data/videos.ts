@@ -2424,6 +2424,28 @@ export const videos: Video[] = [
     featured: false,
     publishedDate: '2026-12-11',
   },
+  {
+    id: '114',
+    slug: 'mcp',
+    companySlug: 'mobbin',
+    title: 'Mobbin MCP',
+    company: 'Mobbin',
+    companyLogoUrl: 'https://img.logo.dev/mobbin.com?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark',
+    companyFounded: 2018,
+    description: 'Mobbin MCP plugs the UI reference library straight into AI tools like Claude, ChatGPT and Cursor — 600k+ screens and 300k+ flows from shipped apps, from paywalls and onboarding to checkout and permission prompts. Available on all paid plans.',
+    videoUrl: 'https://stream.mux.com/cBiaGPWkhJIZXzB00TUIaaxAVvOpL01nlFLXdC1nyu9zw.m3u8',
+    thumbnailUrl: 'https://image.mux.com/cBiaGPWkhJIZXzB00TUIaaxAVvOpL01nlFLXdC1nyu9zw/thumbnail.webp?time=5',
+    duration: 33,
+    aspectRatio: '1:1',
+    websiteUrl: 'https://mobbin.com',
+    twitterUrl: 'https://x.com/mobbin',
+    sourceUrl: 'https://x.com/mobbin/status/2066821687459668421',
+    credits: [
+      { role: 'In-house', name: 'Mobbin', handle: 'mobbin', url: 'https://mobbin.com', bio: 'The world\'s largest library of real-world mobile and web app design references, used by designers and product teams to study shipped UI patterns and flows.', contactUrl: 'https://x.com/mobbin', imageUrl: 'https://img.logo.dev/mobbin.com?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark', twitterHandle: 'mobbin' }
+    ],
+    featured: false,
+    publishedDate: '2026-06-16',
+  },
   // INGEST_ANCHOR — scripts/ingest.mjs inserts new video drafts above this line. Keep it.
 ]
 

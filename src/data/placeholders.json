@@ -446,5 +446,9 @@
  "CgFkn4i8h2ZJotJkaOErgEF5H6muCrM9s6fjwLKpn44/thumbnail.webp?time=5": {
   "blur": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAABQAQCdASoMAAcAA4BaJZwABAAAAP70yf0FMT+3fDU0Ev0AAAA=",
   "washed": false
+ },
+ "cBiaGPWkhJIZXzB00TUIaaxAVvOpL01nlFLXdC1nyu9zw/thumbnail.webp?time=5": {
+  "blur": "data:image/webp;base64,UklGRjIAAABXRUJQVlA4ICYAAACQAQCdASoMAAwAA4BaJaQAAudPjMAA/vivyFecG9RUE6I+iAAAAA==",
+  "washed": true
  }
 }
