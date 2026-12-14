@@ -454,5 +454,9 @@
  "HD100JArPmbW886rEuchuZSHPEmUzgiiJDEMQd15ggNU/thumbnail.webp?time=5": {
   "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADQAQCdASoMAAcAA4BaJbACdADcY4LjQAD+yYHJuFTfifa0MEpuDWKZPWyBw6lLp5xg4e9gKFWoPYfIv7xpPsjN4r2kcwB3B6UPpfPA/wAAAA==",
   "washed": false
+ },
+ "vG02WxOMTWDAJFghBCgPDhTWw1YVW9FP1i8H6WA102xCo/thumbnail.webp?time=5": {
+  "blur": "data:image/webp;base64,UklGRiQAAABXRUJQVlA4IBgAAAAwAQCdASoMAAcAA4BaJaQAA3AA/vKO8AA=",
+  "washed": true
  }
 }

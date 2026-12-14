@@ -7461,5 +7461,114 @@
       "#acc1ab"
     ],
     "lightDark": "mixed"
+  },
+  "116": {
+    "launchType": "product-launch",
+    "styleTags": [
+      "cinematic",
+      "motion-graphics",
+      "kinetic-typography",
+      "product-ui",
+      "mixed-media"
+    ],
+    "visualSummary": "Opens on rapid graded nature and space footage — agate, Earth from orbit, jungle canopy, a rocket launch — each stamped with a coding agent's name, then cuts to a clean white grid where terminal chips collapse into the line 'Every agent. One inbox.' Bright, minimal UI sequences show dark agent cards answered with oversized keycaps, a voice prompt routed to a remote agent, an agent list and an iPhone lock-screen notification, before the cloud-shaped One mark resolves over a sunlit meadow.",
+    "onScreenText": [
+      {
+        "time": 1,
+        "text": "Claude Code"
+      },
+      {
+        "time": 1,
+        "text": "Codex"
+      },
+      {
+        "time": 2,
+        "text": "OpenCode"
+      },
+      {
+        "time": 2,
+        "text": "Grok"
+      },
+      {
+        "time": 6,
+        "text": "Every agent. One inbox."
+      },
+      {
+        "time": 8,
+        "text": "Agent needs you"
+      },
+      {
+        "time": 9,
+        "text": "Answer in a keystroke."
+      },
+      {
+        "time": 13,
+        "text": "Press to talk."
+      },
+      {
+        "time": 14,
+        "text": "One routes the message to the right agent."
+      },
+      {
+        "time": 15,
+        "text": "Make the orders page faster"
+      },
+      {
+        "time": 16,
+        "text": "See every agent."
+      },
+      {
+        "time": 17,
+        "text": "On your Mac and your VPS."
+      },
+      {
+        "time": 20,
+        "text": "Something's still waiting."
+      },
+      {
+        "time": 20,
+        "text": "And you're away from your Mac."
+      },
+      {
+        "time": 22,
+        "text": "Take it with you anywhere."
+      },
+      {
+        "time": 24,
+        "text": "Nothing needs you."
+      },
+      {
+        "time": 27,
+        "text": "One"
+      },
+      {
+        "time": 27,
+        "text": "Never keep an agent waiting."
+      },
+      {
+        "time": 28,
+        "text": "getone.one"
+      }
+    ],
+    "pacing": {
+      "cuts": 7,
+      "cutsPerMinute": 13.1,
+      "avgShotSeconds": 4
+    },
+    "audio": {
+      "hasAudio": true,
+      "hasSpeech": false,
+      "speechShare": 0,
+      "language": null,
+      "hasMusic": true
+    },
+    "palette": [
+      "#161717",
+      "#f1f1ef",
+      "#f3f3f1",
+      "#8e9293",
+      "#f6f6f4"
+    ],
+    "lightDark": "mixed"
   }
 }

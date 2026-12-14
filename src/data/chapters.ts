@@ -830,6 +830,12 @@ const videoChapters: Record<string, Chapter[]> = {
     { id: 'c5', title: 'Sold Out First Run', startTime: 104, beat: 'proof' },
     { id: 'c6', title: 'Rooftop Dinner Reveal', startTime: 134, beat: 'cta' },
   ],
+  '116': [ // One — Meet One (32s)
+    { id: 'c1', title: 'Every Agent, One Inbox', startTime: 0, beat: 'hook' },
+    { id: 'c2', title: 'Keystroke and Voice Replies', startTime: 9, beat: 'in-action' },
+    { id: 'c3', title: 'Answering From iPhone', startTime: 16, beat: 'in-action' },
+    { id: 'c4', title: 'Never Keep Agents Waiting', startTime: 26, beat: 'cta' },
+  ],
 }
 
 export function getChaptersForVideo(videoId: string): Chapter[] {

@@ -2467,6 +2467,28 @@ export const videos: Video[] = [
     featured: false,
     publishedDate: '2026-12-07',
   },
+  {
+    id: '116',
+    slug: 'launch',
+    companySlug: 'one',
+    title: 'Meet One',
+    company: 'One',
+    companyLogoUrl: 'https://img.logo.dev/getone.one?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark',
+    companyFounded: 2026,
+    description: 'One is a Mac and iPhone companion for developers running coding agents like Claude Code and Codex — questions and finished work from every agent land in a single inbox, and you can answer them by voice or reply from your phone, even to agents running in the cloud.',
+    videoUrl: 'https://stream.mux.com/vG02WxOMTWDAJFghBCgPDhTWw1YVW9FP1i8H6WA102xCo.m3u8',
+    thumbnailUrl: 'https://image.mux.com/vG02WxOMTWDAJFghBCgPDhTWw1YVW9FP1i8H6WA102xCo/thumbnail.webp?time=5',
+    duration: 32,
+    aspectRatio: '16:9',
+    websiteUrl: 'https://getone.one',
+    twitterUrl: 'https://x.com/ky__zo',
+    sourceUrl: 'https://x.com/ky__zo/status/2107549434280284460',
+    credits: [
+      { role: 'Founder', name: 'kyzo', handle: 'ky__zo', url: 'https://kyzo.io', bio: 'Two-time exited founder and builder of One, a Mac and iPhone inbox for talking to your coding agents.', contactUrl: 'https://x.com/ky__zo', imageUrl: 'https://unavatar.io/x/ky__zo', twitterHandle: 'ky__zo' }
+    ],
+    featured: false,
+    publishedDate: '2026-10-06',
+  },
   // INGEST_ANCHOR — scripts/ingest.mjs inserts new video drafts above this line. Keep it.
 ]
 
