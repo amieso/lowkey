@@ -33,7 +33,7 @@ await raster(markSvg('tile', { bleed: true }), 180, 'src/app/apple-icon.png')
 await raster(markSvg('tile'), 164, 'public/logo-black.png')
 await raster(markSvg('tile'), 164, 'public/logo-email.png')
 
-// OG card: just the light, no text. Link previews add their own title.
+// OG card: the yellow header wordmark, nothing else. Link previews add their own title.
 // After changing it, bump the ?v= on OG_IMAGE in src/app/layout.tsx.
 const chrome = [
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
@@ -47,11 +47,11 @@ if (!chrome) {
   const html = `<!doctype html><html><head>
 <style>
   html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#0a0a0a}
-  .stage{position:relative;width:1200px;height:630px;
-    background:radial-gradient(ellipse 60% 55% at 50% 62%, rgba(243,215,168,.07), transparent 70%), #0a0a0a}
-  .light{position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);width:640px;height:640px}
+  .stage{width:1200px;height:630px;display:flex;align-items:center;justify-content:center;background:#0a0a0a}
+  .wordmark{font-family:-apple-system,BlinkMacSystemFont,"SF Pro",system-ui,sans-serif;font-weight:700;
+    font-size:168px;line-height:1;letter-spacing:-0.025em;color:#FEFD03;transform:translateY(-6px)}
 </style></head><body><div class="stage">
-  <div class="light">${markSvg('glow', { id: 'og' })}</div>
+  <span class="wordmark">lowkey</span>
 </div></body></html>`
   writeFileSync(join(dir, 'og.html'), html)
   execFileSync(chrome, [

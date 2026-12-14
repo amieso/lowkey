@@ -36,7 +36,7 @@ const TAGLINE = 'The rumors are true. These are the best product launch videos.'
 const DESCRIPTION = `${TAGLINE} Subscribe to get the latest launches delivered to your inbox.`
 
 // Link previews are cached by image URL; bump ?v= whenever og.png changes.
-const OG_IMAGE = '/og.png?v=2'
+const OG_IMAGE = '/og.png?v=3'
 // X overlays the card title on the image and has no setting to hide it. An
 // invisible character (U+200E) blanks it there; og:title still serves everyone else.
 const X_BLANK_TITLE = '\u200E'
