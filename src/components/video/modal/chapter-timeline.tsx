@@ -3,6 +3,7 @@
 import { useState, useRef, useCallback, useEffect } from 'react'
 import { Chapter } from '@/types/video'
 import { useVideoLinkedAnimation, fillKeyframes, playheadKeyframes } from '@/hooks/use-video-linked-animation'
+import { SignupChapter } from './signup-chapter'
 
 interface ChapterTimelineProps {
   chapters: Chapter[]
@@ -16,6 +17,9 @@ interface ChapterTimelineProps {
   onSeekEnd: () => void
   /** Shrunken idle state: thin fill bars, no labels/ticks/caret. */
   compact?: boolean
+  /** Grow the newsletter ask as a trailing ghost chapter. */
+  signupChapter?: boolean
+  onSignupClose?: () => void
 }
 
 const TICK_COUNT = 48
@@ -29,6 +33,8 @@ export function ChapterTimeline({
   onSeekStart,
   onSeekEnd,
   compact = false,
+  signupChapter = false,
+  onSignupClose,
 }: ChapterTimelineProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const pillRefs = useRef<(HTMLDivElement | null)[]>([])
@@ -153,6 +159,9 @@ export function ChapterTimeline({
             </div>
           )
         })}
+        {signupChapter && onSignupClose && (
+          <SignupChapter compact={compact} onClose={onSignupClose} />
+        )}
       </div>
 
       {/* Tick ruler */}

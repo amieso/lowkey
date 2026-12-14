@@ -26,6 +26,8 @@ interface PlayerControlsProps {
   qualityLevels?: QualityLevel[]
   currentQuality?: number
   onQualityChange?: (index: number) => void
+  /** Fourth-video newsletter ask, shown as a ghost chapter on the timeline. */
+  signupChapter?: boolean
 }
 
 export function PlayerControls({
@@ -36,6 +38,7 @@ export function PlayerControls({
   qualityLevels = [],
   currentQuality = -1,
   onQualityChange,
+  signupChapter = false,
 }: PlayerControlsProps) {
   const [isPlaying, setIsPlaying] = useState(true)
   const [isSeeking, setIsSeeking] = useState(false)
@@ -145,7 +148,13 @@ export function PlayerControls({
     }
   }, [])
 
-  const hidden = cursorIdle && isPlaying
+  // The signup chapter keeps the controls up until it's answered or closed;
+  // hiding them mid-sentence would make the ask vanish under the cursor idle.
+  const [signupOpen, setSignupOpen] = useState(signupChapter)
+  useEffect(() => setSignupOpen(signupChapter), [signupChapter])
+  const handleSignupClose = useCallback(() => setSignupOpen(false), [])
+
+  const hidden = cursorIdle && isPlaying && !signupOpen
 
   // Stop the progress animations once the fade-out has finished (they'd tick
   // on the main thread while hidden), and restart them the moment we show.
@@ -208,7 +217,9 @@ export function PlayerControls({
             onSeek={handleSeek}
             onSeekStart={handleSeekStart}
             onSeekEnd={handleSeekEnd}
-            compact={cursorIdle && !isPlaying}
+            compact={cursorIdle && !isPlaying && !signupOpen}
+            signupChapter={signupOpen}
+            onSignupClose={handleSignupClose}
           />
         ) : (
           <SegmentedSeekBar

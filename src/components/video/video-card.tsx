@@ -19,6 +19,7 @@ import { useWatchTime } from '@/hooks/use-watch-time'
 import { useIsMobile } from '@/hooks/use-is-mobile'
 import { MobilePlayerPanel } from './modal/mobile-player-panel'
 import { PlayerEmailCapture } from './modal/player-email-capture'
+import { useFourthVideoPrompt } from '@/hooks/use-fourth-video-prompt'
 import { LiquidGlass } from '@/components/ui/liquid-glass'
 
 const SHARED_LAYOUT_TRANSITION = { duration: 0.3, ease: [0.22, 1, 0.36, 1] } as const
@@ -196,6 +197,7 @@ export const VideoCard = memo(function VideoCard({
     if (!isExpanded && !instant) setIsCollapsing(true)
   }
   const elevated = isExpanded || isCollapsing
+  const fourthVideoPrompt = useFourthVideoPrompt(isExpanded)
 
   // Mount the HLS player as soon as the card nears the viewport so above-the-
   // fold previews all load in parallel (fastest first paint). Expanded or
@@ -773,6 +775,7 @@ export const VideoCard = memo(function VideoCard({
                   qualityLevels={qualityLevels}
                   currentQuality={currentQuality}
                   onQualityChange={handleQualityChange}
+                  signupChapter={fourthVideoPrompt && chapters.length > 0}
                 />
               )}
             </>
@@ -884,7 +887,7 @@ export const VideoCard = memo(function VideoCard({
 
         {/* Quiet email capture in the letterbox space below the frame.
             Desktop only — the stacked mobile panel already fills that space. */}
-        {isExpanded && !stackedMobile && videoEl && (
+        {isExpanded && !stackedMobile && videoEl && !(fourthVideoPrompt && chapters.length > 0) && (
           <PlayerEmailCapture top={belowChromeTop(video.aspectRatio)} />
         )}
 
