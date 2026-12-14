@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { LowkeyLight } from '@/components/ui/lowkey-light'
+import { LowkeyWordmark } from '@/components/ui/lowkey-wordmark'
 import { LiquidGlass } from '@/components/ui/liquid-glass'
 import { useIntroContext } from '@/context/intro-context'
 
@@ -12,7 +12,7 @@ import { useIntroContext } from '@/context/intro-context'
 const LOGO_LEAD_S = 0.4
 
 export function Header() {
-  const { introComplete, shouldShowIntro, introPhase } = useIntroContext()
+  const { shouldShowIntro, introPhase } = useIntroContext()
 
   // Logo should be visible if: no intro needed OR intro is settling/done
   const showLogo = !shouldShowIntro || introPhase === 'settling' || introPhase === 'done'
@@ -20,21 +20,19 @@ export function Header() {
 
   return (
     <>
-      {/* The light hangs from the page's ceiling: it sits in the flow at the
-          top and scrolls away with the content, while the nav bar below stays
-          fixed. This block also reserves the bar's 72px (h-16 row + pb-2).
-          z-50 keeps it above the bar's backdrop blur, which would smear it. */}
+      {/* The wordmark scrolls with the page and sits above the fixed nav blur.
+          This block reserves the nav's 72px (h-16 row + pb-2). */}
       <div className="pointer-events-none relative z-50 h-[72px] shrink-0 px-4 md:px-6">
         <div className="flex h-16 items-center justify-center pt-6 sm:pt-9">
           {/* Fades in on the same beat as the partner button. */}
-          <Link href="/" className="pointer-events-auto flex items-center">
-            <motion.div
+          <Link href="/" className="pointer-events-auto flex h-11 items-center">
+            <motion.span
               initial={{ opacity: shouldShowIntro ? 0 : 1 }}
               animate={{ opacity: showLogo ? 1 : 0 }}
               transition={{ duration: 0.2, delay: isSettling ? LOGO_LEAD_S : 0 }}
             >
-              <LowkeyLight on={introComplete} />
-            </motion.div>
+              <LowkeyWordmark />
+            </motion.span>
           </Link>
         </div>
       </div>
@@ -68,7 +66,7 @@ export function Header() {
                 <LiquidGlass className="[html[data-video-modal]_&]:![backdrop-filter:none]">
                   <Link
                     href="/partner"
-                    className="inline-flex h-9 items-center rounded-full bg-foreground/5 px-3 text-xs text-foreground hover:bg-foreground/10 transition-colors min-[375px]:px-4 min-[375px]:text-sm"
+                    className="inline-flex h-9 items-center rounded-full bg-foreground/5 px-2 text-xs text-foreground hover:bg-foreground/10 transition-colors min-[390px]:px-4 min-[390px]:text-sm"
                   >
                     Partner with us
                   </Link>

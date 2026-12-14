@@ -6,6 +6,7 @@ import { Footer } from '@/components/layout/footer'
 import { VideoCard } from '@/components/video/video-card'
 import { VideoCardSkeleton } from '@/components/video/video-card-skeleton'
 import { LowkeyLight } from '@/components/ui/lowkey-light'
+import { LowkeyWordmark } from '@/components/ui/lowkey-wordmark'
 import { markSvg } from '@/lib/brand-mark'
 import { MorphText } from '@/components/ui/morph-text'
 import { EmojiConfetti } from '@/components/ui/emoji-confetti'
@@ -96,7 +97,7 @@ export default function ComponentsPage() {
                 <LowkeyLight size={120} />
               </div>
               <p className="text-lg text-muted max-w-md mx-auto">
-                A lowkey light: one quiet downlight on the work. It switches on as the intro lands, glances around, blinks, and hops when you hover it.
+                A warm downlight that glances around, blinks, and hops when you hover it.
               </p>
             </div>
           </div>
@@ -108,9 +109,9 @@ export default function ComponentsPage() {
               <div className="px-8 md:px-12 py-12 flex flex-col items-center text-center">
                 <p className="text-xs font-mono text-muted uppercase tracking-widest mb-6">Header</p>
                 <div className="flex items-center gap-2 mb-4">
-                  <LowkeyLight />
+                  <LowkeyWordmark />
                 </div>
-                <p className="text-xs text-muted">Header mark</p>
+                <p className="text-xs text-muted">Header wordmark</p>
               </div>
 
               {/* App icon variant */}
