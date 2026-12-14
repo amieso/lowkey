@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lowkey · Fourth video, mobile sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--ease:cubic-bezier(.23,1,.32,1);--spring:cubic-bezier(.32,.72,0,1)}
+html,body{height:100%}
+body{background:#050505;color:#fafafa;font:14px/1.4 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;display:flex;align-items:center;justify-content:center;gap:64px;overflow:hidden}
+button,input{font:inherit;color:inherit;background:none;border:0;outline:none}
+button{cursor:pointer}
+.mono{font-family:'JetBrains Mono',monospace}
+
+/* ---------- side panel ---------- */
+.side{width:300px;display:flex;flex-direction:column;gap:22px}
+.side h1{font-size:22px;font-weight:500;letter-spacing:-.02em}
+.side p{color:#a3a3a3;font-size:13px;line-height:1.55}
+.side .lbl{font:10px 'JetBrains Mono';letter-spacing:.14em;text-transform:uppercase;color:#737373;margin-bottom:8px}
+.seg{display:flex;flex-direction:column;gap:4px}
+.seg button{text-align:left;padding:10px 12px;border-radius:10px;border:1px solid #1f1f1f;color:#a3a3a3;font-size:13px}
+.seg button small{display:block;color:#666;font-size:11.5px;margin-top:2px}
+.seg button.on{border-color:#555;color:#fff;background:#141414}
+.replay{align-self:flex-start;padding:9px 16px;border-radius:99px;background:#fff;color:#000;font-weight:500;font-size:13px}
+.hint{font:11px 'JetBrains Mono';color:#555}
+
+/* ---------- phone ---------- */
+.phone-wrap{height:calc(100vh - 48px);aspect-ratio:409/868;display:grid;place-items:center}
+.phone{width:409px;height:868px;border-radius:68px;background:#1a1a1a;padding:8px;box-shadow:0 0 0 1.5px #333,0 40px 120px rgba(0,0,0,.8);transform-origin:center;flex-shrink:0}
+.screen{position:relative;width:393px;height:852px;border-radius:60px;overflow:hidden;background:#000;isolation:isolate}
+.status{position:absolute;top:0;left:0;right:0;height:54px;display:flex;align-items:center;justify-content:space-between;padding:6px 34px 0 46px;font-weight:600;font-size:16px;z-index:50;pointer-events:none}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:124px;height:36px;border-radius:20px;background:#000;z-index:51}
+.status .ic{display:flex;gap:6px;align-items:center}
+.status svg{height:12px}
+.homebar{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:138px;height:5px;border-radius:3px;background:#fff;z-index:60;pointer-events:none}
+
+/* video */
+.video{position:absolute;top:68px;left:12px;right:12px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#111}
+.video img{width:100%;height:100%;object-fit:cover;animation:kb 20s linear infinite alternate}
+.paused .video img{animation-play-state:paused}
+@keyframes kb{to{transform:scale(1.08) translate(-2%,1%)}}
+
+/* panel (mirrors MobilePlayerPanel) */
+.panel{position:absolute;left:0;right:0;top:287px;bottom:0;display:flex;flex-direction:column}
+.scroll{flex:1;min-height:0;overflow-y:auto;padding:12px 12px 12px;display:flex;flex-direction:column;gap:12px;scrollbar-width:none}
+.title-row{display:flex;gap:12px;align-items:flex-start}
+.title-row h2{flex:1;font-size:16px;font-weight:300;letter-spacing:-.01em}
+.cbtn{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;margin-top:-2px}
+.cbtn svg{width:16px;height:16px}
+.co{margin-top:-6px;display:flex;gap:10px;align-items:center;font:10px 'JetBrains Mono';letter-spacing:.14em;color:rgba(255,255,255,.6);text-transform:uppercase}
+.co span{letter-spacing:0;color:rgba(255,255,255,.45)}
+.transport{display:flex;align-items:center;gap:4px}
+.transport .b{width:36px;height:36px;border-radius:50%;display:grid;place-items:center}
+.transport .b svg{width:20px;height:20px}
+.transport .time{flex:1;text-align:center;font:12px 'JetBrains Mono';color:rgba(255,255,255,.8);font-variant-numeric:tabular-nums}
+.transport .t{font:12px 'JetBrains Mono';color:#fff;padding:0 8px}
+.scrub{display:flex;gap:3px;height:4px}
+.scrub i{background:rgba(255,255,255,.22);border-radius:2px;position:relative;overflow:hidden}
+.scrub i b{position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(var(--p,0))}
+.div{height:1px;background:rgba(255,255,255,.1)}
+.chapters{list-style:none;display:flex;flex-direction:column;gap:2px}
+.row{position:relative;display:flex;align-items:center;gap:10px;padding:0 10px;border-radius:8px;overflow:hidden;width:100%;text-align:left;transition:all .3s var(--ease);height:36px}
+.row .dot{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.2);flex-shrink:0;transition:all .3s}
+.row .name{flex:1;font-size:13px;color:rgba(255,255,255,.75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:all .3s}
+.row .ts{font:10px 'JetBrains Mono';color:rgba(255,255,255,.4)}
+.row .fill{position:absolute;inset:0;background:rgba(255,255,255,.16);transform-origin:left;transform:scaleX(var(--p,0))}
+.row.active{height:44px;background:rgba(255,255,255,.14)}
+.row.active .dot{width:6px;height:6px;background:#fff}
+.row.active .name{color:#fff;font-weight:500}
+.row.active .ts{color:rgba(255,255,255,.8)}
+.row.watched{height:28px}
+.row.watched .dot{background:rgba(255,255,255,.35)}
+.row.watched .name{font-size:11px;color:rgba(255,255,255,.4)}
+.row.watched .ts{display:none}
+
+/* the ghost row */
+.ghost-li{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .8s var(--ease),opacity .6s .15s,margin .8s var(--ease);margin-top:-2px}
+.ghost-li.in{grid-template-rows:1fr;opacity:1;margin-top:4px}
+.ghost-li>div{overflow:hidden}
+.ghost{height:44px;border:1.5px dashed rgba(255,255,255,.4);background:transparent;gap:10px}
+.ghost:active{background:rgba(255,255,255,.06)}
+.ghost .mail{width:16px;height:16px;color:#ffe1b4;flex-shrink:0}
+.ghost .name{color:#fff}
+.ghost .get{font-size:11px;font-weight:600;color:#000;background:#fff;border-radius:99px;padding:4px 10px}
+.ghost.subbed{border-style:solid;border-color:rgba(255,225,180,.35);background:rgba(255,225,180,.06)}
+.ghost.subbed .get{display:none}
+
+.links{display:flex;gap:8px;padding:12px 12px 34px;border-top:1px solid rgba(255,255,255,.1);background:rgba(0,0,0,.6)}
+.links a{flex:1;height:36px;border-radius:99px;background:rgba(255,255,255,.1);display:grid;place-items:center;font-size:12px;font-weight:500;color:#fff;text-decoration:none}
+
+/* ---------- sheet ---------- */
+.dim{position:absolute;left:0;right:0;top:287px;bottom:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .45s var(--ease);z-index:20}
+.dim.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:8px;right:8px;bottom:8px;z-index:30;border-radius:40px;background:#1c1c1e;box-shadow:0 -10px 60px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08);padding:8px 20px 22px;transform:translateY(calc(100% + 20px));transition:transform .55s var(--spring),bottom .45s var(--spring);touch-action:none;user-select:none}
+.sheet.on{transform:translateY(var(--drag,0px))}
+.sheet.dragging{transition:none}
+.kb-on .sheet{bottom:calc(var(--kb) + 8px)}
+.grab{width:36px;height:5px;border-radius:3px;background:rgba(255,255,255,.28);margin:0 auto 14px}
+.sh-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.sh-head .tile{width:44px;height:44px;flex-shrink:0;filter:drop-shadow(0 4px 14px rgba(243,215,168,.18))}
+.sh-head .tile svg{width:100%;height:100%}
+.sh-head .who{flex:1;line-height:1.25}
+.sh-head .who b{display:block;font-size:17px;font-weight:600;letter-spacing:-.02em}
+.sh-head .who span{font-size:13px;color:rgba(255,255,255,.55)}
+.sh-x{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;color:rgba(255,255,255,.7)}
+.sh-x svg{width:12px;height:12px}
+.rows{background:#2c2c2e;border-radius:14px;margin-bottom:18px;overflow:hidden}
+.rows .r{display:flex;align-items:center;min-height:48px;padding:0 14px;gap:12px;font-size:15px}
+.rows .r+.r{border-top:.5px solid rgba(255,255,255,.12)}
+.rows .k{width:62px;color:rgba(255,255,255,.55);flex-shrink:0}
+.rows input{flex:1;min-width:0;font-size:15px;caret-color:#ffd79a;user-select:text}
+.rows input::placeholder{color:rgba(255,255,255,.28)}
+.rows .v{flex:1;color:#fff}
+.rows .v small{color:rgba(255,255,255,.45);font-size:13px}
+.r.err{animation:shake .4s}
+.errmsg{font-size:12px;color:#ff8a80;margin:-10px 0 12px 4px;display:none}
+.err-on .errmsg{display:block}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.cta{width:100%;height:52px;border-radius:26px;background:#fff;color:#000;font-size:17px;font-weight:600;letter-spacing:-.02em;display:flex;align-items:center;justify-content:center;gap:10px;position:relative;overflow:hidden;transition:transform .15s,background .3s}
+.cta:active{transform:scale(.98)}
+.cta .spin{width:20px;height:20px;border-radius:50%;border:2.5px solid rgba(0,0,0,.2);border-top-color:#000;animation:sp .7s linear infinite;display:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+.loading .cta .lab{display:none}.loading .cta .spin{display:block}
+.cta .tick{display:none;width:26px;height:26px}
+.tick circle{stroke-dasharray:70;stroke-dashoffset:70}
+.tick path{stroke-dasharray:20;stroke-dashoffset:20}
+.success .cta .lab,.success .cta .spin{display:none}
+.success .cta .tick{display:block}
+.success .cta .tick circle{animation:draw .45s var(--ease) forwards}
+.success .cta .tick path{animation:draw .35s var(--ease) .3s forwards}
+.success .cta .ok{display:inline}
+.cta .ok{display:none}
+@keyframes draw{to{stroke-dashoffset:0}}
+.fine{text-align:center;font-size:12px;color:rgba(255,255,255,.4);margin-top:12px}
+
+/* ---------- keyboard ---------- */
+.kb{position:absolute;left:0;right:0;bottom:0;height:var(--kb);z-index:40;background:rgba(43,43,45,.96);backdrop-filter:blur(30px);transform:translateY(100%);transition:transform .45s var(--spring);padding-top:0;user-select:none}
+.kb-on .kb{transform:none}
+.qt{height:44px;display:flex;align-items:center;justify-content:center;border-bottom:.5px solid rgba(255,255,255,.08)}
+.qt button{padding:8px 16px;border-radius:8px;font-size:15px;color:#fff;display:flex;gap:8px;align-items:center}
+.qt button:active{background:rgba(255,255,255,.12)}
+.qt svg{width:16px;height:16px;color:#a3a3a3}
+.keys{padding:8px 3px 0;display:flex;flex-direction:column;gap:11px}
+.kr{display:flex;justify-content:center;gap:6px}
+.key{height:42px;min-width:32.5px;border-radius:5px;background:#6b6b6d;font-size:22px;font-weight:300;display:grid;place-items:center;box-shadow:0 1px 0 rgba(0,0,0,.35)}
+.key:active{background:#9a9a9c}
+.key.f{background:#464648;font-size:15px;font-weight:400}
+.key.w{flex:1}
+.key.go{background:#0a84ff;font-size:16px;font-weight:500;min-width:88px}
+</style>
+</head>
+<body>
+
+<div class="side">
+  <div>
+    <div class="lbl">Prototype</div>
+    <h1>Fourth video, on phones</h1>
+    <p style="margin-top:8px">A dashed "next launches" row grows at the end of the chapter list. A sheet in the Apple Pay style slides up over the panel. The video keeps playing above it.</p>
+  </div>
+  <div>
+    <div class="lbl">Open the sheet</div>
+    <div class="seg" id="mode">
+      <button data-m="auto" class="on">After 3 seconds<small>The row grows, then the sheet follows.</small></button>
+      <button data-m="pause">On the first pause<small>Tap pause in the phone to trigger it.</small></button>
+      <button data-m="row">Row only<small>Nothing opens until someone taps the row.</small></button>
+    </div>
+  </div>
+  <button class="replay" id="replay">Replay</button>
+  <p class="hint">Tap the email field for the keyboard, then tap the suggestion above it. Drag the sheet down, tap the dimmed area or tap × to dismiss. The row stays, so a tap opens the sheet again.</p>
+</div>
+
+<div class="phone-wrap"><div class="phone" id="phone"><div class="screen" id="screen">
+  <div class="status"><span>9:41</span><span class="ic">
+    <svg viewBox="0 0 18 12" fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+    <svg viewBox="0 0 16 12" fill="#fff"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.3 10.3 0 008 .4 10.3 10.3 0 00.8 3.3L2 4.6a8.6 8.6 0 016-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.6 6.6 0 008 4a6.6 6.6 0 00-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3zM8 9.3l2-2.1a2.9 2.9 0 00-4 0z"/></svg>
+    <svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" stroke="#fff" stroke-opacity=".4" fill="none"/><rect x="2" y="2" width="19" height="8" rx="2" fill="#fff"/><path d="M24.5 4v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" fill="#fff" fill-opacity=".5"/></svg>
+  </span></div>
+  <div class="island"></div>
+
+  <div class="video"><img src="https://image.mux.com/9pi2UtJeVRmop8DoZN81ufk58ih3vgmP7Znfbb7LeuA/thumbnail.webp?time=12&width=800" alt=""></div>
+
+  <div class="panel">
+    <div class="scroll">
+      <div class="title-row"><h2>Lovable Agent</h2><button class="cbtn" aria-label="Close video"><svg viewBox="0 0 20 20" fill="none"><path d="M5.5 5.5l9 9m0-9l-9 9" stroke="#fff" stroke-width="1.75" stroke-linecap="round"/></svg></button></div>
+      <div class="co">Lovable <span>♥ 7k · 964 · 2.6M</span></div>
+      <div class="transport">
+        <button class="b" id="pp" aria-label="Pause"></button>
+        <button class="b" aria-label="Volume"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5h2.5l4-3.5v12l-4-3.5H3.5z"/><path d="M13 7.2a4 4 0 010 5.6M15.2 5a7 7 0 010 10"/></svg></button>
+        <span class="time" id="time">0:09 / 1:32</span>
+        <span class="t">1x</span><span class="t">Auto</span>
+        <button class="b" aria-label="Fullscreen"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M3.5 7.5v-4h4M12.5 3.5h4v4M16.5 12.5v4h-4M7.5 16.5h-4v-4"/></svg></button>
+      </div>
+      <div class="scrub" id="scrub"></div>
+      <div class="div"></div>
+      <ul class="chapters" id="chapters"></ul>
+    </div>
+    <div class="links"><a>View on X</a><a>Visit</a></div>
+  </div>
+
+  <div class="dim" id="dim"></div>
+
+  <div class="sheet" id="sheet">
+    <div class="grab"></div>
+    <div class="sh-head">
+      <div class="tile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" role="img" aria-label="Lowkey"><defs><linearGradient id="sh-beam" x1="0" y1="0" x2="0" y2="1">  <stop offset="0" stop-color="#F3D7A8" stop-opacity=".78"/>  <stop offset=".5" stop-color="#E2BF8C" stop-opacity=".3"/>  <stop offset="1" stop-color="#E2BF8C" stop-opacity=".04"/></linearGradient><linearGradient id="sh-beamEdge" x1="0" y1="0" x2="1" y2="0">  <stop offset="0" stop-color="#fff" stop-opacity="0"/>  <stop offset=".32" stop-color="#fff"/>  <stop offset=".68" stop-color="#fff"/>  <stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="sh-beamMask" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32">  <rect x="2" y="0" width="28" height="32" fill="url(#sh-beamEdge)"/></mask><radialGradient id="sh-pool" cx=".5" cy=".5" r=".5">  <stop offset="0" stop-color="#FBE6C2"/>  <stop offset=".5" stop-color="#EBCB9A" stop-opacity=".5"/>  <stop offset="1" stop-color="#EBCB9A" stop-opacity="0"/></radialGradient><radialGradient id="sh-lens" cx=".5" cy=".38" r=".62">  <stop offset="0" stop-color="#FFFBF2"/>  <stop offset="1" stop-color="#F7DDB0"/></radialGradient><linearGradient id="sh-rim" x1="0" y1="0" x2="0" y2="1">  <stop offset="0" stop-color="#ECE8E2"/>  <stop offset="1" stop-color="#6B6763"/></linearGradient><filter id="sh-soft" x="-30%" y="-30%" width="160%" height="160%">  <feGaussianBlur stdDeviation=".7"/></filter><filter id="sh-halo" x="-60%" y="-300%" width="220%" height="700%">  <feGaussianBlur stdDeviation="1.5"/></filter><linearGradient id="sh-tile" x1="0" y1="0" x2="0" y2="1">  <stop offset="0" stop-color="#1C1C1E"/><stop offset="1" stop-color="#0B0B0C"/></linearGradient><linearGradient id="sh-tileEdge" x1="0" y1="0" x2="0" y2="1">  <stop offset="0" stop-color="#fff" stop-opacity=".22"/>  <stop offset=".35" stop-color="#fff" stop-opacity=".04"/>  <stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient></defs><rect x="1" y="1" width="30" height="30" rx="7.5" fill="url(#sh-tile)"/><rect x="1.15" y="1.15" width="29.7" height="29.7" rx="7.35" stroke="url(#sh-tileEdge)" stroke-width=".3"/><g transform="translate(16 16) scale(.8) translate(-16 -16.6)"><g class="lk-aim-pool"><g class="lk-pool"><ellipse cx="16" cy="25.6" rx="13" ry="2.4" fill="url(#sh-pool)" filter="url(#sh-soft)"/></g></g><g class="lk-aim-beam"><g class="lk-beam" mask="url(#sh-beamMask)"><path d="M11 8.3H21L27.6 25.6H4.4Z" fill="url(#sh-beam)" filter="url(#sh-soft)"/></g></g><g class="lk-aim-lens"><g class="lk-halo"><ellipse cx="16" cy="8.9" rx="6.2" ry="2.2" fill="#F3D7A8" opacity=".55" filter="url(#sh-halo)"/></g></g><ellipse cx="16" cy="8" rx="6.2" ry="2.05" fill="url(#sh-rim)"/><ellipse cx="16" cy="8.15" rx="5.2" ry="1.5" fill="#2B2926"/><g class="lk-aim-lens"><g class="lk-lit"><ellipse cx="16" cy="8.15" rx="5.2" ry="1.5" fill="url(#sh-lens)"/></g></g></g></svg></div>
+      <div class="who"><b>Four launches deep</b><span>The next ones come to you.</span></div>
+      <button class="sh-x" id="shx" aria-label="Dismiss"><svg viewBox="0 0 20 20" fill="none"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    </div>
+    <form id="form" novalidate>
+      <div class="rows">
+        <div class="r" id="erow"><span class="k">Email</span><input id="email" type="email" inputmode="none" autocomplete="email" placeholder="you@email.com" aria-label="Email address"></div>
+        <div class="r"><span class="k">Sends</span><span class="v">Fridays <small>· a handful of launches</small></span></div>
+      </div>
+      <div class="errmsg">That email didn't work. Try another?</div>
+      <button class="cta" type="submit">
+        <span class="lab">Get new launches</span><span class="spin"></span>
+        <svg class="tick" viewBox="0 0 26 26" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="13" r="11"/><path d="M8.5 13.5l3 3 6-6.5"/></svg>
+        <span class="ok">You're in</span>
+      </button>
+      <div class="fine">Unsubscribe with one tap, any time.</div>
+    </form>
+  </div>
+
+  <div class="kb" id="kb">
+    <div class="qt"><button type="button" id="suggest"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="M2.5 4.5L8 9l5.5-4.5"/></svg>alex@hey.com</button></div>
+    <div class="keys" id="keys"></div>
+  </div>
+
+  <div class="homebar"></div>
+</div></div></div>
+
+<script>
+const $ = id => document.getElementById(id)
+const screen = $('screen'), sheet = $('sheet'), dim = $('dim'), email = $('email'), form = $('form')
+const DURATION = 92
+const CH = [['$200M Raised', 0], ['The DocuSign Challenge', 11], ['Agent Builds Live', 24], ['Cease and Desist', 60], ['90% Fewer Errors', 84], ['Everyone a Builder', 89]]
+const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
+const PAUSE = '<svg viewBox="0 0 20 20" fill="#fff"><rect x="5" y="4" width="3.2" height="12" rx="1"/><rect x="11.8" y="4" width="3.2" height="12" rx="1"/></svg>'
+const PLAY = '<svg viewBox="0 0 20 20" fill="#fff"><path d="M6 4.3v11.4c0 .7.8 1.1 1.4.7l8.6-5.7a.8.8 0 000-1.4L7.4 3.6C6.8 3.2 6 3.6 6 4.3z"/></svg>'
+const MAIL = '<svg class="mail" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="M2.5 4.5L8 9l5.5-4.5"/></svg>'
+const CHECK = '<svg class="mail" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg>'
+
+// fit the phone to the viewport
+function fit() {
+  const s = Math.min(1, (innerHeight - 48) / 868)
+  $('phone').style.transform = `scale(${s})`
+  document.querySelector('.phone-wrap').style.height = 868 * s + 'px'
+  document.querySelector('.phone-wrap').style.width = 409 * s + 'px'
+}
+addEventListener('resize', fit); fit()
+screen.style.setProperty('--kb', '336px')
+
+// chapters + scrub
+$('scrub').innerHTML = CH.map((c, i) => `<i style="flex:${(CH[i + 1]?.[1] ?? DURATION) - c[1]}"><b></b></i>`).join('')
+$('chapters').innerHTML = CH.map(c => `<li><button class="row"><span class="fill"></span><span class="dot"></span><span class="name">${c[0]}</span><span class="ts">${fmt(c[1])}</span></button></li>`).join('') +
+  `<li class="ghost-li" id="ghostLi"><div><button class="row ghost" id="ghost">${MAIL}<span class="name">Next launches, in your inbox</span><span class="get">Get</span></button></div></li>`
+
+// keyboard
+const KEYS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm']
+$('keys').innerHTML =
+  `<div class="kr">${[...KEYS[0]].map(k => `<span class="key" data-k="${k}">${k}</span>`).join('')}</div>` +
+  `<div class="kr">${[...KEYS[1]].map(k => `<span class="key" data-k="${k}">${k}</span>`).join('')}</div>` +
+  `<div class="kr"><span class="key f" style="min-width:44px">⇧</span>${[...KEYS[2]].map(k => `<span class="key" data-k="${k}">${k}</span>`).join('')}<span class="key f" style="min-width:44px" data-k="del">⌫</span></div>` +
+  `<div class="kr" style="padding:0 3px"><span class="key f" style="min-width:44px">123</span><span class="key f w" data-k="@">@</span><span class="key f w" data-k=".">.</span><span class="key f" style="flex:2.4">space</span><span class="key go" data-k="go">go</span></div>`
+
+let t, playing, timers = [], state, mode = 'auto', pausedOnce
+function later(fn, ms) { timers.push(setTimeout(fn, ms)) }
+
+function reset() {
+  timers.forEach(clearTimeout); timers = []
+  t = 9; playing = true; pausedOnce = false; state = 'idle'
+  screen.classList.remove('paused', 'kb-on')
+  sheet.classList.remove('on', 'loading', 'success'); sheet.style.removeProperty('--drag')
+  form.classList.remove('err-on'); dim.classList.remove('on')
+  email.value = ''
+  const g = $('ghost'); g.classList.remove('subbed'); g.innerHTML = `${MAIL}<span class="name">Next launches, in your inbox</span><span class="get">Get</span>`
+  $('ghostLi').classList.remove('in')
+  renderPP(); tick()
+  later(() => $('ghostLi').classList.add('in'), 1200)
+  if (mode === 'auto') later(openSheet, 3000)
+}
+
+function renderPP() { $('pp').innerHTML = playing ? PAUSE : PLAY; screen.classList.toggle('paused', !playing) }
+$('pp').onclick = () => {
+  playing = !playing; renderPP()
+  if (!playing && mode === 'pause' && !pausedOnce && state === 'idle') { pausedOnce = true; later(openSheet, 350) }
+}
+
+function tick() {
+  const active = CH.reduce((a, c, i) => (t >= c[1] ? i : a), 0)
+  document.querySelectorAll('.chapters .row:not(.ghost)').forEach((r, i) => {
+    r.classList.toggle('active', i === active); r.classList.toggle('watched', i < active)
+    const s = CH[i][1], e = CH[i + 1]?.[1] ?? DURATION
+    r.querySelector('.fill').style.setProperty('--p', i === active ? (t - s) / (e - s) : 0)
+  })
+  document.querySelectorAll('#scrub b').forEach((b, i) => {
+    const s = CH[i][1], e = CH[i + 1]?.[1] ?? DURATION
+    b.style.setProperty('--p', Math.max(0, Math.min(1, (t - s) / (e - s))))
+  })
+  $('time').textContent = `${fmt(t)} / ${fmt(DURATION)}`
+}
+setInterval(() => { if (playing) { t = (t + 0.1) % DURATION; tick() } }, 100)
+
+// sheet
+function openSheet() {
+  if (state === 'open' || state === 'done') return
+  state = 'open'
+  form.classList.remove('err-on'); sheet.classList.remove('loading', 'success')
+  sheet.style.removeProperty('--drag')
+  sheet.classList.add('on'); dim.classList.add('on')
+}
+function closeSheet() {
+  if (state !== 'open') return
+  state = 'idle'
+  email.blur(); screen.classList.remove('kb-on')
+  sheet.style.removeProperty('--drag')
+  sheet.classList.remove('on'); dim.classList.remove('on')
+}
+$('ghost').onclick = () => state !== 'done' && openSheet()
+dim.onclick = closeSheet
+$('shx').onclick = closeSheet
+
+// keyboard: shows while the field has focus; the suggestion fills it in one tap
+email.addEventListener('focus', () => screen.classList.add('kb-on'))
+email.addEventListener('pointerdown', () => screen.classList.add('kb-on'))
+email.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== email) screen.classList.remove('kb-on') }, 0))
+$('kb').addEventListener('pointerdown', e => e.preventDefault()) // keep focus in the field
+$('suggest').onclick = () => { email.value = 'alex@hey.com'; form.classList.remove('err-on') }
+$('keys').addEventListener('click', e => {
+  const k = e.target.closest('[data-k]')?.dataset.k; if (!k) return
+  if (k === 'del') email.value = email.value.slice(0, -1)
+  else if (k === 'go') form.requestSubmit()
+  else email.value += k
+  form.classList.remove('err-on')
+})
+email.addEventListener('input', () => form.classList.remove('err-on'))
+// desktop typing works too
+email.removeAttribute('inputmode')
+
+form.addEventListener('submit', e => {
+  e.preventDefault()
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+    form.classList.add('err-on')
+    const r = $('erow'); r.classList.remove('err'); void r.offsetWidth; r.classList.add('err')
+    return
+  }
+  email.blur(); screen.classList.remove('kb-on')
+  sheet.classList.add('loading')
+  later(() => {
+    sheet.classList.remove('loading'); sheet.classList.add('success'); state = 'done'
+    later(() => {
+      sheet.classList.remove('on'); dim.classList.remove('on')
+      const g = $('ghost'); g.classList.add('subbed')
+      g.innerHTML = `${CHECK}<span class="name">You're on the list. See you Friday.</span>`
+      later(() => $('ghostLi').classList.remove('in'), 2600)
+    }, 1300)
+  }, 800)
+})
+
+// drag to dismiss
+let y0 = null, last = [], dy = 0
+sheet.addEventListener('pointerdown', e => {
+  if (e.target.closest('input,button')) return
+  y0 = e.clientY; last = [[e.timeStamp, e.clientY]]; dy = 0
+  sheet.classList.add('dragging'); sheet.setPointerCapture(e.pointerId)
+})
+sheet.addEventListener('pointermove', e => {
+  if (y0 === null) return
+  const scale = $('phone').getBoundingClientRect().height / 868
+  const raw = (e.clientY - y0) / scale
+  dy = raw > 0 ? raw : -Math.sqrt(-raw) * 2 // rubber band upwards
+  sheet.style.setProperty('--drag', dy + 'px')
+  last.push([e.timeStamp, e.clientY]); if (last.length > 5) last.shift()
+})
+const endDrag = () => {
+  if (y0 === null) return
+  y0 = null; sheet.classList.remove('dragging')
+  const [a, b] = [last[0], last[last.length - 1]]
+  const v = (b[1] - a[1]) / Math.max(1, b[0] - a[0]) // px per ms
+  if (dy > 110 || v > 0.6) closeSheet()
+  else sheet.style.removeProperty('--drag')
+}
+sheet.addEventListener('pointerup', endDrag)
+sheet.addEventListener('pointercancel', endDrag)
+
+// controls
+$('mode').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return
+  mode = b.dataset.m
+  ;[...$('mode').children].forEach(x => x.classList.toggle('on', x === b))
+  reset()
+})
+$('replay').onclick = reset
+reset()
+</script>
+</body>
+</html>
