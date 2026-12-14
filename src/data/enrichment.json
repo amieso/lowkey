@@ -7570,5 +7570,117 @@
       "#f6f6f4"
     ],
     "lightDark": "mixed"
+  },
+  "117": {
+    "launchType": "feature-release",
+    "styleTags": [
+      "kinetic-typography",
+      "product-ui",
+      "motion-graphics",
+      "mixed-media"
+    ],
+    "visualSummary": "Opens on black-and-white archive footage of Warren Buffett and stock tickers under a voiced 'don't lose' rule, then snaps into punchy white-and-orange kinetic type on black ('You built it', 'You earned it') interleaved with designed Whop UI — stacking payment notifications, a fast-counting total balance, and a cursor tapping a new Invest tab to buy NVIDIA. It flips to a clean white and Whop-orange end sequence closing on the Whop Invest lockup.",
+    "onScreenText": [
+      {
+        "time": 1,
+        "text": "investment"
+      },
+      {
+        "time": 2,
+        "text": "don't lose"
+      },
+      {
+        "time": 5,
+        "text": "Don't forget the first rule"
+      },
+      {
+        "time": 6,
+        "text": "You built it"
+      },
+      {
+        "time": 8,
+        "text": "Launch a business"
+      },
+      {
+        "time": 10,
+        "text": "You earned it"
+      },
+      {
+        "time": 11,
+        "text": "New Payment: $100.00"
+      },
+      {
+        "time": 13,
+        "text": "Total Balance $4,439.10"
+      },
+      {
+        "time": 15,
+        "text": "Now you can"
+      },
+      {
+        "time": 16,
+        "text": "Invest it"
+      },
+      {
+        "time": 18,
+        "text": "Invest"
+      },
+      {
+        "time": 20,
+        "text": "All · Crypto · Perps · Stocks"
+      },
+      {
+        "time": 22,
+        "text": "NVIDIA 130.87 +2 (+3.23%)"
+      },
+      {
+        "time": 25,
+        "text": "Buy"
+      },
+      {
+        "time": 26,
+        "text": "From your first sale"
+      },
+      {
+        "time": 27,
+        "text": "to your first investment"
+      },
+      {
+        "time": 28,
+        "text": "Grow your business"
+      },
+      {
+        "time": 30,
+        "text": "Invest in your future"
+      },
+      {
+        "time": 32,
+        "text": "Do more with your money"
+      },
+      {
+        "time": 34,
+        "text": "Whop Invest"
+      }
+    ],
+    "pacing": {
+      "cuts": 17,
+      "cutsPerMinute": 27.6,
+      "avgShotSeconds": 2.1
+    },
+    "audio": {
+      "hasAudio": true,
+      "hasSpeech": true,
+      "speechShare": 0.11,
+      "language": "en",
+      "hasMusic": true
+    },
+    "palette": [
+      "#0d0d0d",
+      "#d3a59a",
+      "#171415",
+      "#090909",
+      "#130c0c"
+    ],
+    "lightDark": "dark"
   }
 }

@@ -8889,5 +8889,20 @@
   "116": {
     "language": null,
     "segments": []
+  },
+  "117": {
+    "language": "en",
+    "segments": [
+      {
+        "start": 0,
+        "end": 2,
+        "text": "The first rule of an investment is don't lose."
+      },
+      {
+        "start": 3,
+        "end": 5,
+        "text": "And the second rule of an investment is don't forget the first rule."
+      }
+    ]
   }
 }

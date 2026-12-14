@@ -2489,6 +2489,28 @@ export const videos: Video[] = [
     featured: false,
     publishedDate: '2026-10-06',
   },
+  {
+    id: '117',
+    slug: 'invest',
+    companySlug: 'whop',
+    title: 'Whop Invest',
+    company: 'Whop',
+    companyLogoUrl: 'https://img.logo.dev/whop.com?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark',
+    companyFounded: 2021,
+    description: 'Whop Invest lets sellers put their earnings straight into crypto, perps, and stocks without leaving the platform. The film opens on Buffett\'s "don\'t lose" rule, stacks up incoming payments into a climbing balance, then taps a new Invest tab to buy NVIDIA — from first sale to first investment.',
+    videoUrl: 'https://stream.mux.com/tn8nplpDCc3KWufrbELS6xg6vjL3WihSi6jOhfSERIo.m3u8',
+    thumbnailUrl: 'https://image.mux.com/tn8nplpDCc3KWufrbELS6xg6vjL3WihSi6jOhfSERIo/thumbnail.webp?time=5',
+    duration: 37,
+    aspectRatio: '16:9',
+    websiteUrl: 'https://whop.com',
+    twitterUrl: 'https://x.com/whop',
+    sourceUrl: 'https://x.com/whop/status/2132498355225833574',
+    credits: [
+      { role: 'In-house', name: 'Whop', handle: 'whop', url: 'https://whop.com', bio: 'The marketplace and infrastructure layer for internet businesses — storefronts, memberships, payments, and payouts in one place.', contactUrl: 'https://x.com/whop', imageUrl: 'https://img.logo.dev/whop.com?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark', twitterHandle: 'whop' }
+    ],
+    featured: false,
+    publishedDate: '2026-12-14',
+  },
   // INGEST_ANCHOR — scripts/ingest.mjs inserts new video drafts above this line. Keep it.
 ]
 

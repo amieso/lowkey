@@ -836,6 +836,12 @@ const videoChapters: Record<string, Chapter[]> = {
     { id: 'c3', title: 'Answering From iPhone', startTime: 16, beat: 'in-action' },
     { id: 'c4', title: 'Never Keep Agents Waiting', startTime: 26, beat: 'cta' },
   ],
+  '117': [ // Whop — Whop Invest (37s)
+    { id: 'c1', title: 'The First Rule', startTime: 0, beat: 'hook' },
+    { id: 'c2', title: 'Payments Stack Up', startTime: 6, beat: 'problem' },
+    { id: 'c3', title: 'Buying NVIDIA In-App', startTime: 15, beat: 'in-action' },
+    { id: 'c4', title: 'Sale to Investment', startTime: 26, beat: 'cta' },
+  ],
 }
 
 export function getChaptersForVideo(videoId: string): Chapter[] {
