@@ -3,8 +3,7 @@
 //   npm run brand
 //
 // Writes the favicon (SVG + 32px PNG), the 180px apple icon, the email logos
-// and the 1200x630 OG card. The OG card is screenshotted with headless Chrome,
-// which renders the CSS glow behind the light.
+// and the OG card and X avatar. Headless Chrome renders both wordmarks.
 import { execFileSync } from 'node:child_process'
 import { mkdtempSync, writeFileSync, rmSync, existsSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -41,7 +40,7 @@ const chrome = [
   '/usr/bin/chromium',
 ].find(existsSync)
 if (!chrome) {
-  console.warn('  public/og.png skipped: no Chrome/Chromium found')
+  console.warn('  public/og.png and public/x-avatar.png skipped: no Chrome/Chromium found')
 } else {
   const dir = mkdtempSync(join(tmpdir(), 'lowkey-og-'))
   const html = `<!doctype html><html><head>
@@ -53,12 +52,19 @@ if (!chrome) {
 </style></head><body><div class="stage">
   <span class="wordmark">lowkey</span>
 </div></body></html>`
-  writeFileSync(join(dir, 'og.html'), html)
-  execFileSync(chrome, [
-    '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
-    '--window-size=1200,630', '--virtual-time-budget=8000',
-    `--screenshot=${out('public/og.png')}`, `file://${join(dir, 'og.html')}`,
-  ], { stdio: 'ignore' })
+  function screenshot(name, width, height, css = '') {
+    writeFileSync(join(dir, 'index.html'), html.replace('</style>', css + '</style>'))
+    execFileSync(chrome, [
+      '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
+      `--window-size=${width},${height}`, '--virtual-time-budget=8000',
+      `--screenshot=${out(`public/${name}.png`)}`, `file://${join(dir, 'index.html')}`,
+    ], { stdio: 'ignore' })
+    console.log(`  public/${name}.png (${width}x${height})`)
+  }
+  screenshot('og', 1200, 630)
+  screenshot('x-avatar', 1024, 1024, `
+    html,body,.stage{width:1024px;height:1024px}
+    .wordmark{font-size:268px;transform:translateY(-9px)}
+  `)
   rmSync(dir, { recursive: true, force: true })
-  console.log('  public/og.png (1200x630)')
 }
