@@ -58,13 +58,13 @@ export function HeroSection() {
       className="px-4 md:px-6 pt-[50px] pb-12 md:pt-[116px] md:pb-32"
       style={{ opacity: dimmed ? 0.5 : 1, transition: 'opacity 0.6s ease-out' }}
     >
-      <div className="max-w-3xl mx-auto text-center">
+      <div className="max-w-3xl mx-auto text-left md:text-center">
         <h1 className="text-2xl md:text-3xl lg:text-4xl font-medium text-foreground leading-[1.1] tracking-tight">
           The rumors are true.
           <br />
           These are the best product launch videos.
         </h1>
-        <p className="mt-4 text-base md:text-lg text-muted leading-relaxed max-w-xl mx-auto">
+        <p className="mt-4 text-base md:text-lg text-muted leading-relaxed max-w-xl md:mx-auto">
           Subscribe to get the latest launches delivered to your inbox.
         </p>
 
@@ -89,7 +89,7 @@ export function HeroSection() {
                   }
                 }}
                 disabled={status === 'success'}
-                className="w-full h-full px-4 bg-transparent rounded-full text-base text-foreground placeholder:text-muted-dark/50 placeholder:text-center text-center focus:outline-none"
+                className="w-full h-full px-4 bg-transparent rounded-full text-base text-foreground placeholder:text-muted-dark/50 text-left pr-11 md:px-4 md:text-center focus:outline-none"
                 style={{
                   opacity: status === 'success' ? 0 : 1,
                   transition: 'opacity 150ms ease-out'
@@ -127,7 +127,7 @@ export function HeroSection() {
               </button>
               </div>
             </div>
-            {errorMessage && <span className="absolute top-full mt-4 left-0 right-0 text-sm text-red-400 text-center">{errorMessage}</span>}
+            {errorMessage && <span className="absolute top-full mt-4 left-0 right-0 text-sm text-red-400 md:text-center">{errorMessage}</span>}
           </div>
         </form>
       </div>

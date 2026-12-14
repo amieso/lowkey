@@ -23,7 +23,7 @@ export function Header() {
       {/* The wordmark scrolls with the page and sits above the fixed nav blur.
           This block reserves the nav's 72px (h-16 row + pb-2). */}
       <div className="pointer-events-none relative z-50 h-[72px] shrink-0 px-4 md:px-6">
-        <div className="flex h-16 items-center justify-center pt-6 sm:pt-9">
+        <div className="flex h-16 items-center md:justify-center pt-6 sm:pt-9">
           {/* Fades in on the same beat as the partner button. */}
           <Link href="/" className="pointer-events-auto flex h-11 items-center">
             <motion.span
