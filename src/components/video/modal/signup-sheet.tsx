@@ -222,19 +222,38 @@ function DrawnCheck() {
 // How far the on-screen keyboard covers the layout viewport, so a fixed
 // bottom sheet can sit on top of it instead of behind it (iOS Safari keeps
 // fixed elements on the layout viewport while the keyboard shrinks the
-// visual one).
+// visual one). iOS 26 Safari also reports a gap of ~70px with no keyboard
+// up (its floating toolbar), so the gap measured while nothing is focused is
+// the baseline, and only the growth past it counts as keyboard.
 function useKeyboardInset(): number {
   const [inset, setInset] = useState(0)
   useEffect(() => {
     const vv = window.visualViewport
     if (!vv) return
-    const update = () => setInset(Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)))
+    let baseline = 0
+    const typing = () => {
+      const el = document.activeElement
+      return el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement
+    }
+    const update = () => {
+      const gap = Math.max(0, window.innerHeight - vv.height - vv.offsetTop)
+      if (!typing()) {
+        baseline = gap
+        setInset(0)
+        return
+      }
+      setInset(Math.max(0, Math.round(gap - baseline)))
+    }
     update()
     vv.addEventListener('resize', update)
     vv.addEventListener('scroll', update)
+    document.addEventListener('focusin', update)
+    document.addEventListener('focusout', update)
     return () => {
       vv.removeEventListener('resize', update)
       vv.removeEventListener('scroll', update)
+      document.removeEventListener('focusin', update)
+      document.removeEventListener('focusout', update)
     }
   }, [])
   return inset
