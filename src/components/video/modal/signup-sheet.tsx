@@ -93,7 +93,7 @@ export function SignupSheet({ top }: SignupSheetProps) {
         <>
           <motion.div
             key="dim"
-            className="fixed inset-x-0 bottom-0 z-[140] bg-black/50"
+            className="pointer-events-auto fixed inset-x-0 bottom-0 z-[140] bg-black/50"
             style={{ top }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -108,7 +108,7 @@ export function SignupSheet({ top }: SignupSheetProps) {
             key="sheet"
             role="dialog"
             aria-label="Get new launches by email"
-            className="fixed inset-x-2 z-[141] touch-none select-none rounded-[40px] bg-[#1c1c1e] px-5 pt-2 shadow-[0_-10px_60px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.08)]"
+            className="pointer-events-auto fixed inset-x-2 z-[141] touch-none select-none rounded-[40px] bg-[#1c1c1e] px-5 pt-2 shadow-[0_-10px_60px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.08)]"
             style={{
               bottom: `calc(${keyboardInset}px + 8px)`,
               paddingBottom: keyboardInset > 0 ? 20 : 'calc(env(safe-area-inset-bottom, 0px) + 12px)',
