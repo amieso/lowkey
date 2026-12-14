@@ -2511,6 +2511,28 @@ export const videos: Video[] = [
     featured: false,
     publishedDate: '2026-12-14',
   },
+  {
+    id: '118',
+    slug: 'skydive',
+    companySlug: 'openai',
+    title: 'Skydive in ChatGPT',
+    company: 'OpenAI',
+    companyLogoUrl: 'https://img.logo.dev/openai.com?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark',
+    companyFounded: 2015,
+    description: 'Skydive brings computer use to the ChatGPT desktop app — say or type what you want and watch it carried out across your Mac at high speed. Rolling out first to Pro users on macOS.',
+    videoUrl: 'https://stream.mux.com/MCJocXctEosQN9nYW4iB00O9EHQvFx02XPEZzWGzwBAhU.m3u8',
+    thumbnailUrl: 'https://image.mux.com/MCJocXctEosQN9nYW4iB00O9EHQvFx02XPEZzWGzwBAhU/thumbnail.webp?time=5',
+    duration: 140,
+    aspectRatio: '16:9',
+    websiteUrl: 'https://openai.com',
+    twitterUrl: 'https://x.com/openai',
+    sourceUrl: 'https://x.com/OpenAI/status/2132557293476823050',
+    credits: [
+      { role: 'In-house', name: 'OpenAI', handle: 'openai', url: 'https://openai.com', bio: 'OpenAI in-house product and creative team. Building ChatGPT, Codex, and the GPT model family.', contactUrl: 'https://x.com/openai', imageUrl: 'https://img.logo.dev/openai.com?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark', twitterHandle: 'OpenAI' }
+    ],
+    featured: false,
+    publishedDate: '2026-12-14',
+  },
   // INGEST_ANCHOR — scripts/ingest.mjs inserts new video drafts above this line. Keep it.
 ]
 

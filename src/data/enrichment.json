@@ -7682,5 +7682,74 @@
       "#130c0c"
     ],
     "lightDark": "dark"
+  },
+  "118": {
+    "launchType": "feature-release",
+    "styleTags": [
+      "cinematic",
+      "live-action",
+      "screen-recording",
+      "product-ui",
+      "kinetic-typography"
+    ],
+    "visualSummary": "A warm, sun-lit day-in-the-life film following one man through a wood-panelled loft as he talks to his Mac — calendar blocks shift, a handwritten recipe becomes a shopping list, a coastal hike map gains an elevation chart, and a code editor spins up neon red-and-blue shader spheres. Over-the-shoulder monitor shots alternate with close-ups of him speaking and snapping his fingers, bookended by a high wide shot of the loft carrying glowing 'Introducing Skydive' type and the OpenAI end card.",
+    "onScreenText": [
+      {
+        "time": 18,
+        "text": "Crit"
+      },
+      {
+        "time": 29,
+        "text": "Aunt Bea's brownies"
+      },
+      {
+        "time": 39,
+        "text": "Introducing Skydive"
+      },
+      {
+        "time": 52,
+        "text": "Leah · Oregon hike: She suggests a manageable Oregon Coast Trail section."
+      },
+      {
+        "time": 58,
+        "text": "Columbia River to Garibaldi"
+      },
+      {
+        "time": 74,
+        "text": "Where the beach becomes a road"
+      },
+      {
+        "time": 86,
+        "text": "I'm super down to do the hike, but five days is way too ambitious. Six or seven and I'm a hundred percent down."
+      },
+      {
+        "time": 131,
+        "text": "OpenAI"
+      },
+      {
+        "time": 136,
+        "text": "Try Skydive in the ChatGPT desktop app on Mac"
+      }
+    ],
+    "pacing": {
+      "cuts": 45,
+      "cutsPerMinute": 19.3,
+      "avgShotSeconds": 3
+    },
+    "audio": {
+      "hasAudio": true,
+      "hasSpeech": true,
+      "speechShare": 0.92,
+      "language": "en",
+      "hasMusic": true
+    },
+    "palette": [
+      "#685e58",
+      "#2b2528",
+      "#919083",
+      "#9fbcbe",
+      "#cfc7b1"
+    ],
+    "lightDark": "dark"
   }
 }

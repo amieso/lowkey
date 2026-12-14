@@ -842,6 +842,14 @@ const videoChapters: Record<string, Chapter[]> = {
     { id: 'c3', title: 'Buying NVIDIA In-App', startTime: 15, beat: 'in-action' },
     { id: 'c4', title: 'Sale to Investment', startTime: 26, beat: 'cta' },
   ],
+  '118': [ // OpenAI — Skydive in ChatGPT (140s)
+    { id: 'c1', title: 'Morning Calendar Shuffle', startTime: 0, beat: 'hook' },
+    { id: 'c2', title: 'Brownie Recipe to Cart', startTime: 18, beat: 'in-action' },
+    { id: 'c3', title: 'Introducing Skydive', startTime: 38, beat: 'solution' },
+    { id: 'c4', title: 'Planning the Oregon Hike', startTime: 47, beat: 'in-action' },
+    { id: 'c5', title: 'Live Shader Jam', startTime: 93, beat: 'proof' },
+    { id: 'c6', title: 'Logo on Command', startTime: 128, beat: 'cta' },
+  ],
 }
 
 export function getChaptersForVideo(videoId: string): Chapter[] {

@@ -8904,5 +8904,215 @@
         "text": "And the second rule of an investment is don't forget the first rule."
       }
     ]
+  },
+  "118": {
+    "language": "en",
+    "segments": [
+      {
+        "start": 0,
+        "end": 7,
+        "text": "Okay, we're back at it."
+      },
+      {
+        "start": 7,
+        "end": 9.2,
+        "text": "Let me see my calendar."
+      },
+      {
+        "start": 9.2,
+        "end": 14,
+        "text": "What's going on during that creative review?"
+      },
+      {
+        "start": 14,
+        "end": 15.2,
+        "text": "Definitely need more time for that."
+      },
+      {
+        "start": 15.2,
+        "end": 17.5,
+        "text": "Can you move the crit to tomorrow?"
+      },
+      {
+        "start": 17.5,
+        "end": 22.5,
+        "text": "And then for today's neighborhood potluck, I need to bring my auntie's brownies."
+      },
+      {
+        "start": 22.5,
+        "end": 28.9,
+        "text": "Can you read this recipe and make it a list with all the ingredients, and then I want"
+      },
+      {
+        "start": 28.9,
+        "end": 34.8,
+        "text": "you to order them all online and start my morning playlist."
+      },
+      {
+        "start": 34.8,
+        "end": 39.8,
+        "text": "There we go."
+      },
+      {
+        "start": 39.8,
+        "end": 46.7,
+        "text": "Okay, let's get down to business."
+      },
+      {
+        "start": 46.7,
+        "end": 49.4,
+        "text": "You open up my email."
+      },
+      {
+        "start": 49.4,
+        "end": 52.5,
+        "text": "What should I prioritize right now?"
+      },
+      {
+        "start": 52.5,
+        "end": 55.8,
+        "text": "Could you open up Leah's email?"
+      },
+      {
+        "start": 55.8,
+        "end": 56.8,
+        "text": "Click on the link."
+      },
+      {
+        "start": 56.8,
+        "end": 59.9,
+        "text": "Oh yeah, I should talk about this hike forever."
+      },
+      {
+        "start": 59.9,
+        "end": 63.5,
+        "text": "Can you show me the full map?"
+      },
+      {
+        "start": 63.5,
+        "end": 64.5,
+        "text": "And then 3D terrain."
+      },
+      {
+        "start": 64.5,
+        "end": 68,
+        "text": "There's a lot of elevation."
+      },
+      {
+        "start": 68,
+        "end": 69,
+        "text": "Keep scrolling."
+      },
+      {
+        "start": 69,
+        "end": 71,
+        "text": "There's a five-day hike."
+      },
+      {
+        "start": 71,
+        "end": 74.2,
+        "text": "Can you overlay this on top of that elevation map?"
+      },
+      {
+        "start": 74.2,
+        "end": 80.9,
+        "text": "Can you take a screenshot of this chart and then attach it in an email to Leah?"
+      },
+      {
+        "start": 80.9,
+        "end": 84.3,
+        "text": "Let her know I'm super down to do the hike, but five days is way too ambitious."
+      },
+      {
+        "start": 84.3,
+        "end": 86.8,
+        "text": "Six or seven, and I'm 100% down."
+      },
+      {
+        "start": 86.8,
+        "end": 91.8,
+        "text": "And from now on, every time I snap my fingers, can you hit send?"
+      },
+      {
+        "start": 91.8,
+        "end": 92.8,
+        "text": "Nice."
+      },
+      {
+        "start": 92.8,
+        "end": 95.6,
+        "text": "Open the shader tool."
+      },
+      {
+        "start": 95.6,
+        "end": 97.5,
+        "text": "Can we make this a lot more dynamic?"
+      },
+      {
+        "start": 97.5,
+        "end": 100.4,
+        "text": "Can we throw in some colors, some like reds and blues?"
+      },
+      {
+        "start": 100.4,
+        "end": 101.6,
+        "text": "Yeah, just like that."
+      },
+      {
+        "start": 101.6,
+        "end": 105.6,
+        "text": "Okay, now I want it to like go crazy, like have it rotate across different axes."
+      },
+      {
+        "start": 105.6,
+        "end": 108.4,
+        "text": "Yes, okay, that is what I'm talking about."
+      },
+      {
+        "start": 108.4,
+        "end": 114.3,
+        "text": "All right, now I need a two by two grid with four different spheres."
+      },
+      {
+        "start": 114.3,
+        "end": 121.8,
+        "text": "Take this and make a three-second screen recording, and then attach it to a reply to"
+      },
+      {
+        "start": 121.8,
+        "end": 122.8,
+        "text": "Kate's email."
+      },
+      {
+        "start": 122.8,
+        "end": 124.4,
+        "text": "Tell them I'm so excited about this version."
+      },
+      {
+        "start": 124.4,
+        "end": 125.4,
+        "text": "I think it looks really great."
+      },
+      {
+        "start": 125.4,
+        "end": 126.4,
+        "text": "Love your POV."
+      },
+      {
+        "start": 126.4,
+        "end": 127.4,
+        "text": "Love it."
+      },
+      {
+        "start": 127.4,
+        "end": 128.4,
+        "text": "Now, add the OpenAI logo."
+      },
+      {
+        "start": 128.4,
+        "end": 128.9,
+        "text": "Make it big."
+      }
+    ]
   }
 }
