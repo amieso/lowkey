@@ -17,6 +17,7 @@ import { trackGoal, GOALS } from '@/lib/analytics'
 import { usePageVisible } from '@/hooks/use-page-visible'
 import { useWatchTime } from '@/hooks/use-watch-time'
 import { useIsMobile } from '@/hooks/use-is-mobile'
+import { CopyBriefButton } from './modal/copy-brief-button'
 import { MobilePlayerPanel } from './modal/mobile-player-panel'
 import { PlayerEmailCapture } from './modal/player-email-capture'
 import { useFourthVideoPrompt } from '@/hooks/use-fourth-video-prompt'
@@ -826,10 +827,13 @@ export const VideoCard = memo(function VideoCard({
                 <div className="flex items-center gap-2 shrink-0">
                   <span className="text-xs sm:text-sm font-light text-white/70 tracking-tight rounded px-2 py-1 bg-black/45">{video.company}</span>
                   {/* Optical alignment: the smaller mono stats sit 2px low */}
-                  <VideoMetrics sourceUrl={video.sourceUrl} className="translate-y-[2px]" />
+                  <VideoMetrics sourceUrl={video.sourceUrl} className="!hidden md:!inline-flex translate-y-[2px]" />
                 </div>
               </div>
-              <div className="flex items-center gap-2 pointer-events-auto">
+              <div className="flex shrink-0 items-center gap-2 whitespace-nowrap pointer-events-auto">
+                <LiquidGlass tint="rgba(0,0,0,0.28)">
+                  <CopyBriefButton video={video} chapters={chapters} />
+                </LiquidGlass>
                 {video.sourceUrl && (
                   <LiquidGlass tint="rgba(0,0,0,0.28)">
                     <a

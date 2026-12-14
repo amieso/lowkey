@@ -1,7 +1,7 @@
 // Canonical public origin. Production is pinned so a stale or missing
 // NEXT_PUBLIC_SITE_URL can't leak a localhost origin into OG/Twitter image
 // URLs, MCP links, or email assets (which is exactly what happened once).
-const PRODUCTION_URL = 'https://lowkey.so'
+export const PRODUCTION_URL = 'https://lowkey.so'
 
 function resolveSiteUrl(): string {
   if (process.env.VERCEL_ENV === 'production') return PRODUCTION_URL

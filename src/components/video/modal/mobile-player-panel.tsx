@@ -7,6 +7,7 @@ import { PlayIcon, PauseIcon, CloseIcon } from '@/components/ui/player-icons'
 import { VideoMetrics } from '@/components/video/video-metrics'
 import { trackGoal, GOALS, type GoalName } from '@/lib/analytics'
 import { MobileScrubBar } from './mobile-scrub-bar'
+import { CopyBriefButton } from './copy-brief-button'
 import { ChapterList } from './chapter-list'
 import { useVideoTime } from '@/hooks/use-video-time'
 import { SpeedSelector } from './speed-selector'
@@ -184,43 +185,42 @@ export function MobilePlayerPanel({
         )}
       </div>
 
-      {/* Outbound links — pinned to the bottom of the viewport so the primary
+      {/* Actions — pinned to the bottom of the viewport so the primary
           actions stay reachable however long the chapter list runs. */}
-      {(video.sourceUrl || video.websiteUrl) && (
-        <div
-          className="flex shrink-0 items-center gap-2 border-t border-white/10 bg-black/60 px-3 pt-3 backdrop-blur-md"
-          style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 12px)' }}
-        >
-          {video.sourceUrl && (
-            <a
-              href={video.sourceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(event) => {
-                event.stopPropagation()
-                trackOutbound(GOALS.outboundPost)
-              }}
-              className="inline-flex h-9 flex-1 items-center justify-center rounded-full bg-white/10 text-xs font-medium text-white active:bg-white/20"
-            >
-              View on {platformName(video.sourceUrl)}
-            </a>
-          )}
-          {video.websiteUrl && (
-            <a
-              href={video.websiteUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(event) => {
-                event.stopPropagation()
-                trackOutbound(GOALS.outboundVisit)
-              }}
-              className="inline-flex h-9 flex-1 items-center justify-center rounded-full bg-white/10 text-xs font-medium text-white active:bg-white/20"
-            >
-              Visit
-            </a>
-          )}
-        </div>
-      )}
+      <div
+        className="flex shrink-0 items-center gap-2 border-t border-white/10 bg-black/60 px-3 pt-3 backdrop-blur-md"
+        style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 12px)' }}
+      >
+        <CopyBriefButton video={video} chapters={chapters} mobile />
+        {video.sourceUrl && (
+          <a
+            href={video.sourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(event) => {
+              event.stopPropagation()
+              trackOutbound(GOALS.outboundPost)
+            }}
+            className="inline-flex h-9 flex-1 items-center justify-center rounded-full bg-white/10 text-xs font-medium text-white active:bg-white/20"
+          >
+            View on {platformName(video.sourceUrl)}
+          </a>
+        )}
+        {video.websiteUrl && (
+          <a
+            href={video.websiteUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(event) => {
+              event.stopPropagation()
+              trackOutbound(GOALS.outboundVisit)
+            }}
+            className="inline-flex h-9 flex-1 items-center justify-center rounded-full bg-white/10 text-xs font-medium text-white active:bg-white/20"
+          >
+            Visit
+          </a>
+        )}
+      </div>
     </div>
   )
 }
