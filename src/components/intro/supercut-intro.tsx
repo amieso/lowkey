@@ -7,9 +7,7 @@ import { sizedThumbnail } from '@/lib/utils'
 import { trackGoal, GOALS } from '@/lib/analytics'
 
 /**
- * SupercutIntro — the homepage intro (replaces IntroAnimation in
- * HomePageWrapper; the eye animation is kept in intro-animation.tsx and the
- * design iterations live on the /supercut sandbox route).
+ * SupercutIntro — the homepage intro.
  *
  * A rectangle covering ~80% of the viewport plays a supercut of the entire
  * catalog — one frame per launch video, speed-ramped — HOLDING its centered
@@ -60,8 +58,7 @@ import { trackGoal, GOALS } from '@/lib/analytics'
  *     is paused there) without any dependence on visibilityState — and a
  *     watchdog (WATCHDOG_MS) lifts the overlay if 'done' never comes.
  *   - No audio: browsers keep AudioContext suspended until a user gesture,
- *     so an auto-playing intro can never sound on a first visit. (The
- *     projector-sound experiment lives on in the /supercut sandbox.)
+ *     so an auto-playing intro can never sound on a first visit.
  */
 
 interface SupercutIntroProps {
