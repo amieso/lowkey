@@ -2533,6 +2533,28 @@ export const videos: Video[] = [
     featured: false,
     publishedDate: '2026-12-14',
   },
+  {
+    id: '119',
+    slug: 'notes-for-agents',
+    companySlug: 'granola',
+    title: 'Meeting Notes for Agents',
+    company: 'Granola',
+    companyLogoUrl: 'https://img.logo.dev/granola.ai?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark',
+    companyFounded: 2023,
+    description: 'Granola now writes a second set of notes just for agents — expanded versions delivered over MCP that explain who people are and what projects mean, so the million notes agents read each day come with full context. The film dissolves a familiar meeting note into raw JSON, then annotates Sarah and Project Sprout on the spot.',
+    videoUrl: 'https://stream.mux.com/cmqHe003YasS2mAyUG00pZAXviX6OTde01e9nCNIJBjn9A.m3u8',
+    thumbnailUrl: 'https://image.mux.com/cmqHe003YasS2mAyUG00pZAXviX6OTde01e9nCNIJBjn9A/thumbnail.webp?time=5',
+    duration: 46,
+    aspectRatio: '16:9',
+    websiteUrl: 'https://granola.ai',
+    twitterUrl: 'https://x.com/meetgranola',
+    sourceUrl: 'https://x.com/meetgranola/status/2122745908614037906',
+    credits: [
+      { role: 'In-house', name: 'Granola', handle: 'meetgranola', url: 'https://granola.ai', bio: 'The AI notepad for meetings — Granola transcribes your calls and turns your rough jottings into clean, shareable notes.', contactUrl: 'https://x.com/meetgranola', imageUrl: 'https://img.logo.dev/granola.ai?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark', twitterHandle: 'meetgranola' }
+    ],
+    featured: false,
+    publishedDate: '2026-11-17',
+  },
   // INGEST_ANCHOR — scripts/ingest.mjs inserts new video drafts above this line. Keep it.
 ]
 

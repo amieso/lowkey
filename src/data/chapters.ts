@@ -850,6 +850,12 @@ const videoChapters: Record<string, Chapter[]> = {
     { id: 'c5', title: 'Live Shader Jam', startTime: 93, beat: 'proof' },
     { id: 'c6', title: 'Logo on Command', startTime: 128, beat: 'cta' },
   ],
+  '119': [ // Granola — Meeting Notes for Agents (46s)
+    { id: 'c1', title: 'Notes Agents Read', startTime: 0, beat: 'hook' },
+    { id: 'c2', title: 'Missing Context', startTime: 12, beat: 'problem' },
+    { id: 'c3', title: 'Expanded JSON Notes', startTime: 21, beat: 'solution' },
+    { id: 'c4', title: 'Only via Granola MCP', startTime: 38, beat: 'cta' },
+  ],
 }
 
 export function getChaptersForVideo(videoId: string): Chapter[] {

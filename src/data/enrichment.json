@@ -7751,5 +7751,85 @@
       "#cfc7b1"
     ],
     "lightDark": "dark"
+  },
+  "119": {
+    "launchType": "feature-release",
+    "styleTags": [
+      "product-ui",
+      "kinetic-typography",
+      "motion-graphics",
+      "mixed-media"
+    ],
+    "visualSummary": "A soft, off-white editorial film where serif headlines type themselves out letter by letter, punctuated by floating avatar dots and pencil scribbles. Between cards, a Granola meeting note on a lakeside desktop shatters into collage tiles and dark JSON, multiplies into a wall of notes over pink-and-red paper textures, and gets 'Who is Sarah?' and 'What is Project Sprout?' answered inline before closing on a lime-green 'granola the notes.' end card.",
+    "onScreenText": [
+      {
+        "time": 0,
+        "text": "AllFound <> Pineapple"
+      },
+      {
+        "time": 4,
+        "text": "Introducing Meeting notes, written for agents"
+      },
+      {
+        "time": 7,
+        "text": "Over 1 million Granola notes are read by agents, every day."
+      },
+      {
+        "time": 13,
+        "text": "But sometimes, your agent is missing context."
+      },
+      {
+        "time": 18,
+        "text": "Who is Sarah?"
+      },
+      {
+        "time": 19,
+        "text": "What is Project Sprout?"
+      },
+      {
+        "time": 22,
+        "text": "So we built a version for them too."
+      },
+      {
+        "time": 29,
+        "text": "Now agents get extra context."
+      },
+      {
+        "time": 36,
+        "text": "So your agents always get the full picture."
+      },
+      {
+        "time": 39,
+        "text": "Meeting notes, written for agents."
+      },
+      {
+        "time": 40,
+        "text": "Available only through the Granola MCP."
+      },
+      {
+        "time": 43,
+        "text": "granola the notes."
+      }
+    ],
+    "pacing": {
+      "cuts": 8,
+      "cutsPerMinute": 10.4,
+      "avgShotSeconds": 5.1
+    },
+    "audio": {
+      "hasAudio": true,
+      "hasSpeech": false,
+      "speechShare": 0,
+      "language": null,
+      "hasMusic": true
+    },
+    "palette": [
+      "#eaebe5",
+      "#3e3832",
+      "#f5f6f1",
+      "#c6c0ba",
+      "#e7ede1"
+    ],
+    "lightDark": "light"
   }
 }
