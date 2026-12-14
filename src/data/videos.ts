@@ -2446,6 +2446,27 @@ export const videos: Video[] = [
     featured: false,
     publishedDate: '2026-06-16',
   },
+  {
+    id: '115',
+    slug: 'cofounder-3',
+    companySlug: 'cofounder',
+    title: 'Cofounder 3',
+    company: 'Cofounder',
+    companyLogoUrl: 'https://img.logo.dev/cofounder.co?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark',
+    companyFounded: 2024,
+    description: 'Cofounder 3 from The General Intelligence Company pitches fully autonomous companies run by AI — agents with their own identity that work independently and build a business from scratch. To test it, the team ran seven AI-run companies for two weeks; 28% generated revenue.',
+    videoUrl: 'https://stream.mux.com/HD100JArPmbW886rEuchuZSHPEmUzgiiJDEMQd15ggNU.m3u8',
+    thumbnailUrl: 'https://image.mux.com/HD100JArPmbW886rEuchuZSHPEmUzgiiJDEMQd15ggNU/thumbnail.webp?time=5',
+    duration: 175,
+    aspectRatio: '16:9',
+    websiteUrl: 'https://cofounder.co',
+    sourceUrl: 'https://x.com/ndrewpignanelli/status/2129976763845333222',
+    credits: [
+      { role: 'Founder', name: 'Andrew Pignanelli', handle: 'ndrewpignanelli', url: 'https://cofounder.co', bio: 'Founder & CEO of The General Intelligence Company (NYC), building Cofounder—an AI agent platform for running an entire company. Raised an $8.7M seed led by Union Square Ventures.', contactUrl: 'https://x.com/ndrewpignanelli', imageUrl: 'https://unavatar.io/x/ndrewpignanelli', twitterHandle: 'ndrewpignanelli' }
+    ],
+    featured: false,
+    publishedDate: '2026-12-07',
+  },
   // INGEST_ANCHOR — scripts/ingest.mjs inserts new video drafts above this line. Keep it.
 ]
 

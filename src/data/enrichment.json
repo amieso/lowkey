@@ -7415,5 +7415,51 @@
       "#e5ffd1"
     ],
     "lightDark": "light"
+  },
+  "115": {
+    "launchType": "product-launch",
+    "styleTags": [
+      "animation",
+      "cinematic"
+    ],
+    "visualSummary": "A hand-painted, anime-style short film set in a sunlit, robot-assisted New York: a young founder skates a hoverboard through the city while his AI cofounder handles marketing, a supplier crisis and a partnership deal. It ends at sunset on a Brooklyn rooftop dinner before a Cofounder title card.",
+    "onScreenText": [
+      {
+        "time": 67,
+        "text": "Breaking News: The East River is now clean enough to swim in"
+      },
+      {
+        "time": 71,
+        "text": "Hoverboard — General Intelligence"
+      },
+      {
+        "time": 72,
+        "text": "It's like a board that hovers!"
+      },
+      {
+        "time": 147,
+        "text": "Cofounder"
+      }
+    ],
+    "pacing": {
+      "cuts": 59,
+      "cutsPerMinute": 20.2,
+      "avgShotSeconds": 2.9
+    },
+    "audio": {
+      "hasAudio": true,
+      "hasSpeech": true,
+      "speechShare": 0.89,
+      "language": "en",
+      "hasMusic": true
+    },
+    "palette": [
+      "#383c36",
+      "#a2927f",
+      "#7b5e50",
+      "#ecd4b6",
+      "#acc1ab"
+    ],
+    "lightDark": "mixed"
   }
 }

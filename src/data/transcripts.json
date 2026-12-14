@@ -8450,5 +8450,440 @@
   "114": {
     "language": null,
     "segments": []
+  },
+  "115": {
+    "language": "en",
+    "segments": [
+      {
+        "start": 0,
+        "end": 20.1,
+        "text": "How's it looking?"
+      },
+      {
+        "start": 20.1,
+        "end": 23.1,
+        "text": "We can launch whenever you're ready."
+      },
+      {
+        "start": 23.1,
+        "end": 25.5,
+        "text": "And the other companies?"
+      },
+      {
+        "start": 25.5,
+        "end": 30.6,
+        "text": "All fine, I'd tell you."
+      },
+      {
+        "start": 30.6,
+        "end": 33.8,
+        "text": "We're launching the new boards today, and you're still writing the prototype?"
+      },
+      {
+        "start": 33.8,
+        "end": 37.9,
+        "text": "But I like this one."
+      },
+      {
+        "start": 37.9,
+        "end": 38.9,
+        "text": "Just updating you."
+      },
+      {
+        "start": 38.9,
+        "end": 41.9,
+        "text": "I'm creating marketing for today's launch."
+      },
+      {
+        "start": 41.9,
+        "end": 50.1,
+        "text": "Oh, and our warehouse is already automating the board production."
+      },
+      {
+        "start": 50.1,
+        "end": 51.1,
+        "text": "Hey."
+      },
+      {
+        "start": 51.1,
+        "end": 52.1,
+        "text": "Hey."
+      },
+      {
+        "start": 52.1,
+        "end": 53.1,
+        "text": "Here's your order."
+      },
+      {
+        "start": 53.1,
+        "end": 54.1,
+        "text": "Thanks."
+      },
+      {
+        "start": 54.1,
+        "end": 55.1,
+        "text": "Can't show up empty-handed."
+      },
+      {
+        "start": 55.1,
+        "end": 56.1,
+        "text": "Tell your grandma I said hi."
+      },
+      {
+        "start": 56.1,
+        "end": 57.1,
+        "text": "You too."
+      },
+      {
+        "start": 57.1,
+        "end": 58.1,
+        "text": "Or, um, I will."
+      },
+      {
+        "start": 58.1,
+        "end": 59.1,
+        "text": "Take a look at this."
+      },
+      {
+        "start": 59.1,
+        "end": 60.1,
+        "text": "Marketing looks great."
+      },
+      {
+        "start": 60.1,
+        "end": 61.1,
+        "text": "Check out that billboard across the street."
+      },
+      {
+        "start": 61.1,
+        "end": 62.1,
+        "text": "It's all handled."
+      },
+      {
+        "start": 62.1,
+        "end": 63.1,
+        "text": "Wow."
+      },
+      {
+        "start": 63.1,
+        "end": 64.1,
+        "text": "Orders are already coming in."
+      },
+      {
+        "start": 64.1,
+        "end": 65.1,
+        "text": "You should know."
+      },
+      {
+        "start": 65.1,
+        "end": 66.1,
+        "text": "One of our suppliers missed their window."
+      },
+      {
+        "start": 66.1,
+        "end": 67.1,
+        "text": "Do we need to move the date?"
+      },
+      {
+        "start": 67.1,
+        "end": 68.1,
+        "text": "No."
+      },
+      {
+        "start": 68.1,
+        "end": 69.1,
+        "text": "Our backup supplier is already on the way."
+      },
+      {
+        "start": 69.1,
+        "end": 70.1,
+        "text": "Oh."
+      },
+      {
+        "start": 70.1,
+        "end": 71.1,
+        "text": "Oh."
+      },
+      {
+        "start": 71.1,
+        "end": 72.1,
+        "text": "Oh."
+      },
+      {
+        "start": 72.1,
+        "end": 73.1,
+        "text": "Oh."
+      },
+      {
+        "start": 73.1,
+        "end": 74.1,
+        "text": "Oh."
+      },
+      {
+        "start": 74.1,
+        "end": 75.1,
+        "text": "Oh."
+      },
+      {
+        "start": 75.1,
+        "end": 76.1,
+        "text": "Oh."
+      },
+      {
+        "start": 76.1,
+        "end": 77.1,
+        "text": "Oh."
+      },
+      {
+        "start": 77.1,
+        "end": 78.1,
+        "text": "Oh."
+      },
+      {
+        "start": 78.1,
+        "end": 79.1,
+        "text": "Oh."
+      },
+      {
+        "start": 79.1,
+        "end": 80.1,
+        "text": "Oh."
+      },
+      {
+        "start": 80.1,
+        "end": 81.1,
+        "text": "Oh."
+      },
+      {
+        "start": 81.1,
+        "end": 82.1,
+        "text": "Oh."
+      },
+      {
+        "start": 82.1,
+        "end": 83.1,
+        "text": "Oh."
+      },
+      {
+        "start": 83.1,
+        "end": 84.1,
+        "text": "Our backup supplier is already on it."
+      },
+      {
+        "start": 84.1,
+        "end": 85.1,
+        "text": "We're shipping the first batch now."
+      },
+      {
+        "start": 85.1,
+        "end": 86.1,
+        "text": "What if we partnered with that bike shop?"
+      },
+      {
+        "start": 86.1,
+        "end": 87.1,
+        "text": "I'll have the mechanics trained before they even receive the boards."
+      },
+      {
+        "start": 87.1,
+        "end": 88.1,
+        "text": "Then let's do it."
+      },
+      {
+        "start": 88.1,
+        "end": 89.1,
+        "text": "There he is."
+      },
+      {
+        "start": 89.1,
+        "end": 90.1,
+        "text": "Hey."
+      },
+      {
+        "start": 90.1,
+        "end": 91.1,
+        "text": "Congrats on the launch, kid."
+      },
+      {
+        "start": 91.1,
+        "end": 92.1,
+        "text": "Thanks."
+      },
+      {
+        "start": 92.1,
+        "end": 93.1,
+        "text": "Thanks."
+      },
+      {
+        "start": 93.1,
+        "end": 94.1,
+        "text": "Thanks."
+      },
+      {
+        "start": 94.1,
+        "end": 95.1,
+        "text": "Thanks."
+      },
+      {
+        "start": 95.1,
+        "end": 96.1,
+        "text": "Thanks."
+      },
+      {
+        "start": 96.1,
+        "end": 97.1,
+        "text": "Thanks."
+      },
+      {
+        "start": 97.1,
+        "end": 98.1,
+        "text": "Thanks."
+      },
+      {
+        "start": 98.1,
+        "end": 99.1,
+        "text": "Thanks."
+      },
+      {
+        "start": 99.1,
+        "end": 100.1,
+        "text": "Thanks."
+      },
+      {
+        "start": 100.1,
+        "end": 101.1,
+        "text": "Thanks."
+      },
+      {
+        "start": 101.1,
+        "end": 102.1,
+        "text": "Thanks."
+      },
+      {
+        "start": 102.1,
+        "end": 103.1,
+        "text": "Thanks."
+      },
+      {
+        "start": 103.1,
+        "end": 104.1,
+        "text": "Thanks."
+      },
+      {
+        "start": 104.1,
+        "end": 105.1,
+        "text": "Thanks."
+      },
+      {
+        "start": 105.1,
+        "end": 106.1,
+        "text": "Thanks."
+      },
+      {
+        "start": 106.1,
+        "end": 107.1,
+        "text": "Thanks."
+      },
+      {
+        "start": 107.1,
+        "end": 108.1,
+        "text": "Thanks."
+      },
+      {
+        "start": 108.1,
+        "end": 109.1,
+        "text": "Thanks."
+      },
+      {
+        "start": 109.1,
+        "end": 110.1,
+        "text": "Thanks."
+      },
+      {
+        "start": 110.1,
+        "end": 111.1,
+        "text": "Thanks."
+      },
+      {
+        "start": 111.1,
+        "end": 112.1,
+        "text": "Thanks."
+      },
+      {
+        "start": 113.1,
+        "end": 114.1,
+        "text": "Thanks."
+      },
+      {
+        "start": 114.1,
+        "end": 115.4,
+        "text": "Sold out the first run."
+      },
+      {
+        "start": 115.4,
+        "end": 117.8,
+        "text": "The bike shop said yes."
+      },
+      {
+        "start": 117.8,
+        "end": 118.8,
+        "text": "Should we sign the deal?"
+      },
+      {
+        "start": 118.8,
+        "end": 119.8,
+        "text": "Good job."
+      },
+      {
+        "start": 119.8,
+        "end": 120.8,
+        "text": "Let's do it."
+      },
+      {
+        "start": 120.8,
+        "end": 124.2,
+        "text": "Where do you find the time for all of this?"
+      },
+      {
+        "start": 124.2,
+        "end": 126.1,
+        "text": "My co-founder's pretty good."
+      },
+      {
+        "start": 126.1,
+        "end": 129.7,
+        "text": "She stays on top of things."
+      },
+      {
+        "start": 129.7,
+        "end": 131.3,
+        "text": "Anything else today?"
+      },
+      {
+        "start": 131.3,
+        "end": 132.3,
+        "text": "Signing off."
+      },
+      {
+        "start": 132.3,
+        "end": 135.5,
+        "text": "Thanks for the help."
+      },
+      {
+        "start": 135.5,
+        "end": 140.4,
+        "text": "See you tomorrow."
+      },
+      {
+        "start": 141.4,
+        "end": 155.4,
+        "text": "So, when do I get to meet her?"
+      },
+      {
+        "start": 155.4,
+        "end": 158.4,
+        "text": "Um, soon."
+      }
+    ]
   }
 }
