@@ -9118,5 +9118,30 @@
   "119": {
     "language": null,
     "segments": []
+  },
+  "120": {
+    "language": "en",
+    "segments": [
+      {
+        "start": 0,
+        "end": 9.8,
+        "text": "A great launch video gets you 1 million views, adds more MRR than it costs, and makes VCs"
+      },
+      {
+        "start": 9.8,
+        "end": 12.8,
+        "text": "call you a hot startup."
+      },
+      {
+        "start": 12.8,
+        "end": 16.6,
+        "text": "That made me think, why is there no mobbin for launch videos?"
+      },
+      {
+        "start": 16.6,
+        "end": 19.9,
+        "text": "Well, now there is, and it's low-key."
+      }
+    ]
   }
 }

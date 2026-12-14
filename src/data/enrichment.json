@@ -7831,5 +7831,69 @@
       "#e7ede1"
     ],
     "lightDark": "light"
+  },
+  "120": {
+    "launchType": "product-launch",
+    "styleTags": [
+      "talking-head",
+      "mixed-media",
+      "product-ui",
+      "kinetic-typography"
+    ],
+    "visualSummary": "A fast-cut voiceover film that itself plays like a supercut of launch videos — a founder announcing a raise, cinematic castle and rocket shots scrubbed along a chaptered player bar, a ticking view counter, a highlighted '+$35,000 MRR' message and an incoming 'VC who ghosted us' call answered by a choir singing 'A hot startup!'. It cuts to a white notes app typing 'Why is there no Mobbin for launch videos?' before a blinking cursor spells out a yellow 'lowkey' wordmark on black.",
+    "onScreenText": [
+      {
+        "time": 0,
+        "text": "We have raised $200M at a valuation of $1.8B"
+      },
+      {
+        "time": 2,
+        "text": "A great launch video gets you"
+      },
+      {
+        "time": 5,
+        "text": "1,012,738 Views"
+      },
+      {
+        "time": 6,
+        "text": "Our best launch video brought in +$35,000 MRR"
+      },
+      {
+        "time": 8,
+        "text": "VC who ghosted us"
+      },
+      {
+        "time": 12,
+        "text": "A hot startup!"
+      },
+      {
+        "time": 14,
+        "text": "Why is there no Mobbin for launch videos?"
+      },
+      {
+        "time": 19,
+        "text": "lowkey"
+      }
+    ],
+    "pacing": {
+      "cuts": 17,
+      "cutsPerMinute": 48.6,
+      "avgShotSeconds": 1.2
+    },
+    "audio": {
+      "hasAudio": true,
+      "hasSpeech": true,
+      "speechShare": 0.95,
+      "language": "en",
+      "hasMusic": false
+    },
+    "palette": [
+      "#ffffff",
+      "#3f423b",
+      "#bdd8c6",
+      "#fffffd",
+      "#feffff"
+    ],
+    "lightDark": "light"
   }
 }

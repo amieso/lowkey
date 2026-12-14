@@ -856,6 +856,11 @@ const videoChapters: Record<string, Chapter[]> = {
     { id: 'c3', title: 'Expanded JSON Notes', startTime: 21, beat: 'solution' },
     { id: 'c4', title: 'Only via Granola MCP', startTime: 38, beat: 'cta' },
   ],
+  '120': [ // Lowkey — Introducing Lowkey (21s)
+    { id: 'c1', title: 'Million-View Payoff', startTime: 0, beat: 'hook' },
+    { id: 'c2', title: 'No Mobbin for Launches', startTime: 13, beat: 'problem' },
+    { id: 'c3', title: 'Lowkey Wordmark Reveal', startTime: 18, beat: 'cta' },
+  ],
 }
 
 export function getChaptersForVideo(videoId: string): Chapter[] {

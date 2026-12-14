@@ -2555,6 +2555,28 @@ export const videos: Video[] = [
     featured: false,
     publishedDate: '2026-11-17',
   },
+  {
+    id: '120',
+    slug: 'launch',
+    companySlug: 'lowkey',
+    title: 'Introducing Lowkey',
+    company: 'Lowkey',
+    companyLogoUrl: 'https://img.logo.dev/lowkey.so?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark',
+    companyFounded: 2026,
+    description: 'Lowkey is a free library of launch videos that went viral — 114 of the best in one place, 646M views combined, each one split into hook, demo, proof and CTA. Built on the premise that it\'s hard to make a good launch video without first seeing great ones.',
+    videoUrl: 'https://stream.mux.com/PHXF7DrEoeSFN5QmQiBwkOei4XyH9jmDcJi3LaG8Um8.m3u8',
+    thumbnailUrl: 'https://image.mux.com/PHXF7DrEoeSFN5QmQiBwkOei4XyH9jmDcJi3LaG8Um8/thumbnail.webp?time=5',
+    duration: 21,
+    aspectRatio: '16:9',
+    websiteUrl: 'https://lowkey.so',
+    twitterUrl: 'https://x.com/dennismuellr',
+    sourceUrl: 'https://x.com/dennismuellr/status/2132534185260630093',
+    credits: [
+      { role: 'Founder', name: 'Dennis Müller', handle: 'dennismuellr', url: 'https://lowkey.so', bio: 'Founder of Lowkey, the curated library of product launch videos.', contactUrl: 'https://x.com/dennismuellr', imageUrl: 'https://unavatar.io/x/dennismuellr', twitterHandle: 'dennismuellr' }
+    ],
+    featured: false,
+    publishedDate: '2026-12-14',
+  },
   // INGEST_ANCHOR — scripts/ingest.mjs inserts new video drafts above this line. Keep it.
 ]
 
