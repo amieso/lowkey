@@ -6,7 +6,6 @@ import { formatDuration, platformName } from '@/lib/utils'
 import { PlayIcon, PauseIcon, CloseIcon } from '@/components/ui/player-icons'
 import { VideoMetrics } from '@/components/video/video-metrics'
 import { trackGoal, GOALS, type GoalName } from '@/lib/analytics'
-import { PlayerEmailCapture } from './player-email-capture'
 import { MobileScrubBar } from './mobile-scrub-bar'
 import { ChapterList } from './chapter-list'
 import { useVideoTime } from '@/hooks/use-video-time'
@@ -25,7 +24,6 @@ interface MobilePlayerPanelProps {
   currentQuality: number
   onQualityChange: (index: number) => void
   onClose?: () => void
-  prominentSignup: boolean
   /** Absolute top edge — sits just under the pinned video box. */
   top: string
 }
@@ -48,7 +46,6 @@ export function MobilePlayerPanel({
   currentQuality,
   onQualityChange,
   onClose,
-  prominentSignup,
   top,
 }: MobilePlayerPanelProps) {
   const [isPlaying, setIsPlaying] = useState(true)
@@ -172,8 +169,6 @@ export function MobilePlayerPanel({
           onSeekStart={() => setIsSeeking(true)}
           onSeekEnd={() => setIsSeeking(false)}
         />
-
-        {prominentSignup && <PlayerEmailCapture prominent />}
 
         {chapters.length > 0 && (
           <>

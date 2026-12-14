@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { LiquidGlass } from '@/components/ui/liquid-glass'
 import { ArrowIcon } from '@/components/ui/player-icons'
@@ -17,48 +17,21 @@ const APPEAR_DELAY_MS = 2000
 // How long the success message lingers before the pill fades away.
 const SUCCESS_LINGER_MS = 2400
 
-const OPEN_COUNT_KEY = 'lowkey_player_opens'
-let fallbackCount = 0
-
-// Count actual expansions, including arrow navigation and deep links. Keep
-// this on the card so switching player layouts doesn't count another open.
-export function useFourthVideoPrompt(expanded: boolean) {
-  const counted = useRef(false)
-  const [prominent, setProminent] = useState(false)
-  useEffect(() => {
-    if (!expanded) {
-      counted.current = false
-      setProminent(false)
-      return
-    }
-    if (counted.current) return
-    counted.current = true
-    let count
-    try {
-      count = Number(sessionStorage.getItem(OPEN_COUNT_KEY)) + 1
-      sessionStorage.setItem(OPEN_COUNT_KEY, String(count))
-    } catch {
-      count = ++fallbackCount
-    }
-    setProminent(count === 4)
-  }, [expanded])
-  return prominent
-}
-
 interface PlayerEmailCaptureProps {
-  /** Omit top to render inline in the mobile panel. */
-  top?: string
-  prominent: boolean
+  /** CSS top expression placing the pill just below the expanded video frame. */
+  top: string
 }
 
-export function PlayerEmailCapture({ top, prominent }: PlayerEmailCaptureProps) {
+// Quiet email capture in the letterbox space below the expanded player —
+// a liquid-glass pill matching the rest of the floating chrome.
+export function PlayerEmailCapture({ top }: PlayerEmailCaptureProps) {
   // Decided once per open: already-subscribed browsers and this-session
   // dismissals never see the pill. Only rendered client-side (gated on the
   // mounted player), so storage is safe to read in the initializer.
   const [eligible] = useState(() => {
-    if (typeof window === 'undefined' || hasSubscribed()) return false
+    if (typeof window === 'undefined') return false
     try {
-      return sessionStorage.getItem(DISMISSED_KEY) === null
+      return !hasSubscribed() && sessionStorage.getItem(DISMISSED_KEY) === null
     } catch {
       return true
     }
@@ -70,10 +43,10 @@ export function PlayerEmailCapture({ top, prominent }: PlayerEmailCaptureProps) 
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
 
   useEffect(() => {
-    if (!eligible || prominent) return
+    if (!eligible) return
     const id = window.setTimeout(() => setShown(true), APPEAR_DELAY_MS)
     return () => window.clearTimeout(id)
-  }, [eligible, prominent])
+  }, [eligible])
 
   // After a signup, show the confirmation briefly, then bow out.
   useEffect(() => {
@@ -98,7 +71,7 @@ export function PlayerEmailCapture({ top, prominent }: PlayerEmailCaptureProps) 
       if (!res.ok) throw new Error()
       setStatus('success')
       markSubscribed()
-      trackGoal(GOALS.newsletterSignup, { location: 'player', variant: prominent ? 'fourth_open' : 'pill' })
+      trackGoal(GOALS.newsletterSignup, { location: 'player' })
     } catch {
       setStatus('error')
     }
@@ -119,72 +92,6 @@ export function PlayerEmailCapture({ top, prominent }: PlayerEmailCaptureProps) 
       : status === 'error'
         ? "That email didn't work — try another?"
         : 'Get new launches in your inbox'
-
-  const field = (
-    <input
-      type="email"
-      aria-label="Email address"
-      autoComplete="email"
-      required
-      placeholder="you@email.com"
-      value={email}
-      onChange={(e) => {
-        setEmail(e.target.value)
-        if (status === 'error') setStatus('idle')
-      }}
-      onKeyDown={(e) => {
-        // Keep keys inside the field: left/right would flip to
-        // the neighbouring video, Escape would close the modal.
-        // (First Escape just blurs; a second one still closes.)
-        e.stopPropagation()
-        if (e.key === 'Escape') e.currentTarget.blur()
-      }}
-      disabled={status === 'loading'}
-      className={prominent
-        ? 'min-w-0 flex-1 rounded-full bg-white/10 px-3 text-base text-white placeholder:text-white/60 focus:outline-[#FEFD03] sm:w-44 sm:text-sm'
-        : 'h-full w-full bg-transparent text-xs text-white placeholder:text-white/30 focus:outline-none'}
-    />
-  )
-
-  if (prominent) {
-    if (!eligible || dismissed || done) return null
-    return (
-      <motion.div
-        initial={{ opacity: 0, y: 6 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.25, delay: 0.2 }}
-        className={top ? 'fixed inset-x-0 z-[130] flex justify-center pointer-events-none' : 'shrink-0'}
-        style={{ top }}
-      >
-        <form
-          onSubmit={handleSubmit}
-          className="pointer-events-auto flex flex-wrap items-center gap-2 rounded-2xl bg-neutral-900 p-3 text-white ring-1 ring-white/20 sm:flex-nowrap sm:rounded-full sm:py-1 sm:pl-4 sm:pr-1"
-        >
-          <span role="status" className={`flex-1 text-sm font-medium sm:whitespace-nowrap sm:only:pr-3 ${status === 'error' ? 'text-red-300' : ''}`}>
-            {message}
-          </span>
-          {status !== 'success' && (
-            <>
-              <div className="order-last flex h-10 w-full gap-2 sm:order-none sm:h-8 sm:w-auto">
-                {field}
-                <button
-                  type="submit"
-                  disabled={status === 'loading'}
-                  className="rounded-full bg-[#FEFD03] px-4 text-sm font-semibold text-black hover:brightness-90 disabled:opacity-70"
-                >
-                  {status === 'loading' ? 'Joining…' : 'Subscribe'}
-                </button>
-              </div>
-              <button type="button" onClick={handleDismiss} aria-label="Dismiss signup"
-                className="h-8 w-8 rounded-full text-xl text-white/70 hover:bg-white/10 hover:text-white">
-                ×
-              </button>
-            </>
-          )}
-        </form>
-      </motion.div>
-    )
-  }
 
   return (
     <AnimatePresence>
@@ -215,7 +122,24 @@ export function PlayerEmailCapture({ top, prominent }: PlayerEmailCaptureProps) 
                   }`}
                 >
                   <span className="h-4 w-px shrink-0 bg-white/15" />
-                  {field}
+                  <input
+                    type="email"
+                    placeholder="you@email.com"
+                    value={email}
+                    onChange={(e) => {
+                      setEmail(e.target.value)
+                      if (status === 'error') setStatus('idle')
+                    }}
+                    onKeyDown={(e) => {
+                      // Keep keys inside the field: left/right would flip to
+                      // the neighbouring video, Escape would close the modal.
+                      // (First Escape just blurs; a second one still closes.)
+                      e.stopPropagation()
+                      if (e.key === 'Escape') e.currentTarget.blur()
+                    }}
+                    disabled={status === 'loading'}
+                    className="h-full w-full bg-transparent text-xs text-white placeholder:text-white/30 focus:outline-none"
+                  />
                   <button
                     type="submit"
                     disabled={status === 'loading'}

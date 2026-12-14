@@ -18,7 +18,7 @@ import { usePageVisible } from '@/hooks/use-page-visible'
 import { useWatchTime } from '@/hooks/use-watch-time'
 import { useIsMobile } from '@/hooks/use-is-mobile'
 import { MobilePlayerPanel } from './modal/mobile-player-panel'
-import { PlayerEmailCapture, useFourthVideoPrompt } from './modal/player-email-capture'
+import { PlayerEmailCapture } from './modal/player-email-capture'
 import { LiquidGlass } from '@/components/ui/liquid-glass'
 
 const SHARED_LAYOUT_TRANSITION = { duration: 0.3, ease: [0.22, 1, 0.36, 1] } as const
@@ -638,7 +638,6 @@ export const VideoCard = memo(function VideoCard({
 
   // Phones pin the box to the top (chrome stacks below it); everywhere else it
   // stays optically centered in the viewport.
-  const prominentSignup = useFourthVideoPrompt(isExpanded)
   const stackedMobile = isExpanded && isMobile
 
   const boxStyle: CSSProperties = {
@@ -789,7 +788,6 @@ export const VideoCard = memo(function VideoCard({
             transition={{ delay: 0.15, duration: 0.2 }}
           >
             <MobilePlayerPanel
-              prominentSignup={prominentSignup}
               video={video}
               videoRef={videoElRef}
               containerRef={boxRef}
@@ -884,9 +882,10 @@ export const VideoCard = memo(function VideoCard({
           </motion.div>
         )}
 
-        {/* Mobile renders the signup inside its scrollable panel. */}
+        {/* Quiet email capture in the letterbox space below the frame.
+            Desktop only — the stacked mobile panel already fills that space. */}
         {isExpanded && !stackedMobile && videoEl && (
-          <PlayerEmailCapture prominent={prominentSignup} top={belowChromeTop(video.aspectRatio)} />
+          <PlayerEmailCapture top={belowChromeTop(video.aspectRatio)} />
         )}
 
       </div>
