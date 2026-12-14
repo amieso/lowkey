@@ -158,18 +158,17 @@ button{cursor:pointer}
   <div>
     <div class="lbl">Prototype</div>
     <h1>Fourth video, on phones</h1>
-    <p style="margin-top:8px">A dashed "next launches" row grows at the end of the chapter list. A sheet in the Apple Pay style slides up over the panel. The video keeps playing above it.</p>
+    <p style="margin-top:8px">A sheet in the Apple Pay style slides up over the panel. The video keeps playing above it.</p>
   </div>
   <div>
     <div class="lbl">Open the sheet</div>
     <div class="seg" id="mode">
-      <button data-m="auto" class="on">After 3 seconds<small>The row grows, then the sheet follows.</small></button>
+      <button data-m="auto" class="on">After 3 seconds<small>The sheet rises on its own.</small></button>
       <button data-m="pause">On the first pause<small>Tap pause in the phone to trigger it.</small></button>
-      <button data-m="row">Row only<small>Nothing opens until someone taps the row.</small></button>
     </div>
   </div>
   <button class="replay" id="replay">Replay</button>
-  <p class="hint">Tap the email field for the keyboard, then tap the suggestion above it. Drag the sheet down, tap the dimmed area or tap × to dismiss. The row stays, so a tap opens the sheet again.</p>
+  <p class="hint">Tap the email field for the keyboard, then tap the suggestion above it. Drag the sheet down, tap the dimmed area or tap × to dismiss.</p>
 </div>
 
 <div class="phone-wrap"><div class="phone" id="phone"><div class="screen" id="screen">
@@ -212,7 +211,7 @@ button{cursor:pointer}
     <form id="form" novalidate>
       <div class="rows">
         <div class="r" id="erow"><span class="k">Email</span><input id="email" type="email" inputmode="none" autocomplete="email" placeholder="you@email.com" aria-label="Email address"></div>
-        <div class="r"><span class="k">Sends</span><span class="v">Fridays <small>· a handful of launches</small></span></div>
+        <div class="r"><span class="k">Sends</span><span class="v">Once a week</span></div>
       </div>
       <div class="errmsg">That email didn't work. Try another?</div>
       <button class="cta" type="submit">
@@ -256,7 +255,7 @@ screen.style.setProperty('--kb', '336px')
 // chapters + scrub
 $('scrub').innerHTML = CH.map((c, i) => `<i style="flex:${(CH[i + 1]?.[1] ?? DURATION) - c[1]}"><b></b></i>`).join('')
 $('chapters').innerHTML = CH.map(c => `<li><button class="row"><span class="fill"></span><span class="dot"></span><span class="name">${c[0]}</span><span class="ts">${fmt(c[1])}</span></button></li>`).join('') +
-  `<li class="ghost-li" id="ghostLi"><div><button class="row ghost" id="ghost">${MAIL}<span class="name">Next launches, in your inbox</span><span class="get">Get</span></button></div></li>`
+''
 
 // keyboard
 const KEYS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm']
@@ -276,10 +275,7 @@ function reset() {
   sheet.classList.remove('on', 'loading', 'success'); sheet.style.removeProperty('--drag')
   form.classList.remove('err-on'); dim.classList.remove('on')
   email.value = ''
-  const g = $('ghost'); g.classList.remove('subbed'); g.innerHTML = `${MAIL}<span class="name">Next launches, in your inbox</span><span class="get">Get</span>`
-  $('ghostLi').classList.remove('in')
   renderPP(); tick()
-  later(() => $('ghostLi').classList.add('in'), 1200)
   if (mode === 'auto') later(openSheet, 3000)
 }
 
@@ -319,7 +315,6 @@ function closeSheet() {
   sheet.style.removeProperty('--drag')
   sheet.classList.remove('on'); dim.classList.remove('on')
 }
-$('ghost').onclick = () => state !== 'done' && openSheet()
 dim.onclick = closeSheet
 $('shx').onclick = closeSheet
 
@@ -353,9 +348,6 @@ form.addEventListener('submit', e => {
     sheet.classList.remove('loading'); sheet.classList.add('success'); state = 'done'
     later(() => {
       sheet.classList.remove('on'); dim.classList.remove('on')
-      const g = $('ghost'); g.classList.add('subbed')
-      g.innerHTML = `${CHECK}<span class="name">You're on the list. See you Friday.</span>`
-      later(() => $('ghostLi').classList.remove('in'), 2600)
     }, 1300)
   }, 800)
 })

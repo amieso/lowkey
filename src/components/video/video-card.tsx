@@ -20,6 +20,7 @@ import { useIsMobile } from '@/hooks/use-is-mobile'
 import { MobilePlayerPanel } from './modal/mobile-player-panel'
 import { PlayerEmailCapture } from './modal/player-email-capture'
 import { useFourthVideoPrompt } from '@/hooks/use-fourth-video-prompt'
+import { SignupSheet } from './modal/signup-sheet'
 import { LiquidGlass } from '@/components/ui/liquid-glass'
 
 const SHARED_LAYOUT_TRANSITION = { duration: 0.3, ease: [0.22, 1, 0.36, 1] } as const
@@ -801,6 +802,7 @@ export const VideoCard = memo(function VideoCard({
               onClose={onClose}
               top={mobilePanelTop(video.aspectRatio)}
             />
+            {fourthVideoPrompt && <SignupSheet top={mobilePanelTop(video.aspectRatio)} />}
           </motion.div>
         )}
 

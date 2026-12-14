@@ -3,8 +3,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowIcon, CloseIcon } from '@/components/ui/player-icons'
-import { trackGoal, GOALS } from '@/lib/analytics'
-import { markSubscribed } from '@/lib/subscription'
+import { useNewsletterSignup } from '@/hooks/use-newsletter-signup'
 import { dismissSignup } from '@/hooks/use-fourth-video-prompt'
 
 const EASE = [0.23, 1, 0.32, 1] as const
@@ -28,8 +27,7 @@ interface SignupChapterProps {
 // is absolutely placed against that row.
 export function SignupChapter({ compact, onClose }: SignupChapterProps) {
   const [open, setOpen] = useState(false)
-  const [email, setEmail] = useState('')
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
+  const { email, setEmail, status, submit } = useNewsletterSignup('player_chapter')
 
   useEffect(() => {
     const id = window.setTimeout(() => setOpen(true), GROW_DELAY_MS)
@@ -42,26 +40,9 @@ export function SignupChapter({ compact, onClose }: SignupChapterProps) {
     return () => window.clearTimeout(id)
   }, [status])
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setStatus('error')
-      return
-    }
-    setStatus('loading')
-    try {
-      const res = await fetch('/api/subscribe', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email.trim() }),
-      })
-      if (!res.ok) throw new Error()
-      setStatus('success')
-      markSubscribed()
-      trackGoal(GOALS.newsletterSignup, { location: 'player_chapter' })
-    } catch {
-      setStatus('error')
-    }
+    void submit()
   }
 
   const handleDismiss = () => {
@@ -130,10 +111,7 @@ export function SignupChapter({ compact, onClose }: SignupChapterProps) {
                     autoComplete="email"
                     placeholder="you@email.com"
                     value={email}
-                    onChange={(e) => {
-                      setEmail(e.target.value)
-                      if (status === 'error') setStatus('idle')
-                    }}
+                    onChange={(e) => setEmail(e.target.value)}
                     onKeyDown={(e) => {
                       // Keep keys in the field: arrows would switch videos,
                       // Escape would close the modal (first Escape just blurs).
