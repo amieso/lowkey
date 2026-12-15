@@ -44,7 +44,7 @@ End-to-end flow for turning a source URL (x.com / YouTube / local file) into a l
 - **Next.js App Router** (`src/app/`) — server components by default, `'use client'` for interactive ones
 - `/` — home page with hero (newsletter signup), video grid
 - `/company/[slug]` — dynamic company profile pages
-- `/api/subscribe` — POST endpoint for Resend newsletter signup (Zod validation)
+- `/api/subscribe` — POST endpoint for newsletter signup (Zod validation); goes to the own email platform (`src/lib/email-platform.ts`) when `EMAIL_PLATFORM_*` is set, else Resend
 - `/api/unsubscribe` — GET endpoint for list management
 - `/components` — design system showcase page
 
@@ -80,7 +80,7 @@ End-to-end flow for turning a source URL (x.com / YouTube / local file) into a l
 - Type definitions in `src/types/video.ts` with enums for VideoStyle, ProductType, Industry, etc.
 
 **Email/Newsletter** (`src/emails/welcome.tsx`):
-- Resend SDK for contact management and transactional email
+- Own email platform (`~/dev/email-platform`, Lowkey workspace) via `src/lib/email-platform.ts`: subscribers + transactional welcome email rendered from React Email; Resend SDK is the fallback until `EMAIL_PLATFORM_URL`/`EMAIL_PLATFORM_API_KEY` are set in Vercel
 - React Email components for templates
 - Logo served as direct URL from `${NEXT_PUBLIC_SITE_URL}/logo-black.png`
 
@@ -94,7 +94,9 @@ End-to-end flow for turning a source URL (x.com / YouTube / local file) into a l
 
 ### Environment Variables
 ```
-RESEND_API_KEY
+EMAIL_PLATFORM_URL      # own email platform base URL (Railway)
+EMAIL_PLATFORM_API_KEY  # Lowkey workspace API key (ek_...)
+RESEND_API_KEY          # legacy fallback
 RESEND_FROM_EMAIL       # must use a verified domain; onboarding@resend.dev only reaches the account owner
 NEXT_PUBLIC_SITE_URL
 ```
