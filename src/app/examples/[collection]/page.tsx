@@ -1,3 +1,4 @@
+import { guides } from '@/lib/guides'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { collections } from '@/lib/examples'
@@ -24,11 +25,13 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 }
 
 export default async function CollectionPage(props: Props) {
-  const { title, description, items } = await getCollection(props)
+  const { title, description, items, slug } = await getCollection(props)
+  const guide = guides.find(g => g.related.includes(slug)) ?? guides[0]
   return (
     <>
       <h1 className="text-3xl tracking-tight md:text-5xl">{title}</h1>
       <p className="mt-5 max-w-xl leading-relaxed text-muted">{description}</p>
+      <a href={`/guides/${guide.slug}`} className="mt-4 inline-block text-sm hover:underline">{guide.title} ↗</a>
       <div className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
         {items.map(({ video, details, demo }) => (
           <article key={video.id}>

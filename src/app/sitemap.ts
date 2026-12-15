@@ -1,3 +1,4 @@
+import { guides } from '@/lib/guides'
 import type { MetadataRoute } from 'next'
 import { videos, videoPath } from '@/data/videos'
 import { collections } from '@/lib/examples'
@@ -11,7 +12,7 @@ function xml(value: string) {
 export default function sitemap(): MetadataRoute.Sitemap {
   const playable = videos.filter(video => video.videoUrl)
   const companies = new Set(playable.map(video => video.companySlug))
-  const pages = ['/', '/partner', '/examples', ...collections.map(c => '/examples/' + c.slug)]
+  const pages = ['/', '/partner', '/examples', '/guides', ...guides.map(g => '/guides/' + g.slug), ...collections.map(c => '/examples/' + c.slug)]
   return [
     ...pages.map(path => ({ url: SITE_URL + path })),
     ...Array.from(companies, slug => ({ url: SITE_URL + '/' + slug })),
