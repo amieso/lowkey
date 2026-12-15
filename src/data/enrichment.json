@@ -8236,5 +8236,85 @@
       "#f2fbe7"
     ],
     "lightDark": "mixed"
+  },
+  "125": {
+    "launchType": "feature-release",
+    "styleTags": [
+      "motion-graphics",
+      "product-ui",
+      "kinetic-typography",
+      "screen-recording"
+    ],
+    "visualSummary": "A soft, cream-and-sage motion piece with no voiceover: the title types itself over a canvas of garden-app components, a code snippet is read from the codebase and renders into a tomato plant card, which multiplies into variations across a 'My garden' grid, a blog page, a dashboard and a phone. A 'Sync back to code' prompt then diffs the mint card into source, before a real Paper editor UI assembles a full design system and the film settles on a minimal 'components — available today' end card with the Paper mark.",
+    "onScreenText": [
+      {
+        "time": 1,
+        "text": "Paper components"
+      },
+      {
+        "time": 3,
+        "text": "Paper components run real code"
+      },
+      {
+        "time": 6,
+        "text": "Reading codebase"
+      },
+      {
+        "time": 8,
+        "text": "Rendering component on the canvas"
+      },
+      {
+        "time": 12,
+        "text": "My garden"
+      },
+      {
+        "time": 13,
+        "text": "explore variations"
+      },
+      {
+        "time": 14,
+        "text": "without detaching"
+      },
+      {
+        "time": 19,
+        "text": "Garden planner"
+      },
+      {
+        "time": 21,
+        "text": "Sync back to code"
+      },
+      {
+        "time": 30,
+        "text": "a unified workflow"
+      },
+      {
+        "time": 32,
+        "text": "grow your design system"
+      },
+      {
+        "time": 35,
+        "text": "components — available today, paper.design"
+      }
+    ],
+    "pacing": {
+      "cuts": 0,
+      "cutsPerMinute": 0,
+      "avgShotSeconds": 39
+    },
+    "audio": {
+      "hasAudio": true,
+      "hasSpeech": false,
+      "speechShare": 0,
+      "language": null,
+      "hasMusic": true
+    },
+    "palette": [
+      "#f0efed",
+      "#f8f4f1",
+      "#f6f5f1",
+      "#d9dbd6",
+      "#faf7f4"
+    ],
+    "lightDark": "light"
   }
 }

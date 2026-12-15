@@ -2665,6 +2665,28 @@ export const videos: Video[] = [
     featured: false,
     publishedDate: '2026-11-18',
   },
+  {
+    id: '125',
+    slug: 'components',
+    companySlug: 'paper',
+    title: 'Paper Components',
+    company: 'Paper',
+    companyLogoUrl: 'https://img.logo.dev/paper.design?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark',
+    companyFounded: 2023,
+    description: 'Paper\'s components are rebuilt to be agent-native — they sync with real code in your repo, expose intuitive slots and take overrides, so a design system can grow in the canvas without drifting from the codebase. The film follows a single plant card: read from the codebase and rendered on the canvas, explored in variations without detaching, edited and synced back to code as a diff, before the whole design system assembles in one unified workflow.',
+    videoUrl: 'https://stream.mux.com/2FQ02eM3oP9irZABBynyA00I2wDZZCXhdECy4IifaqE02Q.m3u8',
+    thumbnailUrl: 'https://image.mux.com/2FQ02eM3oP9irZABBynyA00I2wDZZCXhdECy4IifaqE02Q/thumbnail.webp?time=5',
+    duration: 39,
+    aspectRatio: '16:9',
+    websiteUrl: 'https://paper.design',
+    twitterUrl: 'https://x.com/paper',
+    sourceUrl: 'https://x.com/stephenhaney/status/2132886764851462572',
+    credits: [
+      { role: 'In-house', name: 'Paper', handle: 'paper', url: 'https://paper.design', bio: 'Design tool built on real HTML and CSS, where designers and AI agents work on the same canvas — led by Stephen Haney, previously co-creator of Radix and Modulz.', contactUrl: 'https://x.com/paper', imageUrl: 'https://img.logo.dev/paper.design?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark', twitterHandle: 'paper' }
+    ],
+    featured: false,
+    publishedDate: '2026-12-15',
+  },
   // INGEST_ANCHOR — scripts/ingest.mjs inserts new video drafts above this line. Keep it.
 ]
 
