@@ -11,7 +11,12 @@
 //
 //   npx tsx scripts/send-missed-welcomes.tsx [--since 2026-12-12] [--send]
 import { readFileSync, existsSync } from 'fs'
+import * as React from 'react'
 import { render } from '@react-email/components'
+
+// tsconfig keeps JSX for Next ("preserve"), so tsx compiles the email
+// template with the classic runtime, which needs React in scope
+;(globalThis as { React?: typeof React }).React = React
 
 for (const file of ['.env', '.env.local']) {
   if (!existsSync(file)) continue
