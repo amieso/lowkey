@@ -3,27 +3,30 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p launch-video/out
-output=launch-video/out/lowkey-supercut-all-motion.mp4
+output=launch-video/out/lowkey-supercut-most-viewed.mp4
 
-# In reading order: Lovable 2.0, Framer 3.0, Wonder, Dayflow.
+# Most viewed by X impressions on 2026-12-15, in reading order.
 # Use a single rendition per stream so FFmpeg doesn't fetch every HLS variant.
 rendition() {
   curl -fsSL "https://stream.mux.com/$1.m3u8" |
     awk '/^https:/ && !found { print; found=1 }'
 }
 
-lovable=$(rendition u7a6E5PbDRzXCUo00NItK0028TBaFh4CmQ5K00R00NufnZs)
-framer=$(rendition urEM4ajbn3t27ZuitaQREqQqDFpIlZfqHuii1UHv20200)
-wonder=$(rendition n6ibS6pDOvXbpZCwxW1J3KRBvn7MKI7QDAiVUIKz2u8)
-dayflow=$(rendition nx02BsjJNPNjtXNxxHLcVzbWWxgwCO8O1Yei00lWTgnJA)
+astra=$(rendition ySA6rOA7Dyx2PSR8zgQZlMRRdQDkEGKMvtNDfOXnLVE)
+grok=$(rendition izbHnRqJElolLJsq8pQSFSRsOb2OKr9ZhDXtZj9fUrI)
+fable=$(rendition RiVAxF01oKJQREGSPEU9cydTz02xLcSgvmC0128Gavn0001w)
+cowork=$(rendition llZ0001e02rEFHRrP601W7msUnuqhJzjSOZ02G495y3SfWUo)
 
+# Fill the sides of Fable's square artwork with a blurred copy.
 ffmpeg -hide_banner -loglevel error -y \
-  -i "$lovable" -ss 0.4 -i "$framer" -ss 0.3 -i "$wonder" -ss 13.5 -i "$dayflow" \
+  -ss 33 -i "$astra" -i "$grok" -ss 9 -i "$fable" -ss 2.6 -i "$cowork" \
   -i public/logo-black.png -filter_complex "
   [0:v]setpts=PTS-STARTPTS,fps=30,scale=958:538,setsar=1[a];
   [1:v]setpts=PTS-STARTPTS,fps=30,scale=958:538,setsar=1[b];
-  [2:v]setpts=(PTS-STARTPTS)/0.78,fps=30,scale=958:538,setsar=1[c];
-  [3:v]setpts=(PTS-STARTPTS)/0.87,fps=30,scale=958:538,setsar=1[d];
+  [2:v]setpts=PTS-STARTPTS,fps=30,scale=538:538,setsar=1,split[art][copy];
+  [copy]scale=958:958,crop=958:538,setsar=1,gblur=sigma=36[back];
+  [back][art]overlay=(W-w)/2:0[c];
+  [3:v]setpts=PTS-STARTPTS,fps=30,scale=958:538,setsar=1[d];
   [a][b][c][d]xstack=inputs=4:layout=0_0|962_0|0_542|962_542:fill=black[grid];
   [4:v]scale=112:112[logo];
   [grid][logo]overlay=(W-w)/2:(H-h)/2" \
