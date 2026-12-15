@@ -7954,5 +7954,81 @@
       "#b1a6a1"
     ],
     "lightDark": "light"
+  },
+  "122": {
+    "launchType": "model-release",
+    "styleTags": [
+      "live-action",
+      "cinematic",
+      "talking-head",
+      "product-ui"
+    ],
+    "visualSummary": "A moodily lit presidential-address parody: a suited speaker at a podium flanked by American flags trades lines with a wild-haired anger translator while a 'Virtual Assistant' call widget floats top-left, then a hallway interruption swaps in Realtime-1 Mini, whose live transcript and 0.30s latency readout overlay the calmer second call. It closes on the CEO speaking to camera against dark curtains, with a frosted accuracy-vs-cost chart and stat callouts, before a black Fish Audio end card with tongue-in-cheek disclaimers.",
+    "onScreenText": [
+      {
+        "time": 1,
+        "text": "Good evening, my fellow Americans."
+      },
+      {
+        "time": 32,
+        "text": "Virtual Assistant"
+      },
+      {
+        "time": 146,
+        "text": "Caller: [Sarcastic] Great."
+      },
+      {
+        "time": 147,
+        "text": "Tone & Emotion Recognition"
+      },
+      {
+        "time": 158,
+        "text": "Realtime-1 Mini"
+      },
+      {
+        "time": 159,
+        "text": "Rissa Cao — Co-Founder & CEO of Fish Audio"
+      },
+      {
+        "time": 161,
+        "text": "Open-weight · Speech-to-speech"
+      },
+      {
+        "time": 172,
+        "text": "Speech-to-speech accuracy vs. cost"
+      },
+      {
+        "time": 184,
+        "text": "20M+ users · 13 models · 30 team"
+      },
+      {
+        "time": 198,
+        "text": "Fish Audio Realtime-1 Mini — An open-weight speech-to-speech model for voice agents"
+      },
+      {
+        "time": 202,
+        "text": "Past calls with Kevin do not guarantee future results. Translator not included."
+      }
+    ],
+    "pacing": {
+      "cuts": 0,
+      "cutsPerMinute": 0,
+      "avgShotSeconds": 207
+    },
+    "audio": {
+      "hasAudio": true,
+      "hasSpeech": true,
+      "speechShare": 0.85,
+      "language": "en",
+      "hasMusic": true
+    },
+    "palette": [
+      "#0c1011",
+      "#1b1715",
+      "#161110",
+      "#38261c",
+      "#7e624d"
+    ],
+    "lightDark": "dark"
   }
 }

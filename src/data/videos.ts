@@ -2599,6 +2599,28 @@ export const videos: Video[] = [
     featured: false,
     publishedDate: '2026-12-14',
   },
+  {
+    id: '122',
+    slug: 'realtime-1-mini',
+    companySlug: 'fishaudio',
+    title: 'Fish Realtime-1 Mini',
+    company: 'Fish Audio',
+    companyLogoUrl: 'https://img.logo.dev/fish.audio?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark',
+    companyFounded: 2023,
+    description: 'Fish Realtime-1 Mini is an open-weight, full-duplex speech-to-speech model — 35B parameters, working straight from live audio rather than a transcript, so it catches tone and emotion as it listens. The launch film is a presidential-address parody: an exasperated caller and his anger translator burn through eight rounds with a hapless support bot before round nine, on Realtime-1 Mini, actually fixes the order and hears the sarcasm.',
+    videoUrl: 'https://stream.mux.com/cbHhdlmm1X4ACRA00PpXcMqIBLbMTo2rG1PP102nN8W5U.m3u8',
+    thumbnailUrl: 'https://image.mux.com/cbHhdlmm1X4ACRA00PpXcMqIBLbMTo2rG1PP102nN8W5U/thumbnail.webp?time=5',
+    duration: 207,
+    aspectRatio: '16:9',
+    websiteUrl: 'https://fish.audio',
+    twitterUrl: 'https://x.com/FishAudio',
+    sourceUrl: 'https://x.com/FishAudio/status/2132520998893129946',
+    credits: [
+      { role: 'In-house', name: 'Fish Audio', handle: 'FishAudio', url: 'https://fish.audio', bio: 'Voice AI lab behind open-weight text-to-speech and speech-to-speech models, with a real-time API and an agent platform for building voice agents.', contactUrl: 'https://x.com/FishAudio', imageUrl: 'https://img.logo.dev/fish.audio?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark', twitterHandle: 'FishAudio' }
+    ],
+    featured: false,
+    publishedDate: '2026-12-14',
+  },
   // INGEST_ANCHOR — scripts/ingest.mjs inserts new video drafts above this line. Keep it.
 ]
 

@@ -866,6 +866,14 @@ const videoChapters: Record<string, Chapter[]> = {
     { id: 'c2', title: 'Share With the World', startTime: 12, beat: 'in-action' },
     { id: 'c3', title: 'Grok Bot Sign-off', startTime: 19, beat: 'cta' },
   ],
+  '122': [ // Fish Audio — Fish Realtime-1 Mini (207s)
+    { id: 'c1', title: 'Address to the Nation', startTime: 0, beat: 'hook' },
+    { id: 'c2', title: 'Eight Calls With Kevin', startTime: 11, beat: 'problem' },
+    { id: 'c3', title: 'Try Realtime-1 Mini', startTime: 100, beat: 'solution' },
+    { id: 'c4', title: 'Round Nine Fixed', startTime: 113, beat: 'in-action' },
+    { id: 'c5', title: 'Audio-Native Speed', startTime: 157, beat: 'proof' },
+    { id: 'c6', title: '20M Users, Team of 30', startTime: 180, beat: 'cta' },
+  ],
 }
 
 export function getChaptersForVideo(videoId: string): Chapter[] {
