@@ -5,7 +5,8 @@ ffmpeg on this machine lacks libfreetype (no drawtext filter), so the labels
 are drawn here with Pillow. Each frame's timecode is computed exactly from its
 index and the sampling fps, then burned into the cell corner.
 
-Usage: _montage.py <frames_dir> <out_dir> <fps> <cols> <rows> <cell_w>
+Usage: _montage.py <frames_dir> <out_dir> <fps> <cols> <rows> <cell_w> [precise]
+With "precise", labels carry tenths of a second (for sub-second sampling).
 Frames must be named so lexical sort == chronological (ffmpeg %05d does this).
 Frame i (0-based) is at t = i / fps seconds.
 """
@@ -21,6 +22,8 @@ frames_dir, out_dir, fps, cols, rows, cell_w = (
 FONT_PATH = "/System/Library/Fonts/Supplemental/Arial.ttf"
 PAD = 4
 LABEL_H = 16
+
+PRECISE = len(sys.argv) > 7 and sys.argv[7] == "precise"
 
 frames = sorted(f for f in os.listdir(frames_dir) if f.endswith(".jpg"))
 if not frames:
@@ -41,6 +44,8 @@ per_sheet = cols * rows
 sheets = 0
 
 def tc(seconds):
+    if PRECISE:
+        return f"{seconds:.2f}s"
     m, s = divmod(int(round(seconds)), 60)
     return f"{m}:{s:02d}"
 

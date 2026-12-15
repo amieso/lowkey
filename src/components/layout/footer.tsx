@@ -11,6 +11,7 @@ export function Footer() {
           </span>
 
           <div className="flex flex-col md:flex-row items-center gap-3 md:gap-5 order-1 md:order-2">
+            <Link href="/hooks" className="text-xs text-muted hover:text-foreground">Hook library</Link>
             <Link href="/guides" className="text-xs text-muted hover:text-foreground">Launch video guides</Link>
             <Link href="/examples" className="text-xs text-muted hover:text-foreground">Launch video examples</Link>
             <Link

@@ -35,8 +35,9 @@ End-to-end flow for turning a source URL (x.com / YouTube / local file) into a l
    - **`credits`** — ≥1 entry. `role` is `'In-house'` (company made it), `'Agency'`, or `'Creator'`. Include `name`, `handle`, `url`, `bio`, `contactUrl`, `imageUrl`, `twitterHandle` — see nearby entries for shape.
    - **`featured`** — leave `false` unless it should hit the homepage hero. **`publishedDate`** — keep ingest-derived (source upload date). **`duration`** / **`aspectRatio`** — already correct from ffprobe; don't touch.
 4. **Chapters** — every video gets them. `npm run chapterize -- <id> --no-frames` pulls frames+audio from the Mux `.m3u8`, builds timestamped 4fps montage sheets, and transcribes via Whisper into `uploads/chapterize/<id>/` (needs `ffmpeg` + `whisper` on PATH; video must be published first). Read every `montage_*.jpg` in order plus `transcript.txt`, then write a `Chapter[]` into `src/data/chapters.ts` keyed by video `id`. Each chapter has a **topical** `title` (2–4 words, what happens in THIS video — never "Introduction"/"Solution"/"Outro"), a `beat` (`hook|problem|solution|in-action|proof|cta`), and an integer `startTime` (first is 0, strictly increasing, none ≥ `duration`). Count scales with runtime (~1 per 12–15s, min 3, max 6); no chapter under ~6s except the final CTA. `rm -rf uploads/chapterize/<id>` after. Bulk backfill/re-do: the script takes `all`/`missing`/id-list, segmented via a subagent-per-video workflow.
-5. **Verify** — `npm run build` runs `generateStaticParams` for `/[company]/[slug]` plus the slug-uniqueness guard, so a clean build confirms the route renders. Video is live at `/{companySlug}/{slug}`.
-6. **Commit** — the source file moves to `uploads/processed/` (gitignored); the committed change is `src/data/videos.ts` + `src/data/chapters.ts`. Commit as `Add {Company} {Title} video` and push to `main`.
+5. **Hook** — `npm run hooks -- missing` cuts a 4fps contact sheet of the first 10s into `uploads/hooks/<id>/`. Read `sheet_000.jpg` + `opening.txt` and write `hook.json` per `scripts/hooks-brief.md` (hookType, shownAt, namedAt, opening, line), then `npm run hooks -- --merge` into `src/data/hooks.json`. Unlabelled videos stay off `/hooks`.
+6. **Verify** — `npm run build` runs `generateStaticParams` for `/[company]/[slug]` plus the slug-uniqueness guard, so a clean build confirms the route renders. Video is live at `/{companySlug}/{slug}`.
+7. **Commit** — the source file moves to `uploads/processed/` (gitignored); the committed change is `src/data/videos.ts` + `src/data/chapters.ts` + `src/data/hooks.json`. Commit as `Add {Company} {Title} video` and push to `main`.
 
 ## Architecture
 
@@ -47,6 +48,7 @@ End-to-end flow for turning a source URL (x.com / YouTube / local file) into a l
 - `/api/subscribe` — POST endpoint for newsletter signup (Zod validation); goes to the own email platform (`src/lib/email-platform.ts`)
 - `/api/unsubscribe` — GET endpoint for list management
 - `/components` — design system showcase page
+- `/hooks` — hook library: every video's first 5s on one shared clock (`HookClock`, Mux instant clips via `?asset_end_time=5`), with the product-reveal time from `src/data/hooks.json`
 
 ### Key Architectural Patterns
 

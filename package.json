@@ -13,7 +13,8 @@
     "chapterize": "node scripts/chapterize.mjs",
     "enrich": "node scripts/enrich.mjs",
     "enrich:merge": "node scripts/enrich-merge.mjs",
-    "brand": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-brand-assets.mjs"
+    "brand": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-brand-assets.mjs",
+    "hooks": "node scripts/hooks.mjs"
   },
   "dependencies": {
     "@react-email/components": "^1.0.4",

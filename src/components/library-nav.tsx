@@ -4,6 +4,7 @@ export function LibraryNav() {
   const groups = Array.from(new Set(collections.map(c => c.group)))
   return (
     <nav className="mb-10 flex flex-wrap items-baseline gap-x-6 gap-y-3 text-sm" aria-label="Video library">
+      <a href="/hooks" className="hover:underline">Hook library</a>
       <a href="/examples" className="hover:underline">Demo timing</a>
       <a href="/guides" className="hover:underline">Launch video guides</a>
       <details className="group w-full border-y border-white/10 py-4">

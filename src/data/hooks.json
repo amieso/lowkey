@@ -1,0 +1,863 @@
+{
+  "1": {
+    "hookType": "bold-claim",
+    "shownAt": null,
+    "namedAt": 6,
+    "opening": "Founder on a couch announces a $200M raise at a $1.8B valuation as the numbers animate in.",
+    "line": "We have raised $200M at a $1.8B valuation to enable everyone…"
+  },
+  "2": {
+    "hookType": "story",
+    "shownAt": null,
+    "namedAt": 2,
+    "opening": "A silhouetted man stands by window blinds in a dark office as a voice thanks Leon.",
+    "line": "Hey Leon, I appreciate you in the walkthrough."
+  },
+  "3": {
+    "hookType": "title-card",
+    "shownAt": 6.5,
+    "namedAt": 0.25,
+    "opening": "A dock of app icons narrows to the Atlas icon, then \"Meet ChatGPT Atlas\" types out.",
+    "line": "Meet ChatGPT Atlas"
+  },
+  "4": {
+    "hookType": "story",
+    "shownAt": 4.75,
+    "namedAt": 1.75,
+    "opening": "A wide shot of a candle-lit restaurant date, with the Cluely wordmark over it and applause.",
+    "line": "Thank you."
+  },
+  "5": {
+    "hookType": "story",
+    "shownAt": null,
+    "namedAt": null,
+    "opening": "A woman sets a garden table and a cook chops onions as a voice recalls a family feast.",
+    "line": "Every year, my father hosts a family of fresco-feast cooked by the…"
+  },
+  "6": {
+    "hookType": "montage",
+    "shownAt": null,
+    "namedAt": null,
+    "opening": "Fast cuts of Zenly globes, press clippings and a flip clock as a voice asks \"Remember Zenly?\"",
+    "line": "Remember Zenly?"
+  },
+  "7": {
+    "hookType": "bold-claim",
+    "shownAt": 0.75,
+    "namedAt": 2.75,
+    "opening": "Serif type says \"Generate anything. Always on-brand.\" over generated posters, then \"Meet Bloom\" appears.",
+    "line": "Generate anything. Always on-brand."
+  },
+  "8": {
+    "hookType": "title-card",
+    "shownAt": null,
+    "namedAt": 1.75,
+    "opening": "Glowing orbs merge on black as \"Introducing ElevenLabs Scribe\" and a transcription claim type in.",
+    "line": "Introducing ElevenLabs Scribe"
+  },
+  "9": {
+    "hookType": "story",
+    "shownAt": null,
+    "namedAt": 5.5,
+    "opening": "A dark 1980s bedroom with a rotary phone and an unmade bed slowly fades up, with no speech.",
+    "line": null
+  },
+  "10": {
+    "hookType": "bold-claim",
+    "shownAt": null,
+    "namedAt": 0,
+    "opening": "A young founder in an elevator announces a $3M raise from YC and 468 Capital in bold type.",
+    "line": "We just raised $3 million from YC and 468 Capital."
+  },
+  "11": {
+    "hookType": "bold-claim",
+    "shownAt": null,
+    "namedAt": 0,
+    "opening": "A Founders, Inc. card and text bubbles cut to a founder at his desk calling funds a lie.",
+    "line": "Most funds and accelerators are built around a lie."
+  },
+  "12": {
+    "hookType": "bold-claim",
+    "shownAt": 6,
+    "namedAt": 0,
+    "opening": "The founder joins a video call on a laptop and asks if this calendar frees up your time.",
+    "line": "Is this the first calendar that actually frees up your time?"
+  },
+  "13": {
+    "hookType": "montage",
+    "shownAt": null,
+    "namedAt": null,
+    "opening": "Sub-second cuts of skylines, trading floors and sales-film clips under famous sales-speech audio.",
+    "line": "We don't start dialing at 9 30 because our clients are already…"
+  },
+  "14": {
+    "hookType": "bold-claim",
+    "shownAt": null,
+    "namedAt": null,
+    "opening": "Text on dark slate says \"We need to talk\" as chips for colleagues, manager and mom float in.",
+    "line": "We need to talk."
+  },
+  "15": {
+    "hookType": "bold-claim",
+    "shownAt": 2.25,
+    "namedAt": 0,
+    "opening": "Founder in a loft introduces Tempo as its logo animates in, then ad creatives fill a laptop.",
+    "line": "Introducing Tempo, the world's first AI head of growth that scales brands…"
+  },
+  "16": {
+    "hookType": "story",
+    "shownAt": null,
+    "namedAt": null,
+    "opening": "A vintage CRT renders green wireframe car specs as a voice describes the early web.",
+    "line": "This was the web. Dense pages. Small text. Specs rendered in paragraphs."
+  },
+  "17": {
+    "hookType": "tease",
+    "shownAt": null,
+    "namedAt": null,
+    "opening": "A woman's face hides behind a loading spinner in a green bathroom mirror as a voice speaks softly.",
+    "line": "There's a moment when the world sharpens for a second and you're…"
+  },
+  "18": {
+    "hookType": "product-first",
+    "shownAt": 0,
+    "namedAt": 0,
+    "opening": "The camera glides over a dark, tilted Linear sidebar as the Reviews item highlights, to music only.",
+    "line": "Reviews"
+  },
+  "19": {
+    "hookType": "title-card",
+    "shownAt": null,
+    "namedAt": 1,
+    "opening": "A man lies in a flowering meadow under the serif Cofounder wordmark and says \"Hello, Andrew.\"",
+    "line": "Hello, Andrew."
+  },
+  "20": {
+    "hookType": "title-card",
+    "shownAt": 0,
+    "namedAt": 0,
+    "opening": "Generated images scatter off a white canvas, then \"This is Krea 2, an image model\" types in.",
+    "line": "This is Krea 2, an image model made for aesthetics."
+  },
+  "21": {
+    "hookType": "title-card",
+    "shownAt": 4.75,
+    "namedAt": 0,
+    "opening": "The Poke app icon and name sit on white, then shrink into an iPhone Messages inbox.",
+    "line": "Poke"
+  },
+  "22": {
+    "hookType": "product-first",
+    "shownAt": 1,
+    "namedAt": 1.25,
+    "opening": "A neon-blue line draws the Framer editor toolbar out of darkness, then the branches panel, to music.",
+    "line": null
+  },
+  "23": {
+    "hookType": "montage",
+    "shownAt": null,
+    "namedAt": 3.25,
+    "opening": "Strobing machine diagrams and glitching type resolve into \"Build your software factory\", to music only.",
+    "line": "BUILD YOUR SOFTWARE FACTORY"
+  },
+  "24": {
+    "hookType": "bold-claim",
+    "shownAt": 2.25,
+    "namedAt": 3.25,
+    "opening": "Serif text says \"Now available as a research preview\", then a cursor finds a Chat and Cowork toggle.",
+    "line": "Now available as a research preview"
+  },
+  "25": {
+    "hookType": "montage",
+    "shownAt": null,
+    "namedAt": null,
+    "opening": "Archival black-and-white cuts of coins, tech leaders and dollar bills as bold type spells out money.",
+    "line": "Money makes the world go round, but the banks that move it…"
+  },
+  "26": {
+    "hookType": "title-card",
+    "shownAt": null,
+    "namedAt": 0,
+    "opening": "The born wordmark sits over a dim restaurant, then wine pours as a date asks about AI Friends.",
+    "line": "When we texted you mentioned AI Friends, what does that actually mean?"
+  },
+  "27": {
+    "hookType": "story",
+    "shownAt": null,
+    "namedAt": null,
+    "opening": "A grandmother and child walk a sunlit street into a fabric shop as a voice recalls Koreatown.",
+    "line": "The fabric shops in Koreatown are gone now, but I remember…"
+  },
+  "28": {
+    "hookType": "story",
+    "shownAt": null,
+    "namedAt": null,
+    "opening": "A family toasts at a candlelit dinner while a young man works on his laptop at the table.",
+    "line": null
+  },
+  "29": {
+    "hookType": "story",
+    "shownAt": 6.75,
+    "namedAt": 6,
+    "opening": "A smiling teen in a beanie sits in a dim video store, then laughs with a friend.",
+    "line": null
+  },
+  "30": {
+    "hookType": "story",
+    "shownAt": 5.75,
+    "namedAt": 5.75,
+    "opening": "A couple watches fireworks by the Eiffel Tower as a man says he'll never find someone like her.",
+    "line": "I'm never going to find someone like you again."
+  },
+  "31": {
+    "hookType": "tease",
+    "shownAt": 9.5,
+    "namedAt": null,
+    "opening": "A purple cursor waits on black, then traces glowing node lines across a dark gray space.",
+    "line": null
+  },
+  "32": {
+    "hookType": "tease",
+    "shownAt": null,
+    "namedAt": 4.75,
+    "opening": "A black screen slowly brightens to reveal a Ferrari badge in raking light.",
+    "line": null
+  },
+  "33": {
+    "hookType": "bold-claim",
+    "shownAt": 9,
+    "namedAt": 7.25,
+    "opening": "Night shots of Toronto streets lead to text: we spent $5000 on Canada's top billboard.",
+    "line": "Toronto, Ontario"
+  },
+  "34": {
+    "hookType": "product-first",
+    "shownAt": 0.25,
+    "namedAt": null,
+    "opening": "Dark macro renders of slim glasses catch the light as a voice talks about creativity and memories.",
+    "line": "Creativity is about connecting your memories in a new way."
+  },
+  "35": {
+    "hookType": "title-card",
+    "shownAt": 4.75,
+    "namedAt": 1,
+    "opening": "Dots assemble into a glowing flower logo on black, then a phone screen rises with app tiles.",
+    "line": null
+  },
+  "36": {
+    "hookType": "bold-claim",
+    "shownAt": null,
+    "namedAt": 7,
+    "opening": "Pink bubbles read Today, then animated type says less than 1% of the world knows how to code.",
+    "line": "Today, less than 1% of the world knows how to code"
+  },
+  "37": {
+    "hookType": "story",
+    "shownAt": null,
+    "namedAt": null,
+    "opening": "A shirtless man counts out loud on a Bali beach, then holds up a phone and stumbles.",
+    "line": "26, 27, 28, 29."
+  },
+  "38": {
+    "hookType": "product-first",
+    "shownAt": 0,
+    "namedAt": null,
+    "opening": "A hand holds a phone with a game prompt and taps a stepper to spawn more orcs.",
+    "line": "make [orc] bigger and spawn 4 of them each round…"
+  },
+  "39": {
+    "hookType": "tease",
+    "shownAt": 4,
+    "namedAt": null,
+    "opening": "The camera swoops from a 3D miniature Miami into a waterfront villa that lands inside a phone listing.",
+    "line": "Bayfront villa with pool and hot tub"
+  },
+  "40": {
+    "hookType": "montage",
+    "shownAt": null,
+    "namedAt": null,
+    "opening": "Vintage butterfly plates, old maps, and botanical prints cut by quickly with no voice or text.",
+    "line": null
+  },
+  "41": {
+    "hookType": "bold-claim",
+    "shownAt": null,
+    "namedAt": null,
+    "opening": "A man in silhouette faces a glowing sky screen as a voice says your calendar is your philosophy.",
+    "line": "Your calendar is your personal philosophy, a picture of you and everything…"
+  },
+  "42": {
+    "hookType": "problem",
+    "shownAt": null,
+    "namedAt": 9.75,
+    "opening": "A sunlit airplane cabin pulls back to a jet in flight as a voice calls business travel glamorous.",
+    "line": "From the outside, business travel looks glamorous but it doesn't always feel…"
+  },
+  "43": {
+    "hookType": "product-first",
+    "shownAt": 0.25,
+    "namedAt": null,
+    "opening": "A macOS app window asks what to build, and a prompt types out over glossy black silk.",
+    "line": "What would you like to build?"
+  },
+  "44": {
+    "hookType": "story",
+    "shownAt": null,
+    "namedAt": null,
+    "opening": "A woman opens her laptop under the title Mornings with Chrome, then starts to scream.",
+    "line": "Mornings with Chrome."
+  },
+  "45": {
+    "hookType": "montage",
+    "shownAt": null,
+    "namedAt": 0,
+    "opening": "A Notion card flashes, then archival moon landing footage plays with the Eagle has landed audio.",
+    "line": "Tranquility Base here. The Eagle has landed."
+  },
+  "46": {
+    "hookType": "problem",
+    "shownAt": null,
+    "namedAt": null,
+    "opening": "Fast cuts of code editors, terminals, and error logs play as a voice says AI writes most code.",
+    "line": "The AI model will be writing 90% of the lines of code."
+  },
+  "47": {
+    "hookType": "title-card",
+    "shownAt": 4.5,
+    "namedAt": 0,
+    "opening": "Introducing and Voice Agent Builder type in on a white screen as a voice announces the product.",
+    "line": "Introducing Voice Agent Builder."
+  },
+  "48": {
+    "hookType": "bold-claim",
+    "shownAt": 4.5,
+    "namedAt": 0.25,
+    "opening": "A jetpack figure streaks across a pastel sky as text calls Dayflow the first automatic work journal.",
+    "line": "Dayflow is the first automatic work journal."
+  },
+  "49": {
+    "hookType": "product-first",
+    "shownAt": 0,
+    "namedAt": null,
+    "opening": "A cream robotic hand picks up a wine glass and turns it against an olive-green backdrop.",
+    "line": null
+  },
+  "50": {
+    "hookType": "title-card",
+    "shownAt": 9.25,
+    "namedAt": 0,
+    "opening": "The OpenAI logo sits on white, then Introducing types out as a voice asks for a deck.",
+    "line": "Help me build a go-to-market deck for a new product line…"
+  },
+  "51": {
+    "hookType": "tease",
+    "shownAt": 4.25,
+    "namedAt": 7.25,
+    "opening": "An abstract green flower blooms and morphs into plant-shop cards, set to music.",
+    "line": null
+  },
+  "52": {
+    "hookType": "product-first",
+    "shownAt": 0.75,
+    "namedAt": null,
+    "opening": "An Attio home screen fades in and someone types a question into the ask bar.",
+    "line": "Good morning."
+  },
+  "53": {
+    "hookType": "story",
+    "shownAt": 6.25,
+    "namedAt": null,
+    "opening": "An elderly woman knits in a pastel living room and asks for advice about needle size.",
+    "line": "I'm making a sweater for my grandson, but I don't want…"
+  },
+  "54": {
+    "hookType": "title-card",
+    "shownAt": 7.75,
+    "namedAt": 0,
+    "opening": "Abstract orange patterns resolve into the Warp logo as a voiceover introduces the platform.",
+    "line": "This is Warp, the first AI-powered employee management platform…"
+  },
+  "55": {
+    "hookType": "tease",
+    "shownAt": 4.5,
+    "namedAt": 4.5,
+    "opening": "A hand sketches a horseman on a paper-strewn desk, then a prompt box slides in.",
+    "line": "Create new character from my draft as the hero prototype…"
+  },
+  "56": {
+    "hookType": "story",
+    "shownAt": null,
+    "namedAt": null,
+    "opening": "A woman talks to a handheld camera while her boyfriend sits on the bed with his phone.",
+    "line": "Big day."
+  },
+  "57": {
+    "hookType": "title-card",
+    "shownAt": null,
+    "namedAt": 1,
+    "opening": "Text on an easel canvas in a painted villa reads Introducing Replit Design, then ink dissolves it.",
+    "line": "Introducing Replit Design"
+  },
+  "58": {
+    "hookType": "problem",
+    "shownAt": null,
+    "namedAt": null,
+    "opening": "Archival Steve Jobs footage says starting a company is hard, then text cards answer it.",
+    "line": "I'd forgotten how much work it actually is to start a company."
+  },
+  "59": {
+    "hookType": "title-card",
+    "shownAt": 3.75,
+    "namedAt": 0.5,
+    "opening": "The Coca-Cola logo appears, then serif words on red build a claim before a can close-up.",
+    "line": "The world's most recognized brand"
+  },
+  "60": {
+    "hookType": "story",
+    "shownAt": null,
+    "namedAt": 3,
+    "opening": "The cofounder stands on a purple studio set and recalls his first time with ChatGPT.",
+    "line": "When I tried ChatGPT for the first time, like everyone else…"
+  },
+  "61": {
+    "hookType": "bold-claim",
+    "shownAt": null,
+    "namedAt": null,
+    "opening": "A secretary in a 1970s office says it is time to bring back the secretary.",
+    "line": "It's time to bring back the secretary."
+  },
+  "62": {
+    "hookType": "bold-claim",
+    "shownAt": null,
+    "namedAt": 6.25,
+    "opening": "People work at desks and couches as a caption counts up the new teammates they hired.",
+    "line": "Can you send NDAs to all of our campus leads?"
+  },
+  "63": {
+    "hookType": "story",
+    "shownAt": null,
+    "namedAt": null,
+    "opening": "A young man enters a wood-paneled office and a wealth manager asks him to sit down.",
+    "line": "Hey, Josh. Thanks for seeing me today. Take a seat."
+  },
+  "64": {
+    "hookType": "bold-claim",
+    "shownAt": null,
+    "namedAt": 0.25,
+    "opening": "Skeptic tweets call Lovable a toy, then big type says it's for prototyping.",
+    "line": "Hot take: Lovable is just a toy"
+  },
+  "65": {
+    "hookType": "title-card",
+    "shownAt": null,
+    "namedAt": 2.5,
+    "opening": "A blueprint grid builds the Cloudflare cloud mark on orange, then a claim types in.",
+    "line": "Everything we learned from powering 20% of the Internet."
+  },
+  "66": {
+    "hookType": "title-card",
+    "shownAt": null,
+    "namedAt": 0,
+    "opening": "The Instagram glyph sits on black, then camcorder clips carry the text built for creativity.",
+    "line": "Instagram is built for creativity"
+  },
+  "67": {
+    "hookType": "story",
+    "shownAt": null,
+    "namedAt": null,
+    "opening": "A couple sits in a dim restaurant booth and the woman laughs at the dinner talk.",
+    "line": "Yeah, isn't that crazy?"
+  },
+  "68": {
+    "hookType": "product-first",
+    "shownAt": 0,
+    "namedAt": 1.5,
+    "opening": "A ChatGPT prompt window on a starfield desktop invokes Computer History and types a standup request.",
+    "line": "What should we work on?"
+  },
+  "69": {
+    "hookType": "product-first",
+    "shownAt": 1.75,
+    "namedAt": 5.5,
+    "opening": "Keys press a screenshot shortcut and the Shotbase capture bar appears as a voiceover explains it.",
+    "line": "You screenshot, you record your screen, or you just paste in…"
+  },
+  "70": {
+    "hookType": "product-first",
+    "shownAt": 0.75,
+    "namedAt": 0,
+    "opening": "A hand sets a Mac mini on a grey backdrop and drops an M6 chip into it.",
+    "line": "Say hello to the new Mac Mini and its all-new M6…"
+  },
+  "71": {
+    "hookType": "bold-claim",
+    "shownAt": null,
+    "namedAt": 0.5,
+    "opening": "The Monaco mark glows on black, then the founder introduces himself in a dark studio.",
+    "line": "I'm Sam Blond. Welcome to the future of sales."
+  },
+  "72": {
+    "hookType": "product-first",
+    "shownAt": 0,
+    "namedAt": 0,
+    "opening": "A schoolboy holds up the Pocket recorder in class and a hand presses its one button.",
+    "line": "This is Pocket. It's small, has one button."
+  },
+  "73": {
+    "hookType": "story",
+    "shownAt": null,
+    "namedAt": null,
+    "opening": "Archival footage shows a man in a chair facing a dark wall screen as 1979 appears.",
+    "line": "Create a yellow circle there."
+  },
+  "74": {
+    "hookType": "tease",
+    "shownAt": null,
+    "namedAt": null,
+    "opening": "A bird on a branch gives way to vintage bird and botanical illustrations seen through a lens.",
+    "line": null
+  },
+  "75": {
+    "hookType": "bold-claim",
+    "shownAt": 2.5,
+    "namedAt": null,
+    "opening": "Aerial Golden Gate footage carries the text Model the world, then a camera path draws over a pier.",
+    "line": "Model the world."
+  },
+  "76": {
+    "hookType": "title-card",
+    "shownAt": 1.5,
+    "namedAt": 0.5,
+    "opening": "A LINEAR wordmark forms on white, then a ChatGPT phone types a Kyoto trip request into chat bubbles.",
+    "line": "LINEAR"
+  },
+  "77": {
+    "hookType": "story",
+    "shownAt": null,
+    "namedAt": null,
+    "opening": "A bearded executive paces an office on the phone, boasting about becoming the first trillionaire.",
+    "line": "Because I wanted to be the first f*cking trillionaire."
+  },
+  "78": {
+    "hookType": "montage",
+    "shownAt": null,
+    "namedAt": null,
+    "opening": "Kinetic words spell out an appointment call among salon props, then a desk phone shows an incoming call.",
+    "line": "Someone's calling to make an appointment."
+  },
+  "79": {
+    "hookType": "tease",
+    "shownAt": null,
+    "namedAt": null,
+    "opening": "A lone climber walks an ocean horizon, then hikers crest a dune and Earth's limb glows from orbit.",
+    "line": null
+  },
+  "80": {
+    "hookType": "product-first",
+    "shownAt": 0,
+    "namedAt": 3.25,
+    "opening": "A red terminal types an autoresearch prompt and the agent starts reading and editing RoutingCat files.",
+    "line": "Start autoresearch for my conversion rate."
+  },
+  "81": {
+    "hookType": "problem",
+    "shownAt": 6.5,
+    "namedAt": null,
+    "opening": "Two founders sit in armchairs and say typing was too slow and talking aloud is not always possible.",
+    "line": "Typing was too slow, so we started talking to our computers."
+  },
+  "82": {
+    "hookType": "story",
+    "shownAt": 1.75,
+    "namedAt": null,
+    "opening": "A girl runs into a forest and holds up a green device where a cartoon guide appears.",
+    "line": "This quest is called Woodland Wonders. Let's explore."
+  },
+  "83": {
+    "hookType": "bold-claim",
+    "shownAt": null,
+    "namedAt": null,
+    "opening": "After a glitch, a founder in a hoodie says he will explain how the whole industry works.",
+    "line": "I'm going to tell you how the whole industry works."
+  },
+  "84": {
+    "hookType": "tease",
+    "shownAt": null,
+    "namedAt": null,
+    "opening": "A camera glides over a fuzzy blue sphere in black space as \"Always-on intelligence\" fades in.",
+    "line": "Always-on intelligence"
+  },
+  "86": {
+    "hookType": "problem",
+    "shownAt": null,
+    "namedAt": null,
+    "opening": "Keyboard close-ups and app screenshots cut fast as a voice says no system captures company knowledge.",
+    "line": "Every company runs on knowledge no system fully captures."
+  },
+  "87": {
+    "hookType": "problem",
+    "shownAt": 6,
+    "namedAt": null,
+    "opening": "A designer talks to camera at his desk inside a glassy prototype window with named cursors.",
+    "line": "Design teams are turning ideas into coded prototypes faster than ever,…"
+  },
+  "88": {
+    "hookType": "bold-claim",
+    "shownAt": 9.25,
+    "namedAt": 0,
+    "opening": "A beige CRT on a lamplit desk clears and types \"We rebuilt After Effects and Premiere for agents.\"",
+    "line": "We rebuilt After Effects and Premiere for agents."
+  },
+  "89": {
+    "hookType": "bold-claim",
+    "shownAt": 7.75,
+    "namedAt": 4,
+    "opening": "Colored agent orbs float and scatter as a voice promises agent management where you already work.",
+    "line": "Manage your voice and chat agents where you already work."
+  },
+  "90": {
+    "hookType": "product-first",
+    "shownAt": 0,
+    "namedAt": null,
+    "opening": "A screen capture of the ThreeUI editor swaps a blossom landing page from a dark to pink theme.",
+    "line": "Step into the living world"
+  },
+  "91": {
+    "hookType": "problem",
+    "shownAt": null,
+    "namedAt": 2.75,
+    "opening": "A drawn finger taps a keyboard and a TOWN screen; a voice says there's never enough time.",
+    "line": "There's too much to do and never enough time."
+  },
+  "92": {
+    "hookType": "product-first",
+    "shownAt": 0,
+    "namedAt": 0.75,
+    "opening": "A white car render spins, a Polestar wordmark flashes, then car shots play inside a designer's silhouette.",
+    "line": "We are designing highly attractive, sporty cars."
+  },
+  "93": {
+    "hookType": "title-card",
+    "shownAt": 7,
+    "namedAt": 0,
+    "opening": "\"Local Business API\" sits over a spinning night globe, then an \"Introducing treg <> Jev\" card types in.",
+    "line": "Introducing treg <> Jev"
+  },
+  "94": {
+    "hookType": "problem",
+    "shownAt": null,
+    "namedAt": null,
+    "opening": "Fast cuts of stone wheels, vaults and coins carry word-by-word text about the quantum threat.",
+    "line": "What worries me about the quantum threat is how little warning we…"
+  },
+  "95": {
+    "hookType": "tease",
+    "shownAt": 9.5,
+    "namedAt": null,
+    "opening": "An extreme macro of a blinking red cursor and a green prompt glows on screen pixels, in silence.",
+    "line": null
+  },
+  "96": {
+    "hookType": "tease",
+    "shownAt": null,
+    "namedAt": null,
+    "opening": "A man watches sailing footage on a monitor, then a sail fills the frame under white captions.",
+    "line": "you have only seen your own reality"
+  },
+  "97": {
+    "hookType": "tease",
+    "shownAt": null,
+    "namedAt": null,
+    "opening": "Chalk-white lines draw a globe on black as a narrator says, \"Let's try to build a future.\"",
+    "line": "Right. Let's try to build a future. Where to begin?"
+  },
+  "98": {
+    "hookType": "bold-claim",
+    "shownAt": null,
+    "namedAt": null,
+    "opening": "An astronaut sits above Earth, then a helmeted eye appears as a voice talks about content's future.",
+    "line": "The future of content is not some place we're going to, but…"
+  },
+  "99": {
+    "hookType": "bold-claim",
+    "shownAt": 0.5,
+    "namedAt": null,
+    "opening": "Bars of highlighted statute text build on white above the line \"We found 393 logic faults.\"",
+    "line": "We found 393 logic faults while writing federal law in Lean."
+  },
+  "100": {
+    "hookType": "bold-claim",
+    "shownAt": null,
+    "namedAt": null,
+    "opening": "A camera drifts through a night office to a founder in a cap who says \"hey\" to camera.",
+    "line": "Hey, so, we just hit one million dollars in ARR."
+  },
+  "101": {
+    "hookType": "montage",
+    "shownAt": 7.75,
+    "namedAt": null,
+    "opening": "Close cuts show an artist who sketches and paints a watercolor as a narrator talks about control.",
+    "line": "Having the right tool for the job means having ultimate control…"
+  },
+  "102": {
+    "hookType": "story",
+    "shownAt": null,
+    "namedAt": null,
+    "opening": "A young man on a couch texts an AI agent to book a flight; the airline blocks it.",
+    "line": "For 30 years, the internet had two kinds of users, humans…"
+  },
+  "103": {
+    "hookType": "title-card",
+    "shownAt": null,
+    "namedAt": 0,
+    "opening": "The ALTERA wordmark over clouds fades into fog as a lit ocean liner sails toward an iceberg.",
+    "line": "ALTERA"
+  },
+  "104": {
+    "hookType": "title-card",
+    "shownAt": 7.75,
+    "namedAt": 4,
+    "opening": "Serif text with multiplayer cursors becomes \"Introducing Explore\" inside an orbit of artifact thumbnails.",
+    "line": "Start with a good idea"
+  },
+  "105": {
+    "hookType": "montage",
+    "shownAt": 7,
+    "namedAt": null,
+    "opening": "Fast silent cuts of faces of every age, an eye close-up and stem cells under a microscope.",
+    "line": null
+  },
+  "106": {
+    "hookType": "bold-claim",
+    "shownAt": null,
+    "namedAt": null,
+    "opening": "The Field CTO tells the camera that work is changing, then the shot cuts to an empty stairwell.",
+    "line": "The way that work gets done is changing."
+  },
+  "107": {
+    "hookType": "bold-claim",
+    "shownAt": null,
+    "namedAt": null,
+    "opening": "An old MrBeast webcam clip on a studio monitor bets his life on a million subscribers.",
+    "line": "If I don't have a million subscribers when you see this video…"
+  },
+  "108": {
+    "hookType": "title-card",
+    "shownAt": 9.5,
+    "namedAt": 0,
+    "opening": "An \"Ideogram 4.6 Dev\" title card opens on the founder, who introduces himself and the model.",
+    "line": "I'm Mohammad, founder and CEO of Ideogram."
+  },
+  "109": {
+    "hookType": "product-first",
+    "shownAt": 2,
+    "namedAt": null,
+    "opening": "A floating iPhone lock screen at 07:30 shows agent live activities as the camera pushes in.",
+    "line": "OpenClaw · Hermes"
+  },
+  "110": {
+    "hookType": "story",
+    "shownAt": null,
+    "namedAt": 8,
+    "opening": "A house at dawn, a man in silhouette and brewing coffee, then notifications swarm the kitchen.",
+    "line": "I used to wake up to hundreds of notifications and this…"
+  },
+  "111": {
+    "hookType": "product-first",
+    "shownAt": 0,
+    "namedAt": 5.5,
+    "opening": "Floating app windows over a blue mountain wallpaper settle into a browser gallery of apps.",
+    "line": null
+  },
+  "112": {
+    "hookType": "tease",
+    "shownAt": null,
+    "namedAt": null,
+    "opening": "A woman in a camel coat walks past steel doors in a white void; one opens.",
+    "line": null
+  },
+  "113": {
+    "hookType": "tease",
+    "shownAt": null,
+    "namedAt": 2.75,
+    "opening": "The camera drifts through stars to Earth at night as \"Introducing GPT-6.3 Astra\" fades in.",
+    "line": "Today, we're launching GPT-6.3 Astra, built for your hardest projects…"
+  },
+  "114": {
+    "hookType": "problem",
+    "shownAt": null,
+    "namedAt": 4.75,
+    "opening": "Black text on white says AI agents do not know good design, then \"Until now.\"",
+    "line": "Your AI agent doesn't know what good design looks like."
+  },
+  "115": {
+    "hookType": "story",
+    "shownAt": null,
+    "namedAt": null,
+    "opening": "An anime-style robot arm on a New York rooftop farm picks tomatoes into a crate.",
+    "line": null
+  },
+  "116": {
+    "hookType": "montage",
+    "shownAt": 7.75,
+    "namedAt": 5.75,
+    "opening": "Agate, Earth, jungle and a rocket launch each carry a coding agent's name, then a white grid.",
+    "line": "Claude Code"
+  },
+  "117": {
+    "hookType": "bold-claim",
+    "shownAt": 7.25,
+    "namedAt": 5.25,
+    "opening": "Kinetic text and black-and-white Warren Buffett archive footage state the first rule of investing.",
+    "line": "The first rule of an investment is don't lose."
+  },
+  "118": {
+    "hookType": "story",
+    "shownAt": 4.75,
+    "namedAt": null,
+    "opening": "A man walks down loft stairs with a laptop, opens it and talks as a listening indicator appears.",
+    "line": "Okay, we're back at it."
+  },
+  "119": {
+    "hookType": "product-first",
+    "shownAt": 0,
+    "namedAt": 6.25,
+    "opening": "A Granola meeting note shatters into collage tiles and JSON, then a serif headline types out.",
+    "line": "Introducing Meeting notes, written for agents"
+  },
+  "120": {
+    "hookType": "montage",
+    "shownAt": 2.25,
+    "namedAt": null,
+    "opening": "Fast cuts of launch-video shots scrub along a chaptered player bar under a voiceover about views.",
+    "line": "A great launch video gets you 1 million views, adds more…"
+  },
+  "121": {
+    "hookType": "product-first",
+    "shownAt": 0,
+    "namedAt": null,
+    "opening": "A prompt bar types \"Build a synthesizer app\" as synth photo cards drift around a building indicator.",
+    "line": "Build a synthesizer app"
+  },
+  "122": {
+    "hookType": "story",
+    "shownAt": null,
+    "namedAt": null,
+    "opening": "A president look-alike at a podium between flags opens a formal address with captions.",
+    "line": "Good evening, my fellow Americans."
+  },
+  "123": {
+    "hookType": "title-card",
+    "shownAt": null,
+    "namedAt": 2.5,
+    "opening": "Text cards with blue dots read \"Introducing Remote Cloud MCP for Paper\", then a Slack thread appears.",
+    "line": "Introducing Remote Cloud MCP for Paper"
+  },
+  "124": {
+    "hookType": "bold-claim",
+    "shownAt": null,
+    "namedAt": 0.75,
+    "opening": "The Arcade CEO in a red blazer tells the camera that chatbots now make good videos.",
+    "line": "Claude and Chatubity are getting scary good at video with each update."
+  }
+}
