@@ -859,5 +859,12 @@
     "namedAt": 0.75,
     "opening": "The Arcade CEO in a red blazer tells the camera that chatbots now make good videos.",
     "line": "Claude and Chatubity are getting scary good at video with each update."
+  },
+  "125": {
+    "hookType": "title-card",
+    "shownAt": 0.75,
+    "namedAt": 0.25,
+    "opening": "The title types itself onto a cream canvas as garden-app components fill in around it.",
+    "line": "Paper components run real code"
   }
 }
