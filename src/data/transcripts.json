@@ -9311,5 +9311,205 @@
   "123": {
     "language": null,
     "segments": []
+  },
+  "124": {
+    "language": "en",
+    "segments": [
+      {
+        "start": 0,
+        "end": 4,
+        "text": "Claude and Chatubity are getting scary good at video with each update."
+      },
+      {
+        "start": 4,
+        "end": 6.4,
+        "text": "So why do 40,000 teams use Arcade?"
+      },
+      {
+        "start": 6.4,
+        "end": 7.6,
+        "text": "Let me show you why."
+      },
+      {
+        "start": 7.6,
+        "end": 8.6,
+        "text": "This is Peter."
+      },
+      {
+        "start": 8.6,
+        "end": 11,
+        "text": "He runs marketing at a software company."
+      },
+      {
+        "start": 11,
+        "end": 14.9,
+        "text": "They ship a feature every week and every week he needs a launch video."
+      },
+      {
+        "start": 14.9,
+        "end": 16.5,
+        "text": "This week, dark mode."
+      },
+      {
+        "start": 16.5,
+        "end": 18.9,
+        "text": "This is what happens when you try to use Claude for it."
+      },
+      {
+        "start": 23,
+        "end": 24.2,
+        "text": "Here's a problem."
+      },
+      {
+        "start": 24.2,
+        "end": 25.4,
+        "text": "That's not his product."
+      },
+      {
+        "start": 26.1,
+        "end": 29,
+        "text": "There's no part of recording in the guest mode of his branding."
+      },
+      {
+        "start": 29,
+        "end": 30.2,
+        "text": "Need a bigger headline?"
+      },
+      {
+        "start": 30.2,
+        "end": 32.4,
+        "text": "That's a new prompt in a whole new video."
+      },
+      {
+        "start": 32.4,
+        "end": 34.5,
+        "text": "Arcade fixes all of that and more."
+      },
+      {
+        "start": 34.5,
+        "end": 38.5,
+        "text": "To start, Peter records the new dark mode feature with our Chrome extension."
+      },
+      {
+        "start": 39,
+        "end": 42.6,
+        "text": "41 seconds of clicking, Arcade smooths the cursor,"
+      },
+      {
+        "start": 42.6,
+        "end": 45.7,
+        "text": "highlights the clicks, and zooms where it matters."
+      },
+      {
+        "start": 45.7,
+        "end": 48.2,
+        "text": "After that, he prompts one line."
+      },
+      {
+        "start": 48.2,
+        "end": 51.1,
+        "text": "Make a 30-second launch video for dark mode."
+      },
+      {
+        "start": 51.1,
+        "end": 55.1,
+        "text": "Arcade asks two questions, writes the plan, and gets to work."
+      },
+      {
+        "start": 55.1,
+        "end": 56.5,
+        "text": "And here's the fun part."
+      },
+      {
+        "start": 56.5,
+        "end": 58.5,
+        "text": "Arcade runs on the best models."
+      },
+      {
+        "start": 58.6,
+        "end": 61.8,
+        "text": "So every time the AI gets better, so does your output."
+      },
+      {
+        "start": 61.8,
+        "end": 63.2,
+        "text": "And here's the first cut."
+      },
+      {
+        "start": 63.2,
+        "end": 65.2,
+        "text": "His real product in every scene."
+      },
+      {
+        "start": 65.2,
+        "end": 67.8,
+        "text": "His colors, his logo, voice, captions."
+      },
+      {
+        "start": 68.4,
+        "end": 72.2,
+        "text": "Arcade pulled his brand kit from his website the day he signed up."
+      },
+      {
+        "start": 72.2,
+        "end": 75.1,
+        "text": "He never typed a color, added his logo,"
+      },
+      {
+        "start": 75.1,
+        "end": 78.4,
+        "text": "and before Peter sees it, Arcade checks its own work."
+      },
+      {
+        "start": 78.4,
+        "end": 79.8,
+        "text": "Want a bigger headline?"
+      },
+      {
+        "start": 79.8,
+        "end": 81.3,
+        "text": "Click it, type bigger."
+      },
+      {
+        "start": 81.8,
+        "end": 83.9,
+        "text": "One thing changes, nothing else moves."
+      },
+      {
+        "start": 83.9,
+        "end": 85.8,
+        "text": "And finally, publish."
+      },
+      {
+        "start": 86.6,
+        "end": 91.4,
+        "text": "4K, three formats, nothing ships until Peter says so."
+      },
+      {
+        "start": 91.4,
+        "end": 93.8,
+        "text": "Next Friday, the new dashboard."
+      },
+      {
+        "start": 93.8,
+        "end": 97,
+        "text": "Arcade already knows his brand and his voice."
+      },
+      {
+        "start": 97,
+        "end": 99.1,
+        "text": "The video starts closer to done."
+      },
+      {
+        "start": 99.1,
+        "end": 102.3,
+        "text": "Same models as your chatbot, Arcade just knows your product."
+      },
+      {
+        "start": 102.9,
+        "end": 108.2,
+        "text": "And this video, made with Arcade."
+      }
+    ]
   }
 }

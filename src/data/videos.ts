@@ -2643,6 +2643,28 @@ export const videos: Video[] = [
     featured: false,
     publishedDate: '2026-11-16',
   },
+  {
+    id: '124',
+    slug: '3-0',
+    companySlug: 'arcade',
+    title: 'Arcade 3.0',
+    company: 'Arcade',
+    companyLogoUrl: 'https://img.logo.dev/arcade.software?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark',
+    companyFounded: 2021,
+    description: 'Arcade 3.0 turns the interactive-demo company into an AI video playground for marketing teams — record a feature, type one line, answer two questions, and it cuts an on-brand launch video with voice, captions and music. Co-founders Caroline Clark and Rich Manalang walk a marketer named Peter through a dark-mode launch, contrasting a generic chatbot cut with Arcade\'s brand-kit-aware edit, and close by revealing the film itself was made with Arcade.',
+    videoUrl: 'https://stream.mux.com/B2WwqaOhqQ02c7bpEgbwSpvACqE013bMGUPaXx7aW02Epk.m3u8',
+    thumbnailUrl: 'https://image.mux.com/B2WwqaOhqQ02c7bpEgbwSpvACqE013bMGUPaXx7aW02Epk/thumbnail.webp?time=5',
+    duration: 108,
+    aspectRatio: '16:9',
+    websiteUrl: 'https://www.arcade.software',
+    twitterUrl: 'https://x.com/madewitharcade',
+    sourceUrl: 'https://x.com/carolinedclark/status/2123099914200862828',
+    credits: [
+      { role: 'In-house', name: 'Arcade', handle: 'madewitharcade', url: 'https://www.arcade.software', bio: 'Interactive demo and AI video platform for marketing teams, founded in 2021 by ex-Atlassian Caroline Clark (CEO) and Rich Manalang (CTO).', contactUrl: 'https://x.com/madewitharcade', imageUrl: 'https://img.logo.dev/arcade.software?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark', twitterHandle: 'madewitharcade' }
+    ],
+    featured: false,
+    publishedDate: '2026-11-18',
+  },
   // INGEST_ANCHOR — scripts/ingest.mjs inserts new video drafts above this line. Keep it.
 ]
 

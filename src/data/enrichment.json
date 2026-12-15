@@ -8126,5 +8126,115 @@
       "#ede9e5"
     ],
     "lightDark": "light"
+  },
+  "124": {
+    "launchType": "feature-release",
+    "styleTags": [
+      "talking-head",
+      "live-action",
+      "cinematic",
+      "screen-recording",
+      "product-ui",
+      "kinetic-typography"
+    ],
+    "visualSummary": "A warm, graded founder film: CEO Caroline Clark in a red blazer against green curtains and CTO Rich Manalang at a laptop in a book-lined room trade lines to camera with burned-in captions. Their narration cuts to a Slack thread, a chatbot's off-brand dark-mode render, and clean light-UI walkthroughs of Arcade recording a feature, prompting a launch video, swapping in brand colors and logo, editing a headline and exporting in 4K, before closing on a white card with the Arcade mark.",
+    "onScreenText": [
+      {
+        "time": 1,
+        "text": "Caroline Clark, Co-Founder & CEO Arcade"
+      },
+      {
+        "time": 5,
+        "text": "40,000 Teams and counting"
+      },
+      {
+        "time": 6,
+        "text": "Arcade"
+      },
+      {
+        "time": 8,
+        "text": "This is Peter"
+      },
+      {
+        "time": 19,
+        "text": "Good work doesn't stop at sunset."
+      },
+      {
+        "time": 24,
+        "text": "Switch anytime."
+      },
+      {
+        "time": 26,
+        "text": "Dark mode — Now live for everyone"
+      },
+      {
+        "time": 30,
+        "text": "Make the headline bigger and bolder"
+      },
+      {
+        "time": 33,
+        "text": "Rich Manalang, Co-Founder & CTO Arcade"
+      },
+      {
+        "time": 48,
+        "text": "Hey Alex, What are we building today?"
+      },
+      {
+        "time": 50,
+        "text": "Make a 30 sec launch video for dark mode"
+      },
+      {
+        "time": 54,
+        "text": "Develops a strategic plan"
+      },
+      {
+        "time": 72,
+        "text": "Brand guidelines"
+      },
+      {
+        "time": 74,
+        "text": "Colors · Logo"
+      },
+      {
+        "time": 78,
+        "text": "Introducing Darkmode"
+      },
+      {
+        "time": 82,
+        "text": "Make the text bigger"
+      },
+      {
+        "time": 83,
+        "text": "One thing changes, nothing else moves"
+      },
+      {
+        "time": 87,
+        "text": "Export — 4K"
+      },
+      {
+        "time": 104,
+        "text": "Made with Arcade."
+      }
+    ],
+    "pacing": {
+      "cuts": 17,
+      "cutsPerMinute": 9.4,
+      "avgShotSeconds": 6
+    },
+    "audio": {
+      "hasAudio": true,
+      "hasSpeech": true,
+      "speechShare": 0.93,
+      "language": "en",
+      "hasMusic": true
+    },
+    "palette": [
+      "#2f1716",
+      "#fffffe",
+      "#493f34",
+      "#dddcd7",
+      "#f2fbe7"
+    ],
+    "lightDark": "mixed"
   }
 }

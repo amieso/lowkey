@@ -881,6 +881,14 @@ const videoChapters: Record<string, Chapter[]> = {
     { id: 'c4', title: 'Designers and Agents', startTime: 36, beat: 'solution' },
     { id: 'c5', title: 'Any Agent, Anywhere', startTime: 46, beat: 'cta' },
   ],
+  '124': [ // Arcade — Arcade 3.0 (108s)
+    { id: 'c1', title: 'Why 40,000 Teams', startTime: 0, beat: 'hook' },
+    { id: 'c2', title: "Chatbot's Off-Brand Cut", startTime: 16, beat: 'problem' },
+    { id: 'c3', title: 'Record, Then Prompt', startTime: 32, beat: 'solution' },
+    { id: 'c4', title: 'Brand Kit Built In', startTime: 62, beat: 'in-action' },
+    { id: 'c5', title: 'Edit and Publish', startTime: 78, beat: 'in-action' },
+    { id: 'c6', title: 'Made With Arcade', startTime: 91, beat: 'cta' },
+  ],
 }
 
 export function getChaptersForVideo(videoId: string): Chapter[] {
