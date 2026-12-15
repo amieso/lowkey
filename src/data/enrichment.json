@@ -7895,5 +7895,64 @@
       "#feffff"
     ],
     "lightDark": "light"
+  },
+  "121": {
+    "launchType": "feature-release",
+    "styleTags": [
+      "product-ui",
+      "motion-graphics",
+      "kinetic-typography"
+    ],
+    "visualSummary": "Bright, off-white canvas: a Grok Bot prompt bar types \"Build a synthesizer app\" while photo cards of synth knobs and keys drift around a \"Building…\" indicator, then a clean step-sequencer app slides in with a Publish button. Minimal centered type reads \"Share with teammates / with the world\" before quick collages for an ARR tracker in blue gradients and a green-toned living-room planner, closing on a black Grok Bot mark.",
+    "onScreenText": [
+      {
+        "time": 1,
+        "text": "Build a synthesizer app"
+      },
+      {
+        "time": 7,
+        "text": "Your synthesizer demo app is built. Publish it when you're ready."
+      },
+      {
+        "time": 13,
+        "text": "Share with teammates"
+      },
+      {
+        "time": 14,
+        "text": "Share with the world"
+      },
+      {
+        "time": 16,
+        "text": "Make an app for ARR tracking"
+      },
+      {
+        "time": 17,
+        "text": "Help me furnish my living room"
+      },
+      {
+        "time": 20,
+        "text": "Grok Bot"
+      }
+    ],
+    "pacing": {
+      "cuts": 3,
+      "cutsPerMinute": 7.8,
+      "avgShotSeconds": 5.8
+    },
+    "audio": {
+      "hasAudio": true,
+      "hasSpeech": false,
+      "speechShare": 0,
+      "language": null,
+      "hasMusic": true
+    },
+    "palette": [
+      "#f2f0ef",
+      "#f4f4f4",
+      "#fbfbfb",
+      "#feffff",
+      "#b1a6a1"
+    ],
+    "lightDark": "light"
   }
 }

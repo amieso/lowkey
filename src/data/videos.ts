@@ -2577,6 +2577,28 @@ export const videos: Video[] = [
     featured: false,
     publishedDate: '2026-12-14',
   },
+  {
+    id: '121',
+    slug: 'build-apps',
+    companySlug: 'xai',
+    title: 'Grok Bot Builds Apps',
+    company: 'xAI',
+    companyLogoUrl: 'https://img.logo.dev/x.ai?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark',
+    companyFounded: 2023,
+    description: 'Grok Bot can now build and deploy full apps from a single prompt — hosting, a database and user sign-in come built in. The film types out "Build a synthesizer app," scatters a collage of synth references while it builds, then publishes a working drum sequencer before flashing through an ARR tracker and a room planner.',
+    videoUrl: 'https://stream.mux.com/vhYBi9cjLeFFpKN9Bi01o3z3d2dVPVVsEjLzFQ2O1XWU.m3u8',
+    thumbnailUrl: 'https://image.mux.com/vhYBi9cjLeFFpKN9Bi01o3z3d2dVPVVsEjLzFQ2O1XWU/thumbnail.webp?time=5',
+    duration: 23,
+    aspectRatio: '16:9',
+    websiteUrl: 'https://x.ai/bot',
+    twitterUrl: 'https://x.com/bot',
+    sourceUrl: 'https://x.com/bot/status/2132582066567123369',
+    credits: [
+      { role: 'In-house', name: 'xAI', handle: 'xai', url: 'https://x.ai', bio: 'Elon Musk\'s AI company behind Grok — building AI to understand the universe, from frontier models to agentic AI teammates.', contactUrl: 'https://x.com/xai', imageUrl: 'https://img.logo.dev/x.ai?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark', twitterHandle: 'xai' }
+    ],
+    featured: false,
+    publishedDate: '2026-12-14',
+  },
   // INGEST_ANCHOR — scripts/ingest.mjs inserts new video drafts above this line. Keep it.
 ]
 

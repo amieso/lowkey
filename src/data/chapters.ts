@@ -861,6 +861,11 @@ const videoChapters: Record<string, Chapter[]> = {
     { id: 'c2', title: 'No Mobbin for Launches', startTime: 13, beat: 'problem' },
     { id: 'c3', title: 'Lowkey Wordmark Reveal', startTime: 18, beat: 'cta' },
   ],
+  '121': [ // xAI — Grok Bot Builds Apps (23s)
+    { id: 'c1', title: 'Building a Synthesizer', startTime: 0, beat: 'hook' },
+    { id: 'c2', title: 'Share With the World', startTime: 12, beat: 'in-action' },
+    { id: 'c3', title: 'Grok Bot Sign-off', startTime: 19, beat: 'cta' },
+  ],
 }
 
 export function getChaptersForVideo(videoId: string): Chapter[] {
