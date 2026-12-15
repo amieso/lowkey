@@ -40,11 +40,12 @@ export default function PrivacyPage() {
           <section className="space-y-3">
             <h2 className="text-base font-medium text-foreground">3. Email Service Provider</h2>
             <p>
-              We use Resend as our email service provider to manage newsletter subscriptions and
-              send emails. When you subscribe, your email address is stored with Resend. You can
-              review their privacy policy at{" "}
-              <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-foreground hover:underline">
-                resend.com/legal/privacy-policy
+              We run our own newsletter system. When you subscribe, your email address is stored in
+              our own database, and we send emails through Amazon Simple Email Service (Amazon SES),
+              which receives your address only to deliver them. You can review Amazon&apos;s privacy
+              notice at{" "}
+              <a href="https://aws.amazon.com/privacy/" target="_blank" rel="noopener noreferrer" className="text-foreground hover:underline">
+                aws.amazon.com/privacy
               </a>.
             </p>
           </section>
