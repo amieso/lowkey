@@ -4,7 +4,7 @@ import { memo, useCallback, useEffect, useRef, useState, type CSSProperties, typ
 import { motion } from 'framer-motion'
 import { Chapter, Video } from '@/types/video'
 import { getChaptersForVideo } from '@/data/chapters'
-import { sizedThumbnail, thumbnailTime, platformName } from '@/lib/utils'
+import { videoPath, sizedThumbnail, thumbnailTime, platformName } from '@/lib/utils'
 import placeholders from '@/data/placeholders.json'
 import { lockScroll, unlockScroll } from '@/lib/scroll-lock'
 import { CompanyLink } from '@/components/ui/company-link'
@@ -223,6 +223,10 @@ export const VideoCard = memo(function VideoCard({
     wasMountedRef.current = shouldMountPlayer
     if (shouldMountPlayer) {
       startRef.current = isExpanded || preload ? 0 : previewStart
+      if (isExpanded && typeof window !== 'undefined' && window.location.pathname === videoPath(video)) {
+        const offset = Number(new URLSearchParams(window.location.search).get('t'))
+        if (offset > 0 && offset < video.duration) startRef.current = offset
+      }
       settleRef.current = !isExpanded && (!shouldShowIntro || introComplete)
     }
   }
@@ -535,7 +539,7 @@ export const VideoCard = memo(function VideoCard({
     // arrow-navigating away, this card collapses but keeps DOM focus — without
     // the `backgrounded` guard, Space would re-open it and yank the modal back
     // to the video you started on.
-    if ((event.key === 'Enter' || event.key === ' ') && isInteractive && !isExpanded && !backgrounded) {
+    if (event.key === ' ' && isInteractive && !isExpanded && !backgrounded) {
       event.preventDefault()
       handleSelect()
     }
@@ -653,10 +657,7 @@ export const VideoCard = memo(function VideoCard({
   return (
     <article
       data-video-solo-keep={isExpanded ? '' : undefined}
-      role={isInteractive ? 'button' : undefined}
-      tabIndex={isInteractive ? 0 : undefined}
       onClick={handleSelect}
-      onKeyDown={handleKeyDown}
       onPointerEnter={() => isInteractive && setIsHovered(true)}
       onPointerLeave={() => setIsHovered(false)}
       className={`group relative ${isInteractive ? 'cursor-pointer' : ''} ${elevated ? 'z-[130]' : 'hover:z-20'} ${isExpanded ? 'pointer-events-none' : ''}`}
@@ -717,6 +718,7 @@ export const VideoCard = memo(function VideoCard({
                 <VideoPlayer
                   ref={playerRef}
                   src={video.videoUrl}
+                  poster={isExpanded ? video.thumbnailUrl : undefined}
                   initialTime={startRef.current}
                   startMuted={!isExpanded}
                   expanded={isExpanded}
@@ -908,7 +910,21 @@ export const VideoCard = memo(function VideoCard({
             onClick={(e) => e.stopPropagation()}
             className="text-xs text-muted shrink-0 hover:text-foreground transition-colors"
           />
-          <span className="text-xs text-foreground truncate">{video.title}</span>
+          {isInteractive ? (
+            <a
+              href={videoPath(video)}
+              className="text-xs text-foreground truncate hover:underline"
+              onKeyDown={handleKeyDown}
+              onClick={event => {
+                event.stopPropagation()
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+                event.preventDefault()
+                handleSelect()
+              }}
+            >
+              {video.title}
+            </a>
+          ) : <span className="text-xs text-foreground truncate">{video.title}</span>}
         </div>
         {isGhost ? (
           <span className="text-xs text-muted shrink-0 font-mono">Soon</span>

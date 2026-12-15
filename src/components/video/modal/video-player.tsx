@@ -24,6 +24,7 @@ export interface VideoPlayerHandle {
 
 interface VideoPlayerProps {
   src: string
+  poster?: string
   className?: string
   startMuted?: boolean
   initialTime?: number
@@ -56,7 +57,7 @@ const MAX_RETRY_DELAY_MS = 8000
 const RESCUE_AFTER_MS = 5000
 
 export const VideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(
-  function VideoPlayer({ src, className = '', startMuted = true, initialTime = 0, expanded = false, backgrounded = false, onQualityLevelsChange }, ref) {
+  function VideoPlayer({ src, poster, className = '', startMuted = true, initialTime = 0, expanded = false, backgrounded = false, onQualityLevelsChange }, ref) {
     const videoRef = useRef<HTMLVideoElement>(null)
     const hlsRef = useRef<Hls | null>(null)
     // Latched: only where playback STARTS. A later change must not rebuild hls.
@@ -338,6 +339,7 @@ export const VideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(
     return (
       <video
         ref={videoRef}
+        poster={poster}
         muted={startMuted}
         loop
         playsInline

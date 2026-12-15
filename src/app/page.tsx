@@ -6,6 +6,8 @@ import { VideoSection } from '@/components/video/video-section'
 import { HomePageWrapper } from '@/components/home-page-wrapper'
 import { videos } from '@/data/videos'
 
+export const metadata = { alternates: { canonical: '/' } }
+
 export default async function HomePage() {
   // Newest first by publish date (ISO YYYY-MM-DD sorts lexicographically).
   const allVideos = [...videos].sort((a, b) => b.publishedDate.localeCompare(a.publishedDate))

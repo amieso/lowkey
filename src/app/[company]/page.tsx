@@ -1,3 +1,4 @@
+import { Breakdowns } from '@/components/company/breakdowns'
 import type { Metadata } from 'next'
 import { videos, findCompanyVideos } from '@/data/videos'
 import { CompanyView } from '@/components/company/company-view'
@@ -34,7 +35,7 @@ export async function generateMetadata({
     : undefined
 
   return {
-    title: name,
+    title: `${name} launch videos`,
     description,
     alternates: { canonical: url },
     openGraph: {
@@ -66,5 +67,9 @@ export default async function CompanyPage({
     return <RequestCompany slug={company} />
   }
 
-  return <CompanyView videos={companyVideos} />
+  return (
+    <CompanyView videos={companyVideos}>
+      <Breakdowns company={company} />
+    </CompanyView>
+  )
 }

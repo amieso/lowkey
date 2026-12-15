@@ -1,8 +1,10 @@
+import { Breakdowns } from '@/components/company/breakdowns'
+import { getChaptersForVideo } from '@/data/chapters'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { videos, findVideo, findCompanyVideos } from '@/data/videos'
+import { videos, findVideo, findCompanyVideos, videoPath } from '@/data/videos'
 import { CompanyView } from '@/components/company/company-view'
-import { socialImageFor } from '@/lib/site'
+import { SITE_URL, socialImageFor } from '@/lib/site'
 
 // Pre-render every playable video's deep link. With dynamicParams off, any
 // (company, slug) pair not in this set is a true routing-layer 404 — a real
@@ -25,8 +27,8 @@ export async function generateMetadata({
   const video = findVideo(company, slug)
   if (!video) return {}
 
-  const title = `${video.title} - ${video.company}`
-  const url = `/${video.companySlug}/${video.slug}`
+  const title = `${video.title} launch video by ${video.company}`
+  const url = videoPath(video)
   const image = video.thumbnailUrl
     ? { url: socialImageFor(video.thumbnailUrl, video.aspectRatio), width: 1200, height: 630, alt: title }
     : undefined
@@ -64,6 +66,35 @@ export default async function VideoPage({
   // request page. The company exists; this specific video just doesn't.
   if (!video) notFound()
 
-  // Reuse the company view, opening straight into the requested video.
-  return <CompanyView videos={findCompanyVideos(company)} initialVideoSlug={slug} />
+  const url = SITE_URL + videoPath(video)
+  const chapters = getChaptersForVideo(video.id)
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    name: video.title,
+    description: video.description,
+    url,
+    thumbnailUrl: video.thumbnailUrl,
+    contentUrl: video.videoUrl,
+    uploadDate: video.publishedDate,
+    duration: `PT${video.duration}S`,
+    hasPart: chapters.map((chapter, i) => ({
+      '@type': 'Clip',
+      name: chapter.title,
+      startOffset: chapter.startTime,
+      endOffset: chapters[i + 1]?.startTime ?? video.duration,
+      url: `${url}?t=${chapter.startTime}`,
+    })),
+  }
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{
+        __html: JSON.stringify(schema).replace(/</g, '\\u003c'),
+      }} />
+      <CompanyView videos={findCompanyVideos(company)} initialVideoSlug={slug}>
+        <Breakdowns company={company} selected={slug} />
+      </CompanyView>
+    </>
+  )
 }

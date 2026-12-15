@@ -45,6 +45,7 @@ export function VideoSection({ videos }: VideoSectionProps) {
         animate={revealed ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 40, scale: 0.92 }}
         transition={{ duration: 0.5, delay: shouldShowIntro && revealed ? 0.1 : 0, ease: [0.23, 1, 0.32, 1] }}
       >
+        <a href="/examples" className="mr-auto text-xs text-muted hover:text-foreground">Launch examples ↗</a>
         <span className="text-xs text-muted-dark mr-1">Sort by</span>
         {SORT_OPTIONS.map((option) => (
           <button

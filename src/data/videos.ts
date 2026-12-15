@@ -2685,11 +2685,7 @@ export function findVideoById(id: string): Video | undefined {
   return videos.find((video) => video.id === id)
 }
 
-// The canonical deep-link path for a video: /[company]/[slug]. Centralised so
-// the modal URL sync and the deep-link routes can never drift apart.
-export function videoPath(video: Pick<Video, 'companySlug' | 'slug'>): string {
-  return `/${video.companySlug}/${video.slug}`
-}
+export { videoPath } from '@/lib/utils'
 
 // Build-time guard: a video's path must be unique, otherwise `/company/slug`
 // would resolve ambiguously. Throws during build/dev if the data drifts.

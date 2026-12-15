@@ -7,6 +7,7 @@ const PARTNER_TITLE = 'Partner with Lowkey'
 const PARTNER_DESCRIPTION = 'Advertise, get launch support, or submit your launch video to Lowkey.'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/partner' },
   title: { absolute: PARTNER_TITLE },
   description: PARTNER_DESCRIPTION,
   openGraph: { title: PARTNER_TITLE, description: PARTNER_DESCRIPTION, url: '/partner' },

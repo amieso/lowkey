@@ -9,13 +9,14 @@ import { useEffect, useRef } from 'react'
 import { trackGoalWhenReady, GOALS } from '@/lib/analytics'
 
 interface CompanyViewProps {
+  children: React.ReactNode
   videos: Video[]
   // When set, the matching video starts expanded — this is how a
   // /[company]/[slug] deep link opens straight into the player.
   initialVideoSlug?: string
 }
 
-export function CompanyView({ videos: companyVideos, initialVideoSlug }: CompanyViewProps) {
+export function CompanyView({ videos: companyVideos, initialVideoSlug, children }: CompanyViewProps) {
   const firstVideo = companyVideos[0]
   const { expandedVideoId, instant, open, close } = useExpandedVideo(companyVideos, {
     initialId: companyVideos.find((video) => video.slug === initialVideoSlug)?.id ?? null,
@@ -24,6 +25,7 @@ export function CompanyView({ videos: companyVideos, initialVideoSlug }: Company
     basePath: `/${firstVideo.companySlug}`,
   })
 
+  const active = companyVideos.find(video => video.id === expandedVideoId)
   const companyName = firstVideo.company
 
   // Track company-page views. Skip when landing straight into a video deep link
@@ -78,12 +80,12 @@ export function CompanyView({ videos: companyVideos, initialVideoSlug }: Company
 
           {/* Name */}
           <h1 className="text-2xl font-normal text-foreground mb-4 tracking-tight">
-            {companyName}
+            {active ? `${active.title} launch video` : `${companyName} launch videos`}
           </h1>
 
           {/* Bio - 3 lines max */}
           <p className="text-sm text-muted leading-relaxed mb-6 max-w-[440px] line-clamp-3">
-            {firstVideo.description}
+            {active?.description ?? firstVideo.description}
           </p>
 
           {/* Meta */}
@@ -118,6 +120,7 @@ export function CompanyView({ videos: companyVideos, initialVideoSlug }: Company
             </div>
           ))}
         </div>
+        {children}
       </main>
     </div>
   )

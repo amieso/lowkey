@@ -33,7 +33,7 @@ export const viewport = {
 }
 
 const TAGLINE = 'The rumors are true. These are the best product launch videos.'
-const DESCRIPTION = `${TAGLINE} Subscribe to get the latest launches delivered to your inbox.`
+const DESCRIPTION = 'Browse product launch video examples from startups and established teams. Watch the hooks, demos and calls to action, then copy a brief for your own launch.'
 
 // Link previews are cached by image URL; bump ?v= whenever og.png changes.
 const OG_IMAGE = '/og.png?v=3'
@@ -79,7 +79,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${kanit.variable} ${jetbrainsMono.variable}`}>
       <body className="min-h-screen flex flex-col">
-        <main className="flex-1">{children}</main>
+        <div className="flex-1">{children}</div>
         {process.env.NEXT_PUBLIC_DATAFAST_WEBSITE_ID && (
           <Script
             defer
