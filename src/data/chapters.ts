@@ -874,6 +874,13 @@ const videoChapters: Record<string, Chapter[]> = {
     { id: 'c5', title: 'Audio-Native Speed', startTime: 157, beat: 'proof' },
     { id: 'c6', title: '20M Users, Team of 30', startTime: 180, beat: 'cta' },
   ],
+  '123': [ // Paper — Paper Remote MCP (55s)
+    { id: 'c1', title: 'Redesign From Slack', startTime: 0, beat: 'hook' },
+    { id: 'c2', title: 'Restyled Over Text', startTime: 16, beat: 'in-action' },
+    { id: 'c3', title: 'Voice Prompt on Phone', startTime: 24, beat: 'in-action' },
+    { id: 'c4', title: 'Designers and Agents', startTime: 36, beat: 'solution' },
+    { id: 'c5', title: 'Any Agent, Anywhere', startTime: 46, beat: 'cta' },
+  ],
 }
 
 export function getChaptersForVideo(videoId: string): Chapter[] {

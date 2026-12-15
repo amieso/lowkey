@@ -2621,6 +2621,28 @@ export const videos: Video[] = [
     featured: false,
     publishedDate: '2026-12-14',
   },
+  {
+    id: '123',
+    slug: 'remote-mcp',
+    companySlug: 'paper',
+    title: 'Paper Remote MCP',
+    company: 'Paper',
+    companyLogoUrl: 'https://img.logo.dev/paper.design?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark',
+    companyFounded: 2023,
+    description: 'Paper\'s Remote MCP lets any agent edit Paper files from anywhere — cloud agents, CI pipelines or a phone — instead of only from a local desktop session. The film runs one storefront through it: a Slack @Claude request reformats the design for mobile, a text thread restyles the colors, and a voice prompt on a phone spins up product-shot variants, before designers and agents share the same canvas and "Paper MCP 2.0" closes it out.',
+    videoUrl: 'https://stream.mux.com/KSmZW0202ofA92vfxQwyD8YaMS6bSos5r5Yds2dxxTc00E.m3u8',
+    thumbnailUrl: 'https://image.mux.com/KSmZW0202ofA92vfxQwyD8YaMS6bSos5r5Yds2dxxTc00E/thumbnail.webp?time=5',
+    duration: 55,
+    aspectRatio: '16:9',
+    websiteUrl: 'https://paper.design',
+    twitterUrl: 'https://x.com/paper',
+    sourceUrl: 'https://x.com/stephenhaney/status/2122407657344762214',
+    credits: [
+      { role: 'In-house', name: 'Paper', handle: 'paper', url: 'https://paper.design', bio: 'Design tool built on real HTML and CSS, where designers and AI agents work on the same canvas — led by Stephen Haney, previously co-creator of Radix and Modulz.', contactUrl: 'https://x.com/paper', imageUrl: 'https://img.logo.dev/paper.design?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark', twitterHandle: 'paper' }
+    ],
+    featured: false,
+    publishedDate: '2026-11-16',
+  },
   // INGEST_ANCHOR — scripts/ingest.mjs inserts new video drafts above this line. Keep it.
 ]
 

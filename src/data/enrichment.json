@@ -8030,5 +8030,101 @@
       "#7e624d"
     ],
     "lightDark": "dark"
+  },
+  "123": {
+    "launchType": "feature-release",
+    "styleTags": [
+      "product-ui",
+      "motion-graphics",
+      "kinetic-typography",
+      "3d-render"
+    ],
+    "visualSummary": "A light-grey, blue-dot motion piece that opens on \"Introducing Remote Cloud MCP for Paper\", then cuts through a Slack thread where an @Claude message asks to reformat a homewares storefront for mobile, an iMessage-style chat asking to update the colors, and a floating 3D phone dictating new product-shot variants of a ceramic canister. Multiplayer cursors for designers and agents then edit the same canvas before kinetic \"any agent, any time, any place\" type resolves to \"Paper MCP 2.0\".",
+    "onScreenText": [
+      {
+        "time": 0,
+        "text": "Introducing"
+      },
+      {
+        "time": 1,
+        "text": "Remote Cloud MCP"
+      },
+      {
+        "time": 2,
+        "text": "for Paper"
+      },
+      {
+        "time": 7,
+        "text": "@Claude Reformat the design in Paper for mobile"
+      },
+      {
+        "time": 17,
+        "text": "the new designs are great!"
+      },
+      {
+        "time": 20,
+        "text": "let's update the colors too?"
+      },
+      {
+        "time": 23,
+        "text": "let's do it!"
+      },
+      {
+        "time": 24,
+        "text": "Access agents on Paper on any device"
+      },
+      {
+        "time": 26,
+        "text": "claude, create new versions with our theme colors"
+      },
+      {
+        "time": 32,
+        "text": "claude, update the site with these images from Paper"
+      },
+      {
+        "time": 36,
+        "text": "Designers & agents design from anywhere"
+      },
+      {
+        "time": 46,
+        "text": "any agent"
+      },
+      {
+        "time": 47,
+        "text": "any time"
+      },
+      {
+        "time": 48,
+        "text": "any place"
+      },
+      {
+        "time": 50,
+        "text": "Paper MCP 2.0"
+      },
+      {
+        "time": 52,
+        "text": "Now in Paper"
+      }
+    ],
+    "pacing": {
+      "cuts": 2,
+      "cutsPerMinute": 2.2,
+      "avgShotSeconds": 18.3
+    },
+    "audio": {
+      "hasAudio": true,
+      "hasSpeech": false,
+      "speechShare": 0,
+      "language": null,
+      "hasMusic": true
+    },
+    "palette": [
+      "#eaeae8",
+      "#929193",
+      "#f6f5f2",
+      "#e8eaea",
+      "#ede9e5"
+    ],
+    "lightDark": "light"
   }
 }
