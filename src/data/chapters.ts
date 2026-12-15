@@ -895,6 +895,12 @@ const videoChapters: Record<string, Chapter[]> = {
     { id: 'c3', title: 'Sync Back to Code', startTime: 20, beat: 'solution' },
     { id: 'c4', title: 'Grow Your Design System', startTime: 29, beat: 'cta' },
   ],
+  '126': [ // QuiverAI — QuiverAI Arrow 2.5 (45s)
+    { id: 'c1', title: 'A Symbol for Everything', startTime: 0, beat: 'hook' },
+    { id: 'c2', title: 'Arrow 2.5 Built for Icons', startTime: 18, beat: 'solution' },
+    { id: 'c3', title: 'Create, Extend, Manage', startTime: 28, beat: 'in-action' },
+    { id: 'c4', title: 'QuiverAI Icons', startTime: 40, beat: 'cta' },
+  ],
 }
 
 export function getChaptersForVideo(videoId: string): Chapter[] {

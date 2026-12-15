@@ -8316,5 +8316,80 @@
       "#faf7f4"
     ],
     "lightDark": "light"
+  },
+  "126": {
+    "launchType": "model-release",
+    "styleTags": [
+      "kinetic-typography",
+      "motion-graphics",
+      "product-ui"
+    ],
+    "visualSummary": "A silent, light-mode film on near-white canvases: dot-matrix glyphs morph behind kinetic type, photos of everyday objects (hourglass, camera, rotary phone, plane, floppy disk) sit beside the line icons they become, and a serif outline tree spells the tagline before an 'Arrow 2.5' reveal. It then cycles one lock icon through flat, gradient, outline and pixel styles, zooms out over a dense grid of hundreds of icons, and shows colourful icon sets being created, extended and managed in the app before closing on the QuiverAI Icons and QuiverAI wordmarks.",
+    "onScreenText": [
+      {
+        "time": 0,
+        "text": "There is a symbol for almost everything"
+      },
+      {
+        "time": 4,
+        "text": "As the world evolves, so do its symbols"
+      },
+      {
+        "time": 12,
+        "text": "And every symbol starts with your idea"
+      },
+      {
+        "time": 18,
+        "text": "Introducing Arrow 2.5"
+      },
+      {
+        "time": 22,
+        "text": "Built for Icons"
+      },
+      {
+        "time": 24,
+        "text": "Explore Styles"
+      },
+      {
+        "time": 27,
+        "text": "Lock Styles"
+      },
+      {
+        "time": 33,
+        "text": "Create"
+      },
+      {
+        "time": 35,
+        "text": "Extend"
+      },
+      {
+        "time": 38,
+        "text": "Manage"
+      },
+      {
+        "time": 40,
+        "text": "with QuiverAI Icons"
+      }
+    ],
+    "pacing": {
+      "cuts": 8,
+      "cutsPerMinute": 10.7,
+      "avgShotSeconds": 5
+    },
+    "audio": {
+      "hasAudio": true,
+      "hasSpeech": false,
+      "speechShare": 0,
+      "language": null,
+      "hasMusic": true
+    },
+    "palette": [
+      "#fcfafb",
+      "#fafaf9",
+      "#fdfcfc",
+      "#b4b4b7",
+      "#fdfafa"
+    ],
+    "lightDark": "light"
   }
 }

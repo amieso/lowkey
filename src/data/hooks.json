@@ -866,5 +866,12 @@
     "namedAt": 0.25,
     "opening": "The title types itself onto a cream canvas as garden-app components fill in around it.",
     "line": "Paper components run real code"
+  },
+  "126": {
+    "hookType": "tease",
+    "shownAt": 7.25,
+    "namedAt": null,
+    "opening": "Dot-matrix glyphs morph beside \"There is a symbol for almost everything\" before kinetic type takes over.",
+    "line": "There is a symbol for almost everything"
   }
 }

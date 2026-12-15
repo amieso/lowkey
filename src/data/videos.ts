@@ -2687,6 +2687,28 @@ export const videos: Video[] = [
     featured: false,
     publishedDate: '2026-12-15',
   },
+  {
+    id: '126',
+    slug: 'arrow-2-5',
+    companySlug: 'quiverai',
+    title: 'QuiverAI Arrow 2.5',
+    company: 'QuiverAI',
+    companyLogoUrl: 'https://img.logo.dev/quiver.ai?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark',
+    companyFounded: 2025,
+    description: 'Arrow 2.5 is QuiverAI\'s latest SVG-native model — sharper, faster and more faithful to a design brief — launched alongside QuiverAI Icons, which generates whole icon sets in one cohesive style. The silent, kinetic-type film opens on pixel-grid glyphs and real-world objects (an hourglass, a rotary phone, a floppy disk) redrawn as line icons, then reveals Arrow 2.5 and runs a single lock icon through a sweep of styles before a full set fills the screen and is created, extended and managed in the app.',
+    videoUrl: 'https://stream.mux.com/JzO1czltzHOfQUAGtzeQV7hGJngQ4kFsPd00M018rbHwQ.m3u8',
+    thumbnailUrl: 'https://image.mux.com/JzO1czltzHOfQUAGtzeQV7hGJngQ4kFsPd00M018rbHwQ/thumbnail.webp?time=5',
+    duration: 45,
+    aspectRatio: '16:9',
+    websiteUrl: 'https://quiver.ai',
+    twitterUrl: 'https://x.com/QuiverAI',
+    sourceUrl: 'https://x.com/QuiverAI/status/2132904801696391255',
+    credits: [
+      { role: 'In-house', name: 'QuiverAI', handle: 'QuiverAI', url: 'https://quiver.ai', bio: 'Frontier AI lab for design, building the Arrow family of SVG-native models that generate, edit and animate vector graphics — led by StarVector researcher Joan Rodríguez and backed by a16z.', contactUrl: 'https://x.com/QuiverAI', imageUrl: 'https://img.logo.dev/quiver.ai?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark', twitterHandle: 'QuiverAI' }
+    ],
+    featured: false,
+    publishedDate: '2026-12-15',
+  },
   // INGEST_ANCHOR — scripts/ingest.mjs inserts new video drafts above this line. Keep it.
 ]
 

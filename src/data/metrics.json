@@ -828,40 +828,40 @@
     "fetchedAt": "2026-12-15T09:01:01.343Z"
   },
   "2128539484669256068": {
-    "likes": 1004,
-    "replies": 92,
-    "retweets": 189,
-    "quotes": 44,
+    "likes": 1061,
+    "replies": 102,
+    "retweets": 199,
+    "quotes": 47,
     "bookmarks": 108,
-    "impressions": 124738,
-    "fetchedAt": "2026-12-08T18:25:35.199Z"
+    "impressions": 178865,
+    "fetchedAt": "2026-12-15T19:13:34.905Z"
   },
   "2128542537535365125": {
-    "likes": 12775,
-    "replies": 514,
-    "retweets": 1284,
-    "quotes": 528,
-    "bookmarks": 6176,
-    "impressions": 1156938,
-    "fetchedAt": "2026-12-08T18:25:35.199Z"
+    "likes": 12834,
+    "replies": 522,
+    "retweets": 1286,
+    "quotes": 536,
+    "bookmarks": 6191,
+    "impressions": 1209181,
+    "fetchedAt": "2026-12-15T19:13:34.905Z"
   },
   "2128534812440797200": {
-    "likes": 635,
+    "likes": 633,
     "replies": 113,
-    "retweets": 59,
+    "retweets": 55,
     "quotes": 73,
-    "bookmarks": 300,
-    "impressions": 1027744,
-    "fetchedAt": "2026-12-08T18:25:35.199Z"
+    "bookmarks": 297,
+    "impressions": 1031127,
+    "fetchedAt": "2026-12-15T19:13:34.905Z"
   },
   "2128999039001915859": {
-    "likes": 19151,
-    "replies": 1713,
-    "retweets": 2426,
-    "quotes": 1039,
-    "bookmarks": 14431,
-    "impressions": 3459949,
-    "fetchedAt": "2026-12-08T18:25:35.199Z"
+    "likes": 19516,
+    "replies": 1715,
+    "retweets": 2496,
+    "quotes": 1064,
+    "bookmarks": 14641,
+    "impressions": 4097732,
+    "fetchedAt": "2026-12-15T19:13:34.905Z"
   },
   "2082874614695215306": {
     "likes": 326,
@@ -869,35 +869,35 @@
     "retweets": 38,
     "quotes": 27,
     "bookmarks": 403,
-    "impressions": 121883,
-    "fetchedAt": "2026-12-08T18:25:35.199Z"
+    "impressions": 121938,
+    "fetchedAt": "2026-12-15T19:13:34.905Z"
   },
   "2129733723381706938": {
-    "likes": 10677,
-    "replies": 329,
-    "retweets": 1090,
-    "quotes": 599,
-    "bookmarks": 5961,
-    "impressions": 960872,
-    "fetchedAt": "2026-12-08T18:25:35.199Z"
+    "likes": 13445,
+    "replies": 419,
+    "retweets": 1416,
+    "quotes": 831,
+    "bookmarks": 7556,
+    "impressions": 1835864,
+    "fetchedAt": "2026-12-15T19:13:34.905Z"
   },
   "2121023548731142460": {
-    "likes": 2375,
-    "replies": 141,
-    "retweets": 62,
-    "quotes": 34,
-    "bookmarks": 468,
-    "impressions": 209567,
-    "fetchedAt": "2026-12-08T18:25:35.199Z"
+    "likes": 2500,
+    "replies": 145,
+    "retweets": 64,
+    "quotes": 38,
+    "bookmarks": 518,
+    "impressions": 253951,
+    "fetchedAt": "2026-12-15T19:13:34.905Z"
   },
   "2130347878157889653": {
-    "likes": 3941,
-    "replies": 133,
-    "retweets": 308,
-    "quotes": 174,
-    "bookmarks": 935,
-    "impressions": 159548,
-    "fetchedAt": "2026-12-08T18:25:35.199Z"
+    "likes": 18613,
+    "replies": 499,
+    "retweets": 1665,
+    "quotes": 736,
+    "bookmarks": 5405,
+    "impressions": 1372188,
+    "fetchedAt": "2026-12-15T19:13:34.905Z"
   },
   "2130385992041599239": {
     "likes": 6586,
@@ -1114,5 +1114,14 @@
     "bookmarks": 43,
     "impressions": 2993,
     "fetchedAt": "2026-12-15T17:30:46.634Z"
+  },
+  "2132904801696391255": {
+    "likes": 258,
+    "replies": 18,
+    "retweets": 26,
+    "quotes": 21,
+    "bookmarks": 117,
+    "impressions": 8507,
+    "fetchedAt": "2026-12-15T19:13:34.905Z"
   }
 }
