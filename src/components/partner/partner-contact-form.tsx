@@ -18,11 +18,11 @@ interface PartnerContactFormProps {
 export function PartnerContactForm({ option, onCancel }: PartnerContactFormProps) {
   const [status, setStatus] = useState<Status>('idle')
   const [error, setError] = useState('')
-  const nameRef = useRef<HTMLInputElement>(null)
+  const emailRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
     // Focus once the morph has mostly settled, without yanking the scroll.
-    const t = setTimeout(() => nameRef.current?.focus({ preventScroll: true }), 250)
+    const t = setTimeout(() => emailRef.current?.focus({ preventScroll: true }), 250)
     return () => clearTimeout(t)
   }, [])
 
@@ -50,7 +50,7 @@ export function PartnerContactForm({ option, onCancel }: PartnerContactFormProps
   if (status === 'success') {
     return (
       <div className="py-2">
-        <p className="text-sm text-foreground">Thanks, your message is on its way. We&apos;ll get back to you soon.</p>
+        <p className="text-sm text-foreground">Thanks, we&apos;ll be in touch soon.</p>
         <button
           type="button"
           onClick={onCancel}
@@ -63,48 +63,44 @@ export function PartnerContactForm({ option, onCancel }: PartnerContactFormProps
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <input ref={nameRef} name="name" required placeholder="Name" autoComplete="name" className={inputClass} />
-        <input name="email" type="email" required placeholder="Email" autoComplete="email" className={inputClass} />
-        <input name="company" placeholder="Company (optional)" autoComplete="organization" className={inputClass} />
-        <input name="link" type="url" placeholder={`${option.linkLabel} (optional)`} className={inputClass} />
+    <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+      <p className="text-sm text-muted">Leave your email and we&apos;ll reach out.</p>
+      <div className="flex flex-col sm:flex-row gap-3">
+        <input
+          ref={emailRef}
+          name="email"
+          type="email"
+          required
+          placeholder="Email"
+          autoComplete="email"
+          className={cn(inputClass, 'sm:max-w-xs')}
+        />
+        {/* Honeypot: hidden from people, filled by bots. */}
+        <input
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="absolute -left-[9999px] h-0 w-0 opacity-0"
+        />
+        <div className="flex items-center gap-4">
+          <button
+            type="submit"
+            disabled={status === 'loading'}
+            className="inline-flex h-9 items-center justify-center rounded-full bg-foreground px-4 text-sm font-medium text-background transition-opacity hover:opacity-80 disabled:opacity-50"
+          >
+            {status === 'loading' ? 'Sending…' : 'Send'}
+          </button>
+          <button
+            type="button"
+            onClick={onCancel}
+            className="text-sm text-muted hover:text-foreground transition-colors"
+          >
+            Cancel
+          </button>
+        </div>
       </div>
-
-      <textarea
-        name="message"
-        required
-        rows={4}
-        placeholder={option.messagePlaceholder}
-        className={cn(inputClass, 'resize-y')}
-      />
-
-      {/* Honeypot: hidden from people, filled by bots. */}
-      <input
-        name="website"
-        tabIndex={-1}
-        autoComplete="off"
-        aria-hidden="true"
-        className="absolute -left-[9999px] h-0 w-0 opacity-0"
-      />
-
-      <div className="flex items-center gap-4">
-        <button
-          type="submit"
-          disabled={status === 'loading'}
-          className="inline-flex h-9 items-center justify-center rounded-full bg-foreground px-4 text-sm font-medium text-background transition-opacity hover:opacity-80 disabled:opacity-50"
-        >
-          {status === 'loading' ? 'Sending…' : 'Send'}
-        </button>
-        <button
-          type="button"
-          onClick={onCancel}
-          className="text-sm text-muted hover:text-foreground transition-colors"
-        >
-          Cancel
-        </button>
-        {error && <span className="text-sm text-red-400">{error}</span>}
-      </div>
+      {error && <span className="text-sm text-red-400">{error}</span>}
     </form>
   )
 }
