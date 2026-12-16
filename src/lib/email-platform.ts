@@ -45,6 +45,7 @@ export function sendEmail(message: {
   subject: string
   html: string
   text?: string
+  replyTo?: string
   listUnsubscribe?: boolean
 }): Promise<{ id: string }> {
   return call('/api/v1/emails', message)

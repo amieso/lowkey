@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { PARTNER_OPTIONS, partnerMailto } from '@/data/partner'
+import { PARTNER_OPTIONS, partnerContactHref } from '@/data/partner'
 import { PartnerCtaLink } from '@/components/partner/partner-cta-link'
 import { lockScroll, unlockScroll } from '@/lib/scroll-lock'
 
@@ -96,7 +96,7 @@ export function PartnerCard({ isExpanded = false, onSelect, onClose }: PartnerCa
                 <h3 className="text-base font-medium text-foreground">{primary.name}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{primary.description}</p>
                 <PartnerCtaLink
-                  href={partnerMailto(primary)}
+                  href={partnerContactHref(primary)}
                   optionId={primary.id}
                   className="mt-5 inline-flex h-9 w-fit items-center justify-center rounded-full bg-foreground px-4 text-sm font-medium text-background transition-opacity hover:opacity-80"
                 >
@@ -108,7 +108,7 @@ export function PartnerCard({ isExpanded = false, onSelect, onClose }: PartnerCa
                 {secondary.map((option) => (
                   <PartnerCtaLink
                     key={option.id}
-                    href={partnerMailto(option)}
+                    href={partnerContactHref(option)}
                     optionId={option.id}
                     className="group/row flex items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-foreground/[0.03]"
                   >
