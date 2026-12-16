@@ -1,8 +1,8 @@
 export const PARTNER_CONTACT_EMAIL = 'dennis@amie.so'
 
-/** Link to the /partner contact form with this option preselected (grid lightbox). */
+/** Link to /partner with this option opened into its contact form (grid lightbox). */
 export function partnerContactHref(option: PartnerOption): string {
-  return `/partner?type=${option.id}#contact`
+  return `/partner?type=${option.id}#${option.id}`
 }
 
 export interface PartnerOption {
@@ -19,8 +19,6 @@ export interface PartnerOption {
   /** Placeholder of the message field in the contact form */
   messagePlaceholder: string
 }
-
-export const PARTNER_SELECT_EVENT = 'partner:select'
 
 export const PARTNER_OPTIONS: PartnerOption[] = [
   {
