@@ -31,7 +31,7 @@ const handler = createMcpHandler(
           hasSpeech: z.boolean().optional().describe('true = voiceover/dialogue, false = music-only'),
           minDuration: z.number().optional().describe('Seconds'),
           maxDuration: z.number().optional().describe('Seconds'),
-          sort: z.enum(['newest', 'popularity', 'engagement']).optional().describe('popularity = X impressions, engagement = interactions per impression; default newest'),
+          sort: z.enum(['newest', 'popularity', 'engagement', 'outlier']).optional().describe('popularity = X impressions, engagement = interactions per impression, outlier = impressions relative to what an account with that follower count typically gets; default newest'),
           limit: z.number().int().min(1).max(50).optional(),
           offset: z.number().int().min(0).optional(),
         }),

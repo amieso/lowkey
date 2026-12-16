@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Video } from '@/types/video'
 import { VideoGrid } from './video-grid'
-import { getMetrics } from '@/lib/metrics'
+import { getMetrics, outlierScore } from '@/lib/metrics'
 import { cn } from '@/lib/utils'
 import { useIntroContext } from '@/context/intro-context'
 
@@ -12,11 +12,12 @@ interface VideoSectionProps {
   videos: Video[]
 }
 
-type SortKey = 'recent' | 'views'
+type SortKey = 'recent' | 'views' | 'outliers'
 
 const SORT_OPTIONS: { key: SortKey; label: string }[] = [
   { key: 'recent', label: 'Recent' },
   { key: 'views', label: 'Views' },
+  { key: 'outliers', label: 'Outliers' },
 ]
 
 export function VideoSection({ videos }: VideoSectionProps) {
@@ -30,11 +31,15 @@ export function VideoSection({ videos }: VideoSectionProps) {
   const revealed = !shouldShowIntro || introPhase === 'settling' || introPhase === 'done'
 
   // 'recent' keeps the server order (newest first). 'views' ranks by cached X
-  // impressions; videos without metrics sink to the end in their recent order.
+  // impressions; 'outliers' ranks by views relative to the posting account's
+  // size. Videos without metrics sink to the end in their recent order.
   const sorted = useMemo(() => {
     if (sort === 'recent') return videos
-    const views = (v: Video) => getMetrics(v.sourceUrl)?.impressions ?? -1
-    return [...videos].sort((a, b) => views(b) - views(a))
+    const score = (v: Video) => {
+      const m = getMetrics(v.sourceUrl)
+      return (sort === 'views' ? m?.impressions : outlierScore(m)) ?? -1
+    }
+    return [...videos].sort((a, b) => score(b) - score(a))
   }, [videos, sort])
 
   return (

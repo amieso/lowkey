@@ -56,6 +56,7 @@ async function main() {
   const toFetch = ids.filter((id) => {
     const cached = metrics[id]
     if (!cached || !cached.fetchedAt) return true // new video — always fetch
+    if (cached.followers === undefined) return true // backfill author follower count
     const ageMs = now - new Date(cached.fetchedAt).getTime()
     return ageMs >= STALE_MS // otherwise only when stale (>= 1 week)
   })
@@ -70,7 +71,7 @@ async function main() {
   let updated = 0
 
   for (const group of chunk(toFetch, 100)) {
-    const url = `https://api.x.com/2/tweets?ids=${group.join(',')}&tweet.fields=public_metrics`
+    const url = `https://api.x.com/2/tweets?ids=${group.join(',')}&tweet.fields=public_metrics,author_id&expansions=author_id&user.fields=public_metrics,username`
     let res
     try {
       res = await fetch(url, { headers: { Authorization: `Bearer ${token}` } })
@@ -85,8 +86,10 @@ async function main() {
       return
     }
     const json = await res.json()
+    const authors = new Map((json.includes?.users ?? []).map((u) => [u.id, u]))
     for (const t of json.data ?? []) {
       const p = t.public_metrics ?? {}
+      const author = authors.get(t.author_id)
       metrics[t.id] = {
         likes: p.like_count ?? 0,
         replies: p.reply_count ?? 0,
@@ -94,6 +97,10 @@ async function main() {
         quotes: p.quote_count ?? 0,
         bookmarks: p.bookmark_count ?? 0,
         impressions: p.impression_count ?? 0,
+        // The posting account's follower count today (X has no historical
+        // count), the baseline for the outlier score in src/lib/metrics.ts.
+        author: author?.username,
+        followers: author?.public_metrics?.followers_count,
         fetchedAt,
       }
       updated++

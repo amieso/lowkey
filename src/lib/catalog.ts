@@ -5,7 +5,7 @@ import { getChaptersForVideo } from '@/data/chapters'
 import { videos } from '@/data/videos'
 import { beatStats } from '@/lib/beats'
 import { getEnrichment, getTranscript, transcriptText } from '@/lib/enrichment'
-import { engagementRates, getMetrics } from '@/lib/metrics'
+import { engagementRates, getMetrics, outlierScore } from '@/lib/metrics'
 import { LaunchType, StyleTag } from '@/types/enrichment'
 import { SITE_URL as SITE } from '@/lib/site'
 import { Video } from '@/types/video'
@@ -33,7 +33,7 @@ function summary(v: Video) {
     publishedDate: v.publishedDate,
     launchType: e?.launchType ?? null,
     styleTags: e?.styleTags ?? [],
-    metrics: m ? { impressions: m.impressions, likes: m.likes } : null,
+    metrics: m ? { impressions: m.impressions, likes: m.likes, followers: m.followers, outlierScore: outlierScore(m) } : null,
   }
 }
 
@@ -46,7 +46,7 @@ export interface SearchParams {
   hasSpeech?: boolean
   minDuration?: number
   maxDuration?: number
-  sort?: 'newest' | 'popularity' | 'engagement'
+  sort?: 'newest' | 'popularity' | 'engagement' | 'outlier'
   limit?: number
   offset?: number
 }
@@ -76,7 +76,9 @@ export function searchVideos(params: SearchParams) {
 
   const impressions = (v: Video) => getMetrics(v.sourceUrl)?.impressions ?? -1
   const engagement = (v: Video) => engagementRates(getMetrics(v.sourceUrl))?.engagementRate ?? -1
-  if (params.sort === 'popularity') result.sort((a, b) => impressions(b) - impressions(a))
+  const outlier = (v: Video) => outlierScore(getMetrics(v.sourceUrl)) ?? -1
+  if (params.sort === 'outlier') result.sort((a, b) => outlier(b) - outlier(a))
+  else if (params.sort === 'popularity') result.sort((a, b) => impressions(b) - impressions(a))
   else if (params.sort === 'engagement') result.sort((a, b) => engagement(b) - engagement(a))
   else result = result.sort((a, b) => b.publishedDate.localeCompare(a.publishedDate))
 
@@ -120,7 +122,7 @@ export function getVideoDetail(ref: string) {
         }
       : null,
     transcript: getTranscript(v.id)?.segments ?? [],
-    metrics: m ? { ...m, rates: engagementRates(m) } : null,
+    metrics: m ? { ...m, rates: engagementRates(m), outlierScore: outlierScore(m) } : null,
   }
 }
 

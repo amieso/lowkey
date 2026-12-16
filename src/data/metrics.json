@@ -1,12 +1,14 @@
 {
   "1948017850809270314": {
-    "likes": 7015,
+    "likes": 7011,
     "replies": 962,
     "retweets": 915,
     "quotes": 1464,
     "bookmarks": 3267,
-    "impressions": 2562146,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "impressions": 2562292,
+    "author": "antonosika",
+    "followers": 86694,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "1989015370615910878": {
     "likes": 584,
@@ -14,206 +16,252 @@
     "retweets": 43,
     "quotes": 37,
     "bookmarks": 756,
-    "impressions": 317986,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "impressions": 317991,
+    "author": "hliriani",
+    "followers": 4826,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "1980685602384441368": {
-    "likes": 29130,
+    "likes": 29121,
     "replies": 2270,
-    "retweets": 4018,
+    "retweets": 4019,
     "quotes": 4481,
-    "bookmarks": 7796,
-    "impressions": 14151849,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 7793,
+    "impressions": 14152049,
+    "author": "OpenAI",
+    "followers": 5688389,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "1914061483149001132": {
-    "likes": 24954,
+    "likes": 24959,
     "replies": 1764,
-    "retweets": 1316,
+    "retweets": 1317,
     "quotes": 3102,
-    "bookmarks": 11886,
-    "impressions": 13351533,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 11887,
+    "impressions": 13351643,
+    "author": "im_roy_lee",
+    "followers": 255568,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "1932800009990517190": {
-    "likes": 2307,
+    "likes": 2306,
     "replies": 236,
     "retweets": 170,
     "quotes": 191,
-    "bookmarks": 624,
-    "impressions": 566978,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 623,
+    "impressions": 567014,
+    "author": "diabrowser",
+    "followers": 34104,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "1993727348882235577": {
-    "likes": 282,
+    "likes": 281,
     "replies": 10,
     "retweets": 21,
     "quotes": 6,
     "bookmarks": 178,
-    "impressions": 56131,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "impressions": 56172,
+    "author": "bumpbyamo",
+    "followers": 1769,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "1995946528343818656": {
-    "likes": 5752,
+    "likes": 5755,
     "replies": 299,
     "retweets": 302,
     "quotes": 212,
-    "bookmarks": 7393,
-    "impressions": 1504886,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 7389,
+    "impressions": 1504916,
+    "author": "rincidium",
+    "followers": 6516,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "1894821477230485570": {
-    "likes": 4552,
+    "likes": 4553,
     "replies": 228,
     "retweets": 457,
     "quotes": 168,
-    "bookmarks": 2513,
-    "impressions": 465560,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 2512,
+    "impressions": 465566,
+    "author": "ElevenLabs",
+    "followers": 218250,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "1988666194795331996": {
     "likes": 2379,
     "replies": 335,
     "retweets": 292,
     "quotes": 362,
-    "bookmarks": 1853,
-    "impressions": 2013811,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 1852,
+    "impressions": 2013830,
+    "author": "hassaanraza",
+    "followers": 7682,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "1978853442190823515": {
-    "likes": 2371,
+    "likes": 2370,
     "replies": 162,
     "retweets": 76,
     "quotes": 55,
-    "bookmarks": 1168,
-    "impressions": 367922,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 1167,
+    "impressions": 367928,
+    "author": "arjuntalati",
+    "followers": 1565,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "1914416038839755056": {
-    "likes": 2835,
+    "likes": 2834,
     "replies": 272,
     "retweets": 186,
     "quotes": 175,
     "bookmarks": 1179,
-    "impressions": 847465,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "impressions": 847523,
+    "author": "FurqanR",
+    "followers": 33430,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "1909641514533446109": {
-    "likes": 1090,
+    "likes": 1091,
     "replies": 137,
     "retweets": 54,
     "quotes": 35,
-    "bookmarks": 545,
-    "impressions": 252155,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 546,
+    "impressions": 252528,
+    "author": "dennismuellr",
+    "followers": 20473,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2054221543593615427": {
-    "likes": 1737,
+    "likes": 1738,
     "replies": 156,
     "retweets": 65,
     "quotes": 77,
     "bookmarks": 952,
-    "impressions": 967733,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "impressions": 967767,
+    "author": "samdblond",
+    "followers": 29418,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2048553222697349575": {
     "likes": 219,
     "replies": 24,
     "retweets": 6,
     "quotes": 1,
-    "bookmarks": 399,
-    "impressions": 25814,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 398,
+    "impressions": 25821,
+    "author": "pierreeliottlal",
+    "followers": 10567,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2056810614505259226": {
-    "likes": 3822,
+    "likes": 3818,
     "replies": 433,
-    "retweets": 266,
+    "retweets": 265,
     "quotes": 114,
     "bookmarks": 6673,
-    "impressions": 2018185,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "impressions": 2018230,
+    "author": "JosephDevoy",
+    "followers": 3841,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2051662847130869780": {
-    "likes": 3285,
+    "likes": 3283,
     "replies": 282,
     "retweets": 270,
     "quotes": 244,
-    "bookmarks": 4192,
-    "impressions": 2236040,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 4193,
+    "impressions": 2236061,
+    "author": "interact_ai",
+    "followers": 2327,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2038997562221351087": {
-    "likes": 2165,
+    "likes": 2164,
     "replies": 141,
     "retweets": 160,
     "quotes": 63,
     "bookmarks": 870,
-    "impressions": 483265,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "impressions": 483809,
+    "author": "9th",
+    "followers": 21742,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2060048202796040655": {
-    "likes": 1572,
+    "likes": 1573,
     "replies": 58,
     "retweets": 66,
     "quotes": 66,
     "bookmarks": 574,
-    "impressions": 448708,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "impressions": 448737,
+    "author": "linear",
+    "followers": 118416,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2051323944452411773": {
     "likes": 7933,
     "replies": 558,
     "retweets": 414,
     "quotes": 296,
-    "bookmarks": 8332,
-    "impressions": 4720111,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 8330,
+    "impressions": 4720198,
+    "author": "ndrewpignanelli",
+    "followers": 21960,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2054207481421975829": {
-    "likes": 2487,
+    "likes": 2484,
     "replies": 235,
     "retweets": 226,
     "quotes": 148,
-    "bookmarks": 1612,
-    "impressions": 2434388,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 1611,
+    "impressions": 2434466,
+    "author": "krea_ai",
+    "followers": 127020,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2062575428213285352": {
-    "likes": 5471,
+    "likes": 5472,
     "replies": 433,
     "retweets": 234,
     "quotes": 442,
-    "bookmarks": 3058,
-    "impressions": 5047831,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 3059,
+    "impressions": 5047963,
+    "author": "interaction",
+    "followers": 26085,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2066588050617249904": {
-    "likes": 1442,
+    "likes": 1441,
     "replies": 144,
     "retweets": 141,
     "quotes": 142,
-    "bookmarks": 1110,
-    "impressions": 1081274,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 1109,
+    "impressions": 1081288,
+    "author": "factory",
+    "followers": 63766,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2010805682434666759": {
-    "likes": 84973,
+    "likes": 84970,
     "replies": 2479,
     "retweets": 8126,
     "quotes": 6882,
-    "bookmarks": 56290,
-    "impressions": 49875919,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 56284,
+    "impressions": 49876443,
+    "author": "claudeai",
+    "followers": 2193308,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2053793640581828659": {
     "likes": 323,
     "replies": 65,
     "retweets": 36,
     "quotes": 28,
-    "bookmarks": 157,
-    "impressions": 144044,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 158,
+    "impressions": 144103,
+    "author": "FerdiDabitz",
+    "followers": 3516,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2011164301437124892": {
     "likes": 301,
@@ -221,35 +269,43 @@
     "retweets": 24,
     "quotes": 16,
     "bookmarks": 189,
-    "impressions": 70168,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "impressions": 70197,
+    "author": "fabiankamberi",
+    "followers": 4452,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2016595100714095039": {
-    "likes": 4128,
+    "likes": 4127,
     "replies": 2182,
     "retweets": 264,
     "quotes": 175,
     "bookmarks": 3700,
-    "impressions": 1192556,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "impressions": 1192647,
+    "author": "bnj",
+    "followers": 122004,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "1983645004334821706": {
-    "likes": 1116,
+    "likes": 1117,
     "replies": 132,
     "retweets": 61,
     "quotes": 26,
-    "bookmarks": 825,
-    "impressions": 128932,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 824,
+    "impressions": 128941,
+    "author": "MaxBrodeurUrbas",
+    "followers": 20543,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "1967640858372751540": {
-    "likes": 4409,
+    "likes": 4407,
     "replies": 255,
     "retweets": 369,
     "quotes": 248,
-    "bookmarks": 2981,
-    "impressions": 1508403,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 2983,
+    "impressions": 1508426,
+    "author": "reve",
+    "followers": 28348,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "1965093198482866317": {
     "likes": 3991,
@@ -257,44 +313,54 @@
     "retweets": 207,
     "quotes": 605,
     "bookmarks": 2142,
-    "impressions": 3270606,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "impressions": 3270668,
+    "author": "interaction",
+    "followers": 26085,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "1957856991608512898": {
-    "likes": 2919,
+    "likes": 2920,
     "replies": 215,
     "retweets": 189,
     "quotes": 76,
     "bookmarks": 2106,
-    "impressions": 909681,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "impressions": 909709,
+    "author": "aibek_design",
+    "followers": 4079,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2020850857819205700": {
-    "likes": 8419,
+    "likes": 8414,
     "replies": 521,
     "retweets": 761,
     "quotes": 479,
     "bookmarks": 2691,
-    "impressions": 1521399,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "impressions": 1521419,
+    "author": "mike_matas",
+    "followers": 46072,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2042662823767990350": {
     "likes": 6235,
     "replies": 245,
     "retweets": 242,
     "quotes": 212,
-    "bookmarks": 4621,
-    "impressions": 2041916,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 4618,
+    "impressions": 2042227,
+    "author": "contentrewards",
+    "followers": 19312,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2006814700802363810": {
-    "likes": 2788,
+    "likes": 2790,
     "replies": 283,
     "retweets": 191,
     "quotes": 171,
     "bookmarks": 1132,
-    "impressions": 585310,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "impressions": 585341,
+    "author": "danifesto",
+    "followers": 11917,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2005641579449770217": {
     "likes": 843,
@@ -302,26 +368,32 @@
     "retweets": 50,
     "quotes": 26,
     "bookmarks": 673,
-    "impressions": 161740,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "impressions": 161751,
+    "author": "geniegetsme",
+    "followers": 7075,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "1915481869585703191": {
     "likes": 2740,
     "replies": 182,
     "retweets": 202,
     "quotes": 148,
-    "bookmarks": 1069,
-    "impressions": 1315850,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 1070,
+    "impressions": 1315855,
+    "author": "Lovable",
+    "followers": 160437,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2039696115818225909": {
-    "likes": 2098,
+    "likes": 2099,
     "replies": 412,
     "retweets": 42,
     "quotes": 83,
-    "bookmarks": 1058,
-    "impressions": 650833,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 1059,
+    "impressions": 650844,
+    "author": "marclou",
+    "followers": 431771,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2066939366568804508": {
     "likes": 2052,
@@ -329,8 +401,10 @@
     "retweets": 248,
     "quotes": 269,
     "bookmarks": 674,
-    "impressions": 2875551,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "impressions": 2875611,
+    "author": "framer",
+    "followers": 203731,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2033566191961137591": {
     "likes": 2152,
@@ -338,26 +412,32 @@
     "retweets": 104,
     "quotes": 52,
     "bookmarks": 1681,
-    "impressions": 299588,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "impressions": 299605,
+    "author": "eikedrescher",
+    "followers": 6282,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2057178134542512476": {
-    "likes": 3494,
+    "likes": 3492,
     "replies": 330,
     "retweets": 169,
     "quotes": 86,
     "bookmarks": 850,
-    "impressions": 787215,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "impressions": 787250,
+    "author": "bchesky",
+    "followers": 1758737,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2064394146916229443": {
-    "likes": 102915,
-    "replies": 4886,
-    "retweets": 14004,
+    "likes": 102904,
+    "replies": 4885,
+    "retweets": 14002,
     "quotes": 9953,
     "bookmarks": 20984,
-    "impressions": 57810055,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "impressions": 57811832,
+    "author": "claudeai",
+    "followers": 2193308,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "1750224209324708049": {
     "likes": 505,
@@ -365,8 +445,10 @@
     "retweets": 34,
     "quotes": 27,
     "bookmarks": 161,
-    "impressions": 91276,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "impressions": 91286,
+    "author": "tryamie",
+    "followers": 20117,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2028502791237284067": {
     "likes": 11,
@@ -374,35 +456,43 @@
     "retweets": 2,
     "quotes": 0,
     "bookmarks": 0,
-    "impressions": 421,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "impressions": 422,
+    "author": "Navan",
+    "followers": 65620,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2029180822838759703": {
-    "likes": 6741,
+    "likes": 6740,
     "replies": 290,
-    "retweets": 550,
+    "retweets": 549,
     "quotes": 472,
-    "bookmarks": 6377,
-    "impressions": 2464776,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 6376,
+    "impressions": 2464825,
+    "author": "raycast",
+    "followers": 100998,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2070137108174365141": {
-    "likes": 873,
+    "likes": 875,
     "replies": 64,
     "retweets": 24,
     "quotes": 27,
-    "bookmarks": 371,
-    "impressions": 239700,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 372,
+    "impressions": 240288,
+    "author": "joshm",
+    "followers": 94584,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2038670159259619644": {
-    "likes": 3076,
+    "likes": 3077,
     "replies": 201,
-    "retweets": 408,
+    "retweets": 409,
     "quotes": 272,
-    "bookmarks": 1291,
-    "impressions": 1260558,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 1292,
+    "impressions": 1260626,
+    "author": "ivanhzhao",
+    "followers": 89372,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2072003433926676508": {
     "likes": 574,
@@ -410,26 +500,32 @@
     "retweets": 47,
     "quotes": 19,
     "bookmarks": 401,
-    "impressions": 798805,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "impressions": 798886,
+    "author": "interfere_",
+    "followers": 3264,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2072342803787702422": {
-    "likes": 9233,
+    "likes": 9229,
     "replies": 463,
-    "retweets": 912,
+    "retweets": 913,
     "quotes": 284,
-    "bookmarks": 4135,
-    "impressions": 33103323,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 4133,
+    "impressions": 33103399,
+    "author": "SpaceXSI",
+    "followers": 2100618,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2073116662602342734": {
-    "likes": 1920,
+    "likes": 1918,
     "replies": 81,
     "retweets": 83,
     "quotes": 30,
     "bookmarks": 3153,
-    "impressions": 407188,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "impressions": 407221,
+    "author": "jerryliu",
+    "followers": 1403,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2075253825494237660": {
     "likes": 23676,
@@ -437,17 +533,21 @@
     "retweets": 2832,
     "quotes": 1552,
     "bookmarks": 6262,
-    "impressions": 8703658,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "impressions": 8703850,
+    "author": "BerntBornich",
+    "followers": 161121,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2075274271845404744": {
-    "likes": 21550,
+    "likes": 21547,
     "replies": 1303,
-    "retweets": 2182,
-    "quotes": 1009,
-    "bookmarks": 5662,
-    "impressions": 16127513,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "retweets": 2183,
+    "quotes": 1008,
+    "bookmarks": 5664,
+    "impressions": 16127810,
+    "author": "OpenAI",
+    "followers": 5688389,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2069828784723771583": {
     "likes": 697,
@@ -464,17 +564,21 @@
     "retweets": 42,
     "quotes": 12,
     "bookmarks": 400,
-    "impressions": 68176,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "impressions": 68185,
+    "author": "nicolasosharp",
+    "followers": 5556,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2074907025537224840": {
-    "likes": 24214,
+    "likes": 24211,
     "replies": 1242,
-    "retweets": 2183,
+    "retweets": 2181,
     "quotes": 1854,
-    "bookmarks": 6302,
-    "impressions": 8507012,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 6301,
+    "impressions": 8507411,
+    "author": "OpenAI",
+    "followers": 5688389,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2074911381141209259": {
     "likes": 180,
@@ -482,17 +586,21 @@
     "retweets": 13,
     "quotes": 4,
     "bookmarks": 113,
-    "impressions": 31984,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "impressions": 31999,
+    "author": "ayushswrites",
+    "followers": 17881,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2077821890207547467": {
-    "likes": 30056,
+    "likes": 30045,
     "replies": 734,
-    "retweets": 2606,
+    "retweets": 2605,
     "quotes": 958,
-    "bookmarks": 6747,
-    "impressions": 10451839,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 6745,
+    "impressions": 10452051,
+    "author": "Kimi_Moonshot",
+    "followers": 398480,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2082149144710336976": {
     "likes": 8416,
@@ -504,13 +612,15 @@
     "fetchedAt": "2026-08-11T19:28:59.399Z"
   },
   "2082496843368255985": {
-    "likes": 2225,
+    "likes": 2226,
     "replies": 148,
     "retweets": 140,
     "quotes": 128,
     "bookmarks": 1666,
-    "impressions": 1005693,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "impressions": 1005805,
+    "author": "Replit",
+    "followers": 241416,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2066913888449298562": {
     "likes": 943,
@@ -518,44 +628,54 @@
     "retweets": 58,
     "quotes": 25,
     "bookmarks": 848,
-    "impressions": 234546,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "impressions": 234585,
+    "author": "whop",
+    "followers": 132500,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2079194326622470180": {
-    "likes": 15216,
+    "likes": 15221,
     "replies": 1163,
     "retweets": 699,
     "quotes": 1715,
-    "bookmarks": 5544,
-    "impressions": 19237917,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 5541,
+    "impressions": 19238010,
+    "author": "avstorm",
+    "followers": 204319,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2074502671600672930": {
-    "likes": 2764,
+    "likes": 2766,
     "replies": 315,
     "retweets": 169,
     "quotes": 232,
-    "bookmarks": 1979,
-    "impressions": 1410819,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 1978,
+    "impressions": 1411040,
+    "author": "erenbali",
+    "followers": 81556,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "1970115256614883470": {
-    "likes": 1202,
+    "likes": 1201,
     "replies": 101,
     "retweets": 58,
     "quotes": 70,
     "bookmarks": 812,
-    "impressions": 1490488,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "impressions": 1490490,
+    "author": "awwstn",
+    "followers": 13435,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2087224798078517251": {
-    "likes": 39414,
-    "replies": 3734,
+    "likes": 39408,
+    "replies": 3731,
     "retweets": 4499,
     "quotes": 3482,
-    "bookmarks": 16292,
-    "impressions": 59027679,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 16294,
+    "impressions": 59032329,
+    "author": "bot",
+    "followers": 616570,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2087525329132814524": {
     "likes": 2727,
@@ -563,35 +683,43 @@
     "retweets": 270,
     "quotes": 232,
     "bookmarks": 712,
-    "impressions": 1121084,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "impressions": 1121126,
+    "author": "coderabbitai",
+    "followers": 50111,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2087479640952836349": {
-    "likes": 1961,
-    "replies": 190,
+    "likes": 1960,
+    "replies": 189,
     "retweets": 106,
     "quotes": 183,
     "bookmarks": 343,
-    "impressions": 518338,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "impressions": 518375,
+    "author": "Lovable",
+    "followers": 160437,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "1976657115633868884": {
-    "likes": 4117,
+    "likes": 4116,
     "replies": 153,
     "retweets": 121,
     "quotes": 112,
-    "bookmarks": 1519,
-    "impressions": 825102,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 1520,
+    "impressions": 825141,
+    "author": "tjcages",
+    "followers": 8322,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2087945405212282980": {
-    "likes": 5189,
+    "likes": 5187,
     "replies": 85,
     "retweets": 327,
     "quotes": 149,
-    "bookmarks": 1598,
-    "impressions": 546105,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 1597,
+    "impressions": 546138,
+    "author": "avstorm",
+    "followers": 204319,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2088683791858729226": {
     "likes": 8,
@@ -599,80 +727,98 @@
     "retweets": 0,
     "quotes": 0,
     "bookmarks": 7,
-    "impressions": 346,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "impressions": 352,
+    "author": "illumirati_",
+    "followers": 253,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2087996577227124775": {
-    "likes": 2417,
+    "likes": 2415,
     "replies": 187,
     "retweets": 160,
     "quotes": 158,
-    "bookmarks": 1324,
-    "impressions": 824074,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 1326,
+    "impressions": 824715,
+    "author": "AriX",
+    "followers": 33650,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2092337179607572694": {
-    "likes": 4105,
+    "likes": 4104,
     "replies": 480,
     "retweets": 246,
     "quotes": 174,
-    "bookmarks": 4225,
-    "impressions": 1080180,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 4223,
+    "impressions": 1081087,
+    "author": "dudufolio",
+    "followers": 22451,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2092240033273049107": {
-    "likes": 13543,
+    "likes": 13537,
     "replies": 136,
     "retweets": 353,
     "quotes": 357,
     "bookmarks": 1492,
-    "impressions": 11408384,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "impressions": 11408464,
+    "author": "aaronp613",
+    "followers": 44361,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2092279738396201023": {
-    "likes": 1653,
+    "likes": 1654,
     "replies": 181,
     "retweets": 107,
     "quotes": 79,
     "bookmarks": 2075,
-    "impressions": 1691004,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "impressions": 1691119,
+    "author": "samdblond",
+    "followers": 29418,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2090123297518391318": {
-    "likes": 3988,
+    "likes": 3990,
     "replies": 410,
     "retweets": 195,
     "quotes": 182,
-    "bookmarks": 1737,
-    "impressions": 2241026,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 1735,
+    "impressions": 2241704,
+    "author": "AkshayNarisetti",
+    "followers": 40729,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2095595741528125780": {
-    "likes": 336977,
-    "replies": 9108,
-    "retweets": 34959,
-    "quotes": 26663,
-    "bookmarks": 98806,
-    "impressions": 140344097,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "likes": 337025,
+    "replies": 9105,
+    "retweets": 34953,
+    "quotes": 26671,
+    "bookmarks": 98793,
+    "impressions": 140555018,
+    "author": "OpenAI",
+    "followers": 5688389,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2094848572143407483": {
-    "likes": 65012,
-    "replies": 2829,
-    "retweets": 7224,
+    "likes": 65010,
+    "replies": 2827,
+    "retweets": 7227,
     "quotes": 4815,
-    "bookmarks": 9374,
-    "impressions": 21182127,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 9368,
+    "impressions": 21183789,
+    "author": "claudeai",
+    "followers": 2193308,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2094839756329041984": {
-    "likes": 32281,
+    "likes": 32277,
     "replies": 771,
     "retweets": 3462,
     "quotes": 1537,
-    "bookmarks": 19148,
-    "impressions": 10939439,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 19140,
+    "impressions": 10940892,
+    "author": "theworldlabs",
+    "followers": 126153,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2097689732826214434": {
     "likes": 114,
@@ -680,80 +826,98 @@
     "retweets": 5,
     "quotes": 7,
     "bookmarks": 158,
-    "impressions": 39304,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "impressions": 39307,
+    "author": "linear_magazine",
+    "followers": 61431,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2101019876269973593": {
-    "likes": 4826,
+    "likes": 4827,
     "replies": 592,
     "retweets": 493,
     "quotes": 459,
-    "bookmarks": 5851,
-    "impressions": 6266411,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 5850,
+    "impressions": 6266785,
+    "author": "RohanNayak2",
+    "followers": 14637,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2100262886916358361": {
-    "likes": 4965,
+    "likes": 4968,
     "replies": 182,
     "retweets": 372,
     "quotes": 270,
-    "bookmarks": 5952,
-    "impressions": 2346953,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 5950,
+    "impressions": 2347225,
+    "author": "ElevenLabs",
+    "followers": 218250,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2119867114450268322": {
-    "likes": 96407,
-    "replies": 3208,
+    "likes": 96412,
+    "replies": 3207,
     "retweets": 9224,
-    "quotes": 6972,
-    "bookmarks": 15761,
-    "impressions": 21488503,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "quotes": 6973,
+    "bookmarks": 15764,
+    "impressions": 21499221,
+    "author": "claudeai",
+    "followers": 2193308,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2117720852821385417": {
     "likes": 391,
     "replies": 40,
     "retweets": 20,
     "quotes": 8,
-    "bookmarks": 921,
-    "impressions": 50268,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 920,
+    "impressions": 50293,
+    "author": "c_emile_c",
+    "followers": 1252,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2116198463847408066": {
-    "likes": 26041,
-    "replies": 2367,
-    "retweets": 2807,
-    "quotes": 2748,
-    "bookmarks": 12514,
-    "impressions": 12255538,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "likes": 26043,
+    "replies": 2364,
+    "retweets": 2809,
+    "quotes": 2750,
+    "bookmarks": 12512,
+    "impressions": 12258532,
+    "author": "AarushYadav47",
+    "followers": 9041,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2105327145085968646": {
-    "likes": 3932,
+    "likes": 3931,
     "replies": 296,
     "retweets": 252,
     "quotes": 299,
-    "bookmarks": 2656,
-    "impressions": 2028771,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 2655,
+    "impressions": 2028953,
+    "author": "samterris",
+    "followers": 3460,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2113316147512897982": {
-    "likes": 5723,
+    "likes": 5724,
     "replies": 467,
     "retweets": 369,
     "quotes": 156,
-    "bookmarks": 7178,
-    "impressions": 885630,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 7177,
+    "impressions": 885831,
+    "author": "davidim",
+    "followers": 12864,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2104980481876070819": {
-    "likes": 17789,
+    "likes": 17780,
     "replies": 1193,
     "retweets": 1078,
     "quotes": 1241,
     "bookmarks": 2610,
-    "impressions": 7401154,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "impressions": 7401483,
+    "author": "OpenAI",
+    "followers": 5688389,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2110729695902003295": {
     "likes": 350,
@@ -761,26 +925,32 @@
     "retweets": 29,
     "quotes": 10,
     "bookmarks": 220,
-    "impressions": 33566,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "impressions": 33576,
+    "author": "SaiVamshi1818",
+    "followers": 170,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2110748819847630872": {
-    "likes": 1136,
+    "likes": 1137,
     "replies": 222,
     "retweets": 90,
     "quotes": 74,
-    "bookmarks": 812,
-    "impressions": 708907,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 815,
+    "impressions": 709217,
+    "author": "ridd_design",
+    "followers": 78134,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2102429594804429138": {
-    "likes": 7626,
+    "likes": 7625,
     "replies": 227,
     "retweets": 481,
     "quotes": 224,
-    "bookmarks": 12530,
-    "impressions": 1901742,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 12525,
+    "impressions": 1902249,
+    "author": "trymirage",
+    "followers": 27502,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2089353435397116280": {
     "likes": 1703,
@@ -788,17 +958,21 @@
     "retweets": 166,
     "quotes": 57,
     "bookmarks": 928,
-    "impressions": 337148,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "impressions": 337179,
+    "author": "ElevenLabs",
+    "followers": 218250,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2090817187900780961": {
-    "likes": 9361,
+    "likes": 9368,
     "replies": 185,
-    "retweets": 860,
+    "retweets": 861,
     "quotes": 86,
-    "bookmarks": 14959,
-    "impressions": 1384313,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 14966,
+    "impressions": 1385421,
+    "author": "MengTo",
+    "followers": 195385,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2112947634365415839": {
     "likes": 86,
@@ -806,62 +980,76 @@
     "retweets": 5,
     "quotes": 4,
     "bookmarks": 39,
-    "impressions": 9982,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "impressions": 9993,
+    "author": "TownAI",
+    "followers": 6066,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2120520611319730205": {
-    "likes": 1143,
+    "likes": 1142,
     "replies": 23,
     "retweets": 78,
     "quotes": 21,
     "bookmarks": 344,
-    "impressions": 59350,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "impressions": 59380,
+    "author": "avstorm",
+    "followers": 204319,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2128097126182010957": {
-    "likes": 1678,
+    "likes": 1677,
     "replies": 158,
     "retweets": 77,
     "quotes": 124,
-    "bookmarks": 3276,
-    "impressions": 402062,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "bookmarks": 3275,
+    "impressions": 402862,
+    "author": "treg_ai",
+    "followers": 20330,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2128539484669256068": {
-    "likes": 1061,
+    "likes": 1059,
     "replies": 102,
     "retweets": 199,
     "quotes": 47,
-    "bookmarks": 108,
-    "impressions": 178865,
-    "fetchedAt": "2026-12-15T19:13:34.905Z"
+    "bookmarks": 109,
+    "impressions": 179477,
+    "author": "Starknet",
+    "followers": 356592,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2128542537535365125": {
-    "likes": 12834,
-    "replies": 522,
-    "retweets": 1286,
+    "likes": 12838,
+    "replies": 523,
+    "retweets": 1285,
     "quotes": 536,
-    "bookmarks": 6191,
-    "impressions": 1209181,
-    "fetchedAt": "2026-12-15T19:13:34.905Z"
+    "bookmarks": 6194,
+    "impressions": 1213147,
+    "author": "mitchellh",
+    "followers": 253794,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2128534812440797200": {
     "likes": 633,
     "replies": 113,
     "retweets": 55,
     "quotes": 73,
-    "bookmarks": 297,
-    "impressions": 1031127,
-    "fetchedAt": "2026-12-15T19:13:34.905Z"
+    "bookmarks": 296,
+    "impressions": 1031286,
+    "author": "baranatas",
+    "followers": 349,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2128999039001915859": {
-    "likes": 19516,
+    "likes": 19519,
     "replies": 1715,
     "retweets": 2496,
-    "quotes": 1064,
-    "bookmarks": 14641,
-    "impressions": 4097732,
-    "fetchedAt": "2026-12-15T19:13:34.905Z"
+    "quotes": 1066,
+    "bookmarks": 14639,
+    "impressions": 4099735,
+    "author": "viemccoy",
+    "followers": 48335,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2082874614695215306": {
     "likes": 326,
@@ -869,125 +1057,153 @@
     "retweets": 38,
     "quotes": 27,
     "bookmarks": 403,
-    "impressions": 121938,
-    "fetchedAt": "2026-12-15T19:13:34.905Z"
+    "impressions": 121945,
+    "author": "unreelclip",
+    "followers": 740,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2129733723381706938": {
-    "likes": 13445,
+    "likes": 13446,
     "replies": 419,
-    "retweets": 1416,
-    "quotes": 831,
-    "bookmarks": 7556,
-    "impressions": 1835864,
-    "fetchedAt": "2026-12-15T19:13:34.905Z"
+    "retweets": 1414,
+    "quotes": 832,
+    "bookmarks": 7561,
+    "impressions": 1838695,
+    "author": "lexifinadotcom",
+    "followers": 4211,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2121023548731142460": {
-    "likes": 2500,
+    "likes": 2514,
     "replies": 145,
-    "retweets": 64,
+    "retweets": 66,
     "quotes": 38,
-    "bookmarks": 518,
-    "impressions": 253951,
-    "fetchedAt": "2026-12-15T19:13:34.905Z"
+    "bookmarks": 526,
+    "impressions": 261897,
+    "author": "heyclicky",
+    "followers": 19588,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2130347878157889653": {
-    "likes": 18613,
-    "replies": 499,
-    "retweets": 1665,
+    "likes": 18620,
+    "replies": 502,
+    "retweets": 1661,
     "quotes": 736,
-    "bookmarks": 5405,
-    "impressions": 1372188,
-    "fetchedAt": "2026-12-15T19:13:34.905Z"
+    "bookmarks": 5403,
+    "impressions": 1375356,
+    "author": "NanoBanana",
+    "followers": 166453,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2130385992041599239": {
-    "likes": 6586,
-    "replies": 496,
-    "retweets": 302,
-    "quotes": 171,
-    "bookmarks": 2639,
-    "impressions": 713400,
-    "fetchedAt": "2026-12-09T22:02:19.449Z"
+    "likes": 6910,
+    "replies": 513,
+    "retweets": 315,
+    "quotes": 186,
+    "bookmarks": 2736,
+    "impressions": 805021,
+    "author": "nikitabier",
+    "followers": 1361573,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2130331582435307988": {
-    "likes": 3824,
-    "replies": 78,
-    "retweets": 163,
-    "quotes": 17,
-    "bookmarks": 1507,
-    "impressions": 265191,
-    "fetchedAt": "2026-12-09T22:02:19.449Z"
+    "likes": 4183,
+    "replies": 88,
+    "retweets": 186,
+    "quotes": 19,
+    "bookmarks": 1650,
+    "impressions": 300563,
+    "author": "berktugmutlu",
+    "followers": 2123,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2130738235211129256": {
-    "likes": 10819,
-    "replies": 472,
-    "retweets": 616,
-    "quotes": 663,
-    "bookmarks": 5213,
-    "impressions": 1244878,
-    "fetchedAt": "2026-12-09T22:02:19.449Z"
+    "likes": 26326,
+    "replies": 1098,
+    "retweets": 1963,
+    "quotes": 1854,
+    "bookmarks": 16038,
+    "impressions": 6533100,
+    "author": "claudeai",
+    "followers": 2193308,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2130695117954535564": {
-    "likes": 7463,
-    "replies": 330,
-    "retweets": 768,
-    "quotes": 296,
-    "bookmarks": 2618,
-    "impressions": 355645,
-    "fetchedAt": "2026-12-09T22:02:19.449Z"
+    "likes": 16416,
+    "replies": 613,
+    "retweets": 1812,
+    "quotes": 683,
+    "bookmarks": 6473,
+    "impressions": 1511346,
+    "author": "nabihasaklayen",
+    "followers": 13634,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2130695211269623915": {
-    "likes": 592,
-    "replies": 52,
-    "retweets": 52,
-    "quotes": 67,
-    "bookmarks": 457,
-    "impressions": 181067,
-    "fetchedAt": "2026-12-09T22:02:19.449Z"
+    "likes": 1145,
+    "replies": 123,
+    "retweets": 105,
+    "quotes": 141,
+    "bookmarks": 880,
+    "impressions": 404311,
+    "author": "ElevenLabs",
+    "followers": 218250,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2130784613756723624": {
-    "likes": 8091,
-    "replies": 147,
-    "retweets": 344,
-    "quotes": 81,
-    "bookmarks": 1837,
-    "impressions": 1767401,
-    "fetchedAt": "2026-12-11T16:56:12.088Z"
+    "likes": 9106,
+    "replies": 157,
+    "retweets": 368,
+    "quotes": 84,
+    "bookmarks": 2032,
+    "impressions": 2115029,
+    "author": "whop",
+    "followers": 132500,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2130708995627507861": {
-    "likes": 7503,
-    "replies": 323,
-    "retweets": 761,
-    "quotes": 324,
-    "bookmarks": 7536,
-    "impressions": 712376,
-    "fetchedAt": "2026-12-11T16:56:12.088Z"
+    "likes": 7554,
+    "replies": 328,
+    "retweets": 768,
+    "quotes": 335,
+    "bookmarks": 7529,
+    "impressions": 748390,
+    "author": "ideogram_ai",
+    "followers": 79456,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2131038681184280668": {
-    "likes": 658,
-    "replies": 126,
-    "retweets": 29,
-    "quotes": 20,
-    "bookmarks": 809,
-    "impressions": 81194,
-    "fetchedAt": "2026-12-11T16:56:12.088Z"
+    "likes": 710,
+    "replies": 138,
+    "retweets": 35,
+    "quotes": 22,
+    "bookmarks": 886,
+    "impressions": 99856,
+    "author": "linuz90",
+    "followers": 22288,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2131090969177334183": {
-    "likes": 25415,
-    "replies": 1372,
-    "retweets": 1897,
-    "quotes": 2067,
-    "bookmarks": 8959,
-    "impressions": 4931479,
-    "fetchedAt": "2026-12-11T16:56:12.088Z"
+    "likes": 27453,
+    "replies": 1583,
+    "retweets": 2077,
+    "quotes": 2313,
+    "bookmarks": 9464,
+    "impressions": 5966154,
+    "author": "claudeai",
+    "followers": 2193308,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2131168050133213470": {
-    "likes": 579,
-    "replies": 40,
-    "retweets": 44,
-    "quotes": 9,
-    "bookmarks": 335,
-    "impressions": 24895,
-    "fetchedAt": "2026-12-11T16:56:12.088Z"
+    "likes": 679,
+    "replies": 41,
+    "retweets": 53,
+    "quotes": 11,
+    "bookmarks": 487,
+    "impressions": 36377,
+    "author": "RhysSullivan",
+    "followers": 67289,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2131392983048335649": {
     "likes": 126,
@@ -999,129 +1215,157 @@
     "fetchedAt": "2026-12-11T18:08:35.014Z"
   },
   "2131466959531442389": {
-    "likes": 40915,
-    "replies": 1922,
-    "retweets": 3913,
-    "quotes": 3596,
-    "bookmarks": 8982,
-    "impressions": 4440186,
-    "fetchedAt": "2026-12-11T21:54:25.034Z"
+    "likes": 92508,
+    "replies": 3754,
+    "retweets": 9094,
+    "quotes": 7446,
+    "bookmarks": 22801,
+    "impressions": 20128178,
+    "author": "OpenAI",
+    "followers": 5688389,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2066821687459668421": {
-    "likes": 192,
+    "likes": 194,
     "replies": 12,
     "retweets": 12,
-    "quotes": 9,
-    "bookmarks": 250,
-    "impressions": 47453,
-    "fetchedAt": "2026-12-12T12:25:48.635Z"
+    "quotes": 10,
+    "bookmarks": 253,
+    "impressions": 48027,
+    "author": "mobbin",
+    "followers": 32463,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2129976763845333222": {
-    "likes": 8462,
-    "replies": 466,
-    "retweets": 394,
+    "likes": 8471,
+    "replies": 467,
+    "retweets": 393,
     "quotes": 213,
-    "bookmarks": 5083,
-    "impressions": 1314680,
-    "fetchedAt": "2026-12-14T15:49:42.162Z"
+    "bookmarks": 5086,
+    "impressions": 1319404,
+    "author": "ndrewpignanelli",
+    "followers": 21960,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2107549434280284460": {
-    "likes": 2855,
+    "likes": 2858,
     "replies": 230,
-    "retweets": 80,
+    "retweets": 79,
     "quotes": 59,
-    "bookmarks": 3991,
-    "impressions": 664076,
-    "fetchedAt": "2026-12-14T18:24:41.398Z"
+    "bookmarks": 3992,
+    "impressions": 664480,
+    "author": "ky__zo",
+    "followers": 23416,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2132498355225833574": {
-    "likes": 826,
-    "replies": 54,
-    "retweets": 73,
-    "quotes": 38,
-    "bookmarks": 300,
-    "impressions": 381680,
-    "fetchedAt": "2026-12-14T18:57:29.258Z"
+    "likes": 3816,
+    "replies": 137,
+    "retweets": 237,
+    "quotes": 91,
+    "bookmarks": 1397,
+    "impressions": 2985663,
+    "author": "whop",
+    "followers": 132500,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2132557293476823050": {
-    "likes": 5383,
-    "replies": 409,
-    "retweets": 547,
-    "quotes": 662,
-    "bookmarks": 1044,
-    "impressions": 228152,
-    "fetchedAt": "2026-12-14T19:41:42.874Z"
+    "likes": 122973,
+    "replies": 5410,
+    "retweets": 12238,
+    "quotes": 14569,
+    "bookmarks": 47318,
+    "impressions": 36990798,
+    "author": "OpenAI",
+    "followers": 5688389,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2122745908614037906": {
-    "likes": 481,
+    "likes": 482,
     "replies": 21,
     "retweets": 21,
     "quotes": 26,
-    "bookmarks": 265,
-    "impressions": 81343,
-    "fetchedAt": "2026-12-14T20:12:17.682Z"
+    "bookmarks": 267,
+    "impressions": 81450,
+    "author": "meetgranola",
+    "followers": 29093,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2132534185260630093": {
-    "likes": 85,
-    "replies": 27,
-    "retweets": 11,
-    "quotes": 1,
-    "bookmarks": 114,
-    "impressions": 4485,
-    "fetchedAt": "2026-12-14T20:24:54.669Z"
+    "likes": 1448,
+    "replies": 78,
+    "retweets": 73,
+    "quotes": 17,
+    "bookmarks": 2867,
+    "impressions": 102660,
+    "author": "dennismuellr",
+    "followers": 20473,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2132582066567123369": {
-    "likes": 9359,
-    "replies": 1830,
-    "retweets": 693,
-    "quotes": 484,
-    "bookmarks": 4147,
-    "impressions": 3774483,
-    "fetchedAt": "2026-12-15T09:01:01.343Z"
+    "likes": 11770,
+    "replies": 2580,
+    "retweets": 915,
+    "quotes": 702,
+    "bookmarks": 5523,
+    "impressions": 8518518,
+    "author": "bot",
+    "followers": 616570,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2132520998893129946": {
-    "likes": 4408,
-    "replies": 433,
-    "retweets": 507,
-    "quotes": 478,
-    "bookmarks": 3501,
-    "impressions": 2566986,
-    "fetchedAt": "2026-12-15T09:36:10.058Z"
+    "likes": 5330,
+    "replies": 516,
+    "retweets": 584,
+    "quotes": 532,
+    "bookmarks": 4449,
+    "impressions": 6584830,
+    "author": "FishAudio",
+    "followers": 41183,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2122407657344762214": {
-    "likes": 2165,
+    "likes": 2168,
     "replies": 256,
     "retweets": 99,
     "quotes": 73,
-    "bookmarks": 1115,
-    "impressions": 166367,
-    "fetchedAt": "2026-12-15T09:58:17.411Z"
+    "bookmarks": 1119,
+    "impressions": 166846,
+    "author": "stephenhaney",
+    "followers": 22825,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2123099914200862828": {
-    "likes": 1781,
+    "likes": 1780,
     "replies": 743,
-    "retweets": 531,
+    "retweets": 532,
     "quotes": 80,
-    "bookmarks": 1372,
-    "impressions": 3725978,
-    "fetchedAt": "2026-12-15T13:54:59.352Z"
+    "bookmarks": 1370,
+    "impressions": 3726281,
+    "author": "carolinedclark",
+    "followers": 5359,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2132886764851462572": {
-    "likes": 179,
-    "replies": 36,
-    "retweets": 19,
-    "quotes": 11,
-    "bookmarks": 43,
-    "impressions": 2993,
-    "fetchedAt": "2026-12-15T17:30:46.634Z"
+    "likes": 2170,
+    "replies": 225,
+    "retweets": 120,
+    "quotes": 97,
+    "bookmarks": 1278,
+    "impressions": 191376,
+    "author": "stephenhaney",
+    "followers": 22825,
+    "fetchedAt": "2026-12-16T13:49:37.220Z"
   },
   "2132904801696391255": {
-    "likes": 258,
-    "replies": 18,
-    "retweets": 26,
-    "quotes": 21,
-    "bookmarks": 117,
-    "impressions": 8507,
-    "fetchedAt": "2026-12-15T19:13:34.905Z"
+    "likes": 951,
+    "replies": 43,
+    "retweets": 71,
+    "quotes": 34,
+    "bookmarks": 666,
+    "impressions": 67975,
+    "author": "QuiverAI",
+    "followers": 25344,
+    "fetchedAt": "2026-12-16T13:50:32.413Z"
   }
 }
