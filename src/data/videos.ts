@@ -2687,6 +2687,29 @@ export const videos: Video[] = [
     featured: false,
     publishedDate: '2026-12-15',
   },
+  {
+    id: '127',
+    slug: 'mobile-apps',
+    companySlug: 'lovable',
+    title: 'Lovable Mobile Apps',
+    company: 'Lovable',
+    companyLogoUrl: 'https://img.logo.dev/lovable.dev?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark',
+    companyFounded: 2023,
+    description: 'Lovable now builds native iOS and Android apps — convert an existing web app or start from a prompt, test it on real devices, then walk through a guided App Store and Google Play submission. Idea to app store, without leaving Lovable.',
+    videoUrl: 'https://stream.mux.com/4HEagAd01QWt8yerNsLjmEpX01hDpIJmcNWKwjnBbWD100.m3u8',
+    thumbnailUrl: 'https://image.mux.com/4HEagAd01QWt8yerNsLjmEpX01hDpIJmcNWKwjnBbWD100/thumbnail.webp?time=5',
+    duration: 57,
+    aspectRatio: '16:9',
+    websiteUrl: 'https://lovable.dev',
+    twitterUrl: 'https://x.com/lovable',
+    sourceUrl: 'https://x.com/felixhhaas/status/2133562936392048767',
+    credits: [
+      { role: 'In-house', name: 'Lovable', handle: 'lovable', url: 'https://lovable.dev', bio: 'Lovable is the AI app builder — describe what you want and it builds, fixes and ships full-stack apps, now including native iOS and Android.', contactUrl: 'https://x.com/lovable', imageUrl: 'https://img.logo.dev/lovable.dev?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark', twitterHandle: 'lovable' },
+      { role: 'In-house', name: 'Felix Haas', handle: 'felixhhaas', url: 'https://x.com/felixhhaas', bio: 'Designer at Lovable, who shared the native mobile apps launch.', contactUrl: 'https://x.com/felixhhaas', imageUrl: 'https://unavatar.io/x/felixhhaas', twitterHandle: 'felixhhaas' }
+    ],
+    featured: false,
+    publishedDate: '2026-12-17',
+  },
   // INGEST_ANCHOR — scripts/ingest.mjs inserts new video drafts above this line. Keep it.
 ]
 

@@ -8348,5 +8348,86 @@
       "#fdfafa"
     ],
     "lightDark": "light"
+  },
+  "127": {
+    "launchType": "feature-release",
+    "styleTags": [
+      "3d-render",
+      "motion-graphics",
+      "kinetic-typography",
+      "product-ui",
+      "screen-recording"
+    ],
+    "visualSummary": "A dark, glossy music-driven piece in Lovable's blue-to-pink-to-orange gradient: a macro sweep along a rendered phone's edge resolves into the heart app icon, then oversized kinetic type ('Mobile apps are here', 'Convert existing apps', 'Or start from scratch') alternates with floating 3D app icons, fanned-out app screens and real Lovable editor footage of a phone preview. A step-by-step App Store submission sequence for a sample 'InColor' app — record, listing, screenshots, review checklist — leads to 'The easiest way from idea to app store' and a minimal Lovable end card.",
+    "onScreenText": [
+      {
+        "time": 7,
+        "text": "Mobile apps are here"
+      },
+      {
+        "time": 15,
+        "text": "Convert existing apps"
+      },
+      {
+        "time": 20,
+        "text": "Or start from scratch"
+      },
+      {
+        "time": 23,
+        "text": "What's the vision, Maya?"
+      },
+      {
+        "time": 28,
+        "text": "Test on real devices"
+      },
+      {
+        "time": 32,
+        "text": "Ship directly to App Store & Google Play"
+      },
+      {
+        "time": 36,
+        "text": "Step 1 — Create app record"
+      },
+      {
+        "time": 38,
+        "text": "Step 2 — Write the listing"
+      },
+      {
+        "time": 40,
+        "text": "Step 3 — Screenshots & preview"
+      },
+      {
+        "time": 42,
+        "text": "Review"
+      },
+      {
+        "time": 50,
+        "text": "The easiest way from idea to app store"
+      },
+      {
+        "time": 55,
+        "text": "Lovable"
+      }
+    ],
+    "pacing": {
+      "cuts": 17,
+      "cutsPerMinute": 17.9,
+      "avgShotSeconds": 3.2
+    },
+    "audio": {
+      "hasAudio": true,
+      "hasSpeech": false,
+      "speechShare": 0,
+      "language": null,
+      "hasMusic": true
+    },
+    "palette": [
+      "#010101",
+      "#9582aa",
+      "#201c37",
+      "#150312",
+      "#000102"
+    ],
+    "lightDark": "dark"
   }
 }

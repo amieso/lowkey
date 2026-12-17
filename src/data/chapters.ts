@@ -896,6 +896,12 @@ const videoChapters: Record<string, Chapter[]> = {
     { id: 'c3', title: 'Create, Extend, Manage', startTime: 28, beat: 'in-action' },
     { id: 'c4', title: 'QuiverAI Icons', startTime: 40, beat: 'cta' },
   ],
+  '127': [ // Lovable — Lovable Mobile Apps (57s)
+    { id: 'c1', title: 'Mobile Apps Are Here', startTime: 0, beat: 'hook' },
+    { id: 'c2', title: 'Convert or Start Fresh', startTime: 15, beat: 'solution' },
+    { id: 'c3', title: 'Guided Store Submission', startTime: 32, beat: 'in-action' },
+    { id: 'c4', title: 'Idea to App Store', startTime: 50, beat: 'cta' },
+  ],
 }
 
 export function getChaptersForVideo(videoId: string): Chapter[] {

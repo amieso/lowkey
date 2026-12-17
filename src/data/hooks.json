@@ -866,5 +866,12 @@
     "namedAt": null,
     "opening": "Dot-matrix glyphs morph beside \"There is a symbol for almost everything\" before kinetic type takes over.",
     "line": "There is a symbol for almost everything"
+  },
+  "127": {
+    "hookType": "tease",
+    "shownAt": null,
+    "namedAt": 5,
+    "opening": "A camera glides along a dark phone's edge as a blue-pink gradient glows across its screen.",
+    "line": null
   }
 }
