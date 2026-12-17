@@ -880,5 +880,12 @@
     "namedAt": 3,
     "opening": "\"Introducing\" types out among floating model output cards, claims the best prices in AI, then reveals Krea API.",
     "line": "Introducing the best prices in AI"
+  },
+  "129": {
+    "hookType": "story",
+    "shownAt": 7.25,
+    "namedAt": null,
+    "opening": "A man walks into an empty grey studio and sits on a lone chair to address the camera.",
+    "line": "7 years ago, Peter and I started to build the launcher…"
   }
 }

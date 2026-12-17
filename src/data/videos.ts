@@ -2732,6 +2732,28 @@ export const videos: Video[] = [
     featured: false,
     publishedDate: '2026-12-14',
   },
+  {
+    id: '129',
+    slug: 'agents',
+    companySlug: 'raycast',
+    title: 'Raycast Agents',
+    company: 'Raycast',
+    companyLogoUrl: 'https://img.logo.dev/raycast.com?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark',
+    companyFounded: 2020,
+    description: 'Seven years after its launcher, Raycast ships Raycast Agents — a standalone app for working with AI agents that writes code, creates documents and plugs into your tools, with shared projects so every teammate\'s agent learns what the team has solved.',
+    videoUrl: 'https://stream.mux.com/2nQNXyBqJtNJehoUMhqc4njZdjh00NaMM902VcdYsHwD8.m3u8',
+    thumbnailUrl: 'https://image.mux.com/2nQNXyBqJtNJehoUMhqc4njZdjh00NaMM902VcdYsHwD8/thumbnail.webp?time=5',
+    duration: 124,
+    aspectRatio: '16:9',
+    websiteUrl: 'https://raycast.com',
+    twitterUrl: 'https://x.com/raycast',
+    sourceUrl: 'https://x.com/raycast/status/2133579155639849332',
+    credits: [
+      { role: 'In-house', name: 'Raycast', handle: 'raycast', url: 'https://raycast.com', bio: 'Productivity tool that lets you control your tools with a few keystrokes — and now a standalone app for running AI agents.', contactUrl: 'https://x.com/raycast', imageUrl: 'https://img.logo.dev/raycast.com?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark', twitterHandle: 'raycast' }
+    ],
+    featured: false,
+    publishedDate: '2026-12-17',
+  },
   // INGEST_ANCHOR — scripts/ingest.mjs inserts new video drafts above this line. Keep it.
 ]
 

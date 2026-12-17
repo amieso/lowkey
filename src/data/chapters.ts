@@ -907,6 +907,14 @@ const videoChapters: Record<string, Chapter[]> = {
     { id: 'c2', title: 'Agent Setup in One Prompt', startTime: 15, beat: 'in-action' },
     { id: 'c3', title: '$5 to Get Started', startTime: 27, beat: 'cta' },
   ],
+  '129': [ // Raycast — Raycast Agents (124s)
+    { id: 'c1', title: 'Seven Years of Raycast', startTime: 0, beat: 'hook' },
+    { id: 'c2', title: 'A New App Arrives', startTime: 23, beat: 'solution' },
+    { id: 'c3', title: 'Work Lives in Chat', startTime: 38, beat: 'problem' },
+    { id: 'c4', title: 'Meet Raycast Agents', startTime: 58, beat: 'in-action' },
+    { id: 'c5', title: 'Agents Built for Teams', startTime: 70, beat: 'in-action' },
+    { id: 'c6', title: 'For the Big Things', startTime: 105, beat: 'cta' },
+  ],
 }
 
 export function getChaptersForVideo(videoId: string): Chapter[] {

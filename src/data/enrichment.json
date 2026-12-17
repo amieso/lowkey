@@ -8513,5 +8513,66 @@
       "#f6f4f5"
     ],
     "lightDark": "light"
+  },
+  "129": {
+    "launchType": "product-launch",
+    "styleTags": [
+      "talking-head",
+      "live-action",
+      "product-ui",
+      "screen-recording",
+      "mixed-media"
+    ],
+    "visualSummary": "A minimal, warm-grey studio film built around a co-founder seated on a single cantilever chair, intercut with floating Raycast launcher windows, a collage of creator clips and tweets naming Raycast their first Mac install, and clean light-mode UI of the new Agents app — project sidebar, diff view, a 'State of Coding Agents' report and a wall of integration icons. It ends pulling back to reveal the lights and crew before resolving on the Raycast Agents icon and URL.",
+    "onScreenText": [
+      {
+        "time": 18,
+        "text": "What's the first app you install on a new MacBook?"
+      },
+      {
+        "time": 19,
+        "text": "Raycast is a non negotiable"
+      },
+      {
+        "time": 60,
+        "text": "What should we work on?"
+      },
+      {
+        "time": 64,
+        "text": "11,495 PRs"
+      },
+      {
+        "time": 66,
+        "text": "The State of Coding Agents"
+      },
+      {
+        "time": 120,
+        "text": "Raycast Agents"
+      },
+      {
+        "time": 122,
+        "text": "raycast.com/agents"
+      }
+    ],
+    "pacing": {
+      "cuts": 25,
+      "cutsPerMinute": 12.1,
+      "avgShotSeconds": 4.8
+    },
+    "audio": {
+      "hasAudio": true,
+      "hasSpeech": true,
+      "speechShare": 0.94,
+      "language": "en",
+      "hasMusic": true
+    },
+    "palette": [
+      "#d4d1ca",
+      "#d1cec7",
+      "#3d3732",
+      "#c9c5be",
+      "#dedcd7"
+    ],
+    "lightDark": "light"
   }
 }

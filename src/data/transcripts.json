@@ -9523,5 +9523,190 @@
   "128": {
     "language": null,
     "segments": []
+  },
+  "129": {
+    "language": "en",
+    "segments": [
+      {
+        "start": 0,
+        "end": 10.8,
+        "text": "7 years ago, Peter and I started to build the launcher we always wanted."
+      },
+      {
+        "start": 10.8,
+        "end": 15.2,
+        "text": "It has since become a daily driver for hundreds of thousands of people, and many install it"
+      },
+      {
+        "start": 15.2,
+        "end": 16.7,
+        "text": "as their first app on their Mac."
+      },
+      {
+        "start": 16.7,
+        "end": 20.5,
+        "text": "My most used Mac app that everybody should install."
+      },
+      {
+        "start": 20.5,
+        "end": 23.7,
+        "text": "Every fresh new Mac I install at first is called Raycast."
+      },
+      {
+        "start": 23.7,
+        "end": 25.6,
+        "text": "Today, we're announcing a new app."
+      },
+      {
+        "start": 25.6,
+        "end": 29.8,
+        "text": "It's a collaborative building tool that we've been using to build all the features in Raycast"
+      },
+      {
+        "start": 29.8,
+        "end": 31.4,
+        "text": "the last several months."
+      },
+      {
+        "start": 31.4,
+        "end": 34.1,
+        "text": "Starting now, we're making it available to everyone."
+      },
+      {
+        "start": 34.1,
+        "end": 37.7,
+        "text": "And we hope it's going to become your favorite way to work with agents too."
+      },
+      {
+        "start": 37.7,
+        "end": 39.5,
+        "text": "But work is different now."
+      },
+      {
+        "start": 39.5,
+        "end": 44,
+        "text": "More and more, we see ourselves relying on a single interface, usually a chat box, completing"
+      },
+      {
+        "start": 44,
+        "end": 47.4,
+        "text": "entire tasks, sometimes for hours on end."
+      },
+      {
+        "start": 47.4,
+        "end": 51.1,
+        "text": "Everyone has their favorite chat app, sometimes even multiple ones, but we weren't really"
+      },
+      {
+        "start": 51.1,
+        "end": 53.1,
+        "text": "satisfied with any of those."
+      },
+      {
+        "start": 53.1,
+        "end": 56.1,
+        "text": "So in Raycast fashion, we decided to make our own."
+      },
+      {
+        "start": 56.1,
+        "end": 58.5,
+        "text": "This is Raycast Agents."
+      },
+      {
+        "start": 58.5,
+        "end": 63,
+        "text": "It has been designed from the ground up, with all the knowledge we got from building one"
+      },
+      {
+        "start": 63,
+        "end": 65.3,
+        "text": "of the most beloved power user tools."
+      },
+      {
+        "start": 65.3,
+        "end": 69.8,
+        "text": "It can write code, create documents, and is connected to all of the tools you already"
+      },
+      {
+        "start": 69.8,
+        "end": 70.8,
+        "text": "use."
+      },
+      {
+        "start": 70.8,
+        "end": 74.6,
+        "text": "It's built for the future of work, and the future of work is collaborative."
+      },
+      {
+        "start": 74.6,
+        "end": 79.9,
+        "text": "This means being able to share anything your agent creates with your teammates in a secure"
+      },
+      {
+        "start": 79.9,
+        "end": 80.9,
+        "text": "way."
+      },
+      {
+        "start": 80.9,
+        "end": 82.9,
+        "text": "And shared projects take it a step further."
+      },
+      {
+        "start": 82.9,
+        "end": 85.4,
+        "text": "You get chats that are visible to the rest of the team."
+      },
+      {
+        "start": 85.4,
+        "end": 89.9,
+        "text": "So when a problem gets solved, everyone's agent knows about it immediately."
+      },
+      {
+        "start": 89.9,
+        "end": 92.8,
+        "text": "It's free to download and try now for individual users."
+      },
+      {
+        "start": 92.8,
+        "end": 95.6,
+        "text": "And you can bring your chat GPT or cloud subscription for free."
+      },
+      {
+        "start": 95.6,
+        "end": 100.8,
+        "text": "We're a small team, and we always care deeply about shaping how we work to make everyone"
+      },
+      {
+        "start": 100.8,
+        "end": 103.4,
+        "text": "else's work experience better."
+      },
+      {
+        "start": 103.4,
+        "end": 104.9,
+        "text": "This will never change."
+      },
+      {
+        "start": 104.9,
+        "end": 108.6,
+        "text": "We started the Raycast Launcher to make you faster at the small things."
+      },
+      {
+        "start": 108.6,
+        "end": 110.7,
+        "text": "Raycast Agents is for the big ones."
+      },
+      {
+        "start": 110.7,
+        "end": 115.4,
+        "text": "We believe this is the future of work, and we can't wait to see what you will make of it."
+      },
+      {
+        "start": 115.4,
+        "end": 116,
+        "text": "Happy building."
+      }
+    ]
   }
 }
