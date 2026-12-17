@@ -1358,5 +1358,27 @@
     "author": "QuiverAI",
     "followers": 25344,
     "fetchedAt": "2026-12-16T13:50:32.413Z"
+  },
+  "2133562936392048767": {
+    "likes": 56,
+    "replies": 5,
+    "retweets": 4,
+    "quotes": 2,
+    "bookmarks": 15,
+    "impressions": 1873,
+    "author": "felixhhaas",
+    "followers": 18791,
+    "fetchedAt": "2026-12-17T14:57:38.450Z"
+  },
+  "2132517238812844488": {
+    "likes": 1288,
+    "replies": 116,
+    "retweets": 177,
+    "quotes": 91,
+    "bookmarks": 840,
+    "impressions": 1259932,
+    "author": "krea_ai",
+    "followers": 127083,
+    "fetchedAt": "2026-12-17T14:57:38.450Z"
   }
 }

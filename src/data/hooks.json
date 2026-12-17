@@ -873,5 +873,12 @@
     "namedAt": 5,
     "opening": "A camera glides along a dark phone's edge as a blue-pink gradient glows across its screen.",
     "line": null
+  },
+  "128": {
+    "hookType": "bold-claim",
+    "shownAt": 0.5,
+    "namedAt": 3,
+    "opening": "\"Introducing\" types out among floating model output cards, claims the best prices in AI, then reveals Krea API.",
+    "line": "Introducing the best prices in AI"
   }
 }

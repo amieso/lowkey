@@ -902,6 +902,11 @@ const videoChapters: Record<string, Chapter[]> = {
     { id: 'c3', title: 'Guided Store Submission', startTime: 32, beat: 'in-action' },
     { id: 'c4', title: 'Idea to App Store', startTime: 50, beat: 'cta' },
   ],
+  '128': [ // Krea — Krea API (33s)
+    { id: 'c1', title: 'Best Prices in AI', startTime: 0, beat: 'hook' },
+    { id: 'c2', title: 'Agent Setup in One Prompt', startTime: 15, beat: 'in-action' },
+    { id: 'c3', title: '$5 to Get Started', startTime: 27, beat: 'cta' },
+  ],
 }
 
 export function getChaptersForVideo(videoId: string): Chapter[] {

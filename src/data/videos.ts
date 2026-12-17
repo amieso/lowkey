@@ -2710,6 +2710,28 @@ export const videos: Video[] = [
     featured: false,
     publishedDate: '2026-12-17',
   },
+  {
+    id: '128',
+    slug: 'api',
+    companySlug: 'krea',
+    title: 'Krea API',
+    company: 'Krea',
+    companyLogoUrl: 'https://img.logo.dev/krea.ai?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark',
+    companyFounded: 2022,
+    description: 'The Krea API opens up top image and video models — Seedance 2.5, Nano Banana 3 and more — at zero markup, and can be wired into any agent with a single prompt.',
+    videoUrl: 'https://stream.mux.com/ycM9HpjNtFo8LmmJctQRiYlLGQ7J02zSRkp00CBhJIT2E.m3u8',
+    thumbnailUrl: 'https://image.mux.com/ycM9HpjNtFo8LmmJctQRiYlLGQ7J02zSRkp00CBhJIT2E/thumbnail.webp?time=5',
+    duration: 33,
+    aspectRatio: '16:9',
+    websiteUrl: 'https://krea.ai',
+    twitterUrl: 'https://twitter.com/krea_ai',
+    sourceUrl: 'https://x.com/krea_ai/status/2132517238812844488',
+    credits: [
+      { role: 'In-house', name: 'Krea', handle: 'krea_ai', url: 'https://krea.ai', bio: 'The team behind Krea, the AI creative suite for real-time image and video generation, now offering its models through a zero-markup API.', contactUrl: 'https://x.com/krea_ai', imageUrl: 'https://img.logo.dev/krea.ai?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark', twitterHandle: 'krea_ai' }
+    ],
+    featured: false,
+    publishedDate: '2026-12-14',
+  },
   // INGEST_ANCHOR — scripts/ingest.mjs inserts new video drafts above this line. Keep it.
 ]
 

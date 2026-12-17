@@ -8429,5 +8429,89 @@
       "#000102"
     ],
     "lightDark": "dark"
+  },
+  "128": {
+    "launchType": "product-launch",
+    "styleTags": [
+      "motion-graphics",
+      "kinetic-typography",
+      "product-ui",
+      "3d-render"
+    ],
+    "visualSummary": "A bright, white-canvas motion piece: floating model cards resolve into 'the best prices in AI', then animated 3D renders of a cartoon dog in a pastel street flip between Seedance 2.5, Nano Banana 3 and Krea 3 with ticking per-unit price counters, before a mocked agent chat sets up the API from one prompt and fans out launch assets on a node canvas, closing on a glowing krea.ai/api end card.",
+    "onScreenText": [
+      {
+        "time": 0,
+        "text": "Introducing"
+      },
+      {
+        "time": 2,
+        "text": "the best prices in AI"
+      },
+      {
+        "time": 3,
+        "text": "Krea API"
+      },
+      {
+        "time": 7,
+        "text": "Seedance 2.5 — $0.1 / second"
+      },
+      {
+        "time": 10,
+        "text": "Nano Banana 3 — $0.03 / image"
+      },
+      {
+        "time": 12,
+        "text": "Krea 3 — $0.03 / image"
+      },
+      {
+        "time": 15,
+        "text": "set it up with one prompt"
+      },
+      {
+        "time": 18,
+        "text": "Set up the Krea API for me: read https://www.krea.ai/app/api/get-started.md and follow it."
+      },
+      {
+        "time": 22,
+        "text": "Success, Krea is connected!"
+      },
+      {
+        "time": 23,
+        "text": "make a launch image and a 5s video"
+      },
+      {
+        "time": 26,
+        "text": "2 assets live"
+      },
+      {
+        "time": 28,
+        "text": "this week, get $5 for free to get started"
+      },
+      {
+        "time": 30,
+        "text": "krea.ai/api"
+      }
+    ],
+    "pacing": {
+      "cuts": 7,
+      "cutsPerMinute": 12.7,
+      "avgShotSeconds": 4.1
+    },
+    "audio": {
+      "hasAudio": true,
+      "hasSpeech": false,
+      "speechShare": 0,
+      "language": null,
+      "hasMusic": true
+    },
+    "palette": [
+      "#f4f4f4",
+      "#7c7274",
+      "#f2f5f4",
+      "#f7f7f7",
+      "#f6f4f5"
+    ],
+    "lightDark": "light"
   }
 }
