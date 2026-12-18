@@ -915,6 +915,14 @@ const videoChapters: Record<string, Chapter[]> = {
     { id: 'c5', title: 'Agents Built for Teams', startTime: 70, beat: 'in-action' },
     { id: 'c6', title: 'For the Big Things', startTime: 105, beat: 'cta' },
   ],
+  '130': [ // Squarespace — Every Idea Needs a Space (60s)
+    { id: 'c1', title: 'Staring Into Nothing', startTime: 0, beat: 'hook' },
+    { id: 'c2', title: 'Before the Thing', startTime: 13, beat: 'problem' },
+    { id: 'c3', title: 'Room to Happen', startTime: 28, beat: 'solution' },
+    { id: 'c4', title: 'Every Shot in the Dark', startTime: 36, beat: 'in-action' },
+    { id: 'c5', title: 'Beginning With Space', startTime: 45, beat: 'proof' },
+    { id: 'c6', title: 'A Space to Build Anything', startTime: 54, beat: 'cta' },
+  ],
 }
 
 export function getChaptersForVideo(videoId: string): Chapter[] {

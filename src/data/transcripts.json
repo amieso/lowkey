@@ -9708,5 +9708,80 @@
         "text": "Happy building."
       }
     ]
+  },
+  "130": {
+    "language": "en",
+    "segments": [
+      {
+        "start": 0,
+        "end": 5,
+        "text": "Let's see. How to begin?"
+      },
+      {
+        "start": 6,
+        "end": 10,
+        "text": "Well, for starters, there's nothing."
+      },
+      {
+        "start": 13,
+        "end": 15,
+        "text": "Before the painting."
+      },
+      {
+        "start": 17,
+        "end": 19,
+        "text": "Before the play."
+      },
+      {
+        "start": 20,
+        "end": 22,
+        "text": "Before the book."
+      },
+      {
+        "start": 23,
+        "end": 25,
+        "text": "The building."
+      },
+      {
+        "start": 26,
+        "end": 28,
+        "text": "Before the thing."
+      },
+      {
+        "start": 28,
+        "end": 32,
+        "text": "You need room for the thing to happen."
+      },
+      {
+        "start": 36,
+        "end": 38,
+        "text": "Every idea."
+      },
+      {
+        "start": 39,
+        "end": 41,
+        "text": "Every gamble."
+      },
+      {
+        "start": 42,
+        "end": 44,
+        "text": "Every shot in the dark."
+      },
+      {
+        "start": 45,
+        "end": 47,
+        "text": "They all begin the same way."
+      },
+      {
+        "start": 48,
+        "end": 50,
+        "text": "With space."
+      },
+      {
+        "start": 50,
+        "end": 53,
+        "text": "And someone who sees something in it."
+      }
+    ]
   }
 }

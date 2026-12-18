@@ -8574,5 +8574,108 @@
       "#dedcd7"
     ],
     "lightDark": "light"
+  },
+  "130": {
+    "launchType": "rebrand",
+    "styleTags": [
+      "live-action",
+      "cinematic",
+      "mixed-media"
+    ],
+    "visualSummary": "A filmic, warmly graded montage of empty spaces — a silhouette in a dark doorway, a blank billboard, bare stages, studios, quarries and offices — cut faster and faster to a soft voiceover, before snapping to a clean white canvas where a dark \"What would you like to build?\" card gathers floating image tiles and resolves on the Squarespace wordmark.",
+    "onScreenText": [
+      {
+        "time": 0,
+        "text": "Squarespace"
+      },
+      {
+        "time": 2,
+        "text": "Let's see… how to begin."
+      },
+      {
+        "time": 7,
+        "text": "Well, for starters, there's nothing."
+      },
+      {
+        "time": 14,
+        "text": "Before the painting."
+      },
+      {
+        "time": 17,
+        "text": "Before the play."
+      },
+      {
+        "time": 20,
+        "text": "Before the book."
+      },
+      {
+        "time": 23,
+        "text": "The building."
+      },
+      {
+        "time": 26,
+        "text": "Before the thing."
+      },
+      {
+        "time": 28,
+        "text": "You need room for the thing to… happen."
+      },
+      {
+        "time": 37,
+        "text": "Every idea."
+      },
+      {
+        "time": 39,
+        "text": "Every gamble."
+      },
+      {
+        "time": 42,
+        "text": "Every shot in the dark."
+      },
+      {
+        "time": 45,
+        "text": "They all begin the same way."
+      },
+      {
+        "time": 48,
+        "text": "With space."
+      },
+      {
+        "time": 50,
+        "text": "And someone who sees something in it."
+      },
+      {
+        "time": 54,
+        "text": "What would you like to build?"
+      },
+      {
+        "time": 56,
+        "text": "A space to build anything"
+      },
+      {
+        "time": 59,
+        "text": "Squarespace"
+      }
+    ],
+    "pacing": {
+      "cuts": 34,
+      "cutsPerMinute": 34,
+      "avgShotSeconds": 1.7
+    },
+    "audio": {
+      "hasAudio": true,
+      "hasSpeech": true,
+      "speechShare": 0.6,
+      "language": "en",
+      "hasMusic": true
+    },
+    "palette": [
+      "#020202",
+      "#99a9aa",
+      "#3d4744",
+      "#1b0e13",
+      "#040408"
+    ],
+    "lightDark": "dark"
   }
 }

@@ -2754,6 +2754,28 @@ export const videos: Video[] = [
     featured: false,
     publishedDate: '2026-12-17',
   },
+  {
+    id: '130',
+    slug: 'every-idea',
+    companySlug: 'squarespace',
+    title: 'Every Idea Needs a Space',
+    company: 'Squarespace',
+    companyLogoUrl: 'https://img.logo.dev/squarespace.com?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark',
+    companyFounded: 2003,
+    description: 'A cinematic brand film for the new Squarespace — a rapid-fire montage of empty rooms, blank canvases and bare stages that argues every idea begins with space, before resolving on a "What would you like to build?" prompt and the line "A space to build anything."',
+    videoUrl: 'https://stream.mux.com/009uRo6TQPWFVy2SN5Y02P02MT4JzgeFSrWZjl3SGzSDnA.m3u8',
+    thumbnailUrl: 'https://image.mux.com/009uRo6TQPWFVy2SN5Y02P02MT4JzgeFSrWZjl3SGzSDnA/thumbnail.webp?time=5',
+    duration: 60,
+    aspectRatio: '16:9',
+    websiteUrl: 'https://www.squarespace.com',
+    twitterUrl: 'https://twitter.com/squarespace',
+    sourceUrl: 'https://x.com/squarespace/status/2132824304643367116',
+    credits: [
+      { role: 'In-house', name: 'Squarespace', handle: 'squarespace', url: 'https://www.squarespace.com', bio: 'Website and online business platform for building sites, stores and brands — now relaunched around the idea of a space to build anything.', contactUrl: 'https://x.com/squarespace', imageUrl: 'https://img.logo.dev/squarespace.com?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark', twitterHandle: 'squarespace' }
+    ],
+    featured: false,
+    publishedDate: '2026-12-15',
+  },
   // INGEST_ANCHOR — scripts/ingest.mjs inserts new video drafts above this line. Keep it.
 ]
 

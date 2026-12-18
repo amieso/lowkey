@@ -887,5 +887,12 @@
     "namedAt": null,
     "opening": "A man walks into an empty grey studio and sits on a lone chair to address the camera.",
     "line": "7 years ago, Peter and I started to build the launcher…"
+  },
+  "130": {
+    "hookType": "title-card",
+    "shownAt": null,
+    "namedAt": 0,
+    "opening": "The Squarespace wordmark sits on black as a silhouetted figure appears in a doorway overlooking a forest.",
+    "line": "Let's see… how to begin."
   }
 }
