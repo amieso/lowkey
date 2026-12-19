@@ -9783,5 +9783,155 @@
         "text": "And someone who sees something in it."
       }
     ]
+  },
+  "131": {
+    "language": "en",
+    "segments": [
+      {
+        "start": 0,
+        "end": 6,
+        "text": "Back in 1976, John Bogle let ordinary people into the stock market."
+      },
+      {
+        "start": 6,
+        "end": 9,
+        "text": "How much income you need, and how much courage you have."
+      },
+      {
+        "start": 9,
+        "end": 13,
+        "text": "Good man. But once you were in, you were on your own."
+      },
+      {
+        "start": 13,
+        "end": 16,
+        "text": "And now, the market trades 23 hours a day."
+      },
+      {
+        "start": 16,
+        "end": 20,
+        "text": "That's why leading tech investors have invested in one idea."
+      },
+      {
+        "start": 20,
+        "end": 22,
+        "text": "No investor should be alone."
+      },
+      {
+        "start": 22,
+        "end": 27,
+        "text": "This is Sterling, the world's first personal hedge fund you can text."
+      },
+      {
+        "start": 28,
+        "end": 33,
+        "text": "Sterling is awake 24-7, watching the real world through the lens of institutional-grade data,"
+      },
+      {
+        "start": 33,
+        "end": 36,
+        "text": "and managing your portfolio while you sleep."
+      },
+      {
+        "start": 36,
+        "end": 41,
+        "text": "It discovers new ideas, helps you express yourself, and pushes you closer to conviction."
+      },
+      {
+        "start": 41,
+        "end": 46,
+        "text": "It does the grunt work, so you can enjoy your sense of wonder wherever it takes you."
+      },
+      {
+        "start": 46,
+        "end": 50,
+        "text": "Investing used to mean charts, terminals, and at some point, a lot of shouting."
+      },
+      {
+        "start": 50,
+        "end": 53,
+        "text": "Now, it starts with a text."
+      },
+      {
+        "start": 54,
+        "end": 57,
+        "text": "You set the rules, and Sterling reads them back to you."
+      },
+      {
+        "start": 57,
+        "end": 60,
+        "text": "It doesn't move a dollar until you confirm."
+      },
+      {
+        "start": 60,
+        "end": 62,
+        "text": "You go to sleep, Sterling doesn't."
+      },
+      {
+        "start": 62,
+        "end": 64,
+        "text": "It watches. It waits."
+      },
+      {
+        "start": 64,
+        "end": 68,
+        "text": "It writes down every decision and sticks to your instructions no matter what."
+      },
+      {
+        "start": 68,
+        "end": 71,
+        "text": "And when you rise, you get the debrief."
+      },
+      {
+        "start": 73,
+        "end": 77,
+        "text": "If you're like me, you don't believe everything you read in the papers."
+      },
+      {
+        "start": 77,
+        "end": 80,
+        "text": "On Sterling's trading pit, information is digested instantly."
+      },
+      {
+        "start": 80,
+        "end": 82,
+        "text": "Rumors are checked against the facts."
+      },
+      {
+        "start": 82,
+        "end": 85,
+        "text": "And even if you lose, you immediately know why."
+      },
+      {
+        "start": 85,
+        "end": 87,
+        "text": "As a wise man once said,"
+      },
+      {
+        "start": 87,
+        "end": 90,
+        "text": "Why do we fall? So that we can learn to pick ourselves up."
+      },
+      {
+        "start": 90,
+        "end": 95,
+        "text": "Between the compute, data, and inference, something like this costs a fortune to run."
+      },
+      {
+        "start": 95,
+        "end": 97,
+        "text": "We pay for it all, so you don't have to."
+      },
+      {
+        "start": 97,
+        "end": 100,
+        "text": "Nobody has to invest on their own ever again."
+      },
+      {
+        "start": 100,
+        "end": 102,
+        "text": "This is Sterling."
+      }
+    ]
   }
 }

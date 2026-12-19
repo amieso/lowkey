@@ -923,6 +923,14 @@ const videoChapters: Record<string, Chapter[]> = {
     { id: 'c5', title: 'Beginning With Space', startTime: 45, beat: 'proof' },
     { id: 'c6', title: 'A Space to Build Anything', startTime: 54, beat: 'cta' },
   ],
+  '131': [ // Sterling Labs — Introducing Sterling (103s)
+    { id: 'c1', title: 'On Your Own Since 1976', startTime: 0, beat: 'hook' },
+    { id: 'c2', title: 'A Hedge Fund You Text', startTime: 16, beat: 'solution' },
+    { id: 'c3', title: 'Awake While You Sleep', startTime: 28, beat: 'in-action' },
+    { id: 'c4', title: 'Rules by Text', startTime: 47, beat: 'in-action' },
+    { id: 'c5', title: 'Debrief and Trading Pit', startTime: 69, beat: 'proof' },
+    { id: 'c6', title: 'We Pay the Compute', startTime: 91, beat: 'cta' },
+  ],
 }
 
 export function getChaptersForVideo(videoId: string): Chapter[] {

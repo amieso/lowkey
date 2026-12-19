@@ -2776,6 +2776,27 @@ export const videos: Video[] = [
     featured: false,
     publishedDate: '2026-12-15',
   },
+  {
+    id: '131',
+    slug: 'sterling',
+    companySlug: 'sterlinglabs',
+    title: 'Introducing Sterling',
+    company: 'Sterling Labs',
+    companyLogoUrl: 'https://img.logo.dev/sterlinglabs.co?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark',
+    description: 'Sterling Labs announces a $30M raise and Sterling — a "personal hedge fund you can text" that runs teams of AI agents over your whole portfolio around the clock. The film runs from John Bogle\'s index-fund era to texted strategies, confirm-before-trade orders, overnight debriefs and a fact-checking trading pit, with Sterling covering the compute.',
+    videoUrl: 'https://stream.mux.com/OimoIprTvNApmPHczMRWod3MF86lwEfkLkcOa6022OzM.m3u8',
+    thumbnailUrl: 'https://image.mux.com/OimoIprTvNApmPHczMRWod3MF86lwEfkLkcOa6022OzM/thumbnail.webp?time=5',
+    duration: 103,
+    aspectRatio: '16:9',
+    websiteUrl: 'https://sterlinglabs.co',
+    twitterUrl: 'https://twitter.com/sterlinglabs',
+    sourceUrl: 'https://x.com/sterlinglabs/status/2134022267466285522',
+    credits: [
+      { role: 'In-house', name: 'Sterling Labs', handle: 'sterlinglabs', url: 'https://sterlinglabs.co', bio: 'The team behind Sterling, a personal hedge fund you can text — AI agents that watch your portfolio 24/7 and act on strategies written in plain language.', contactUrl: 'https://x.com/sterlinglabs', imageUrl: 'https://img.logo.dev/sterlinglabs.co?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark', twitterHandle: 'sterlinglabs' }
+    ],
+    featured: false,
+    publishedDate: '2026-12-18',
+  },
   // INGEST_ANCHOR — scripts/ingest.mjs inserts new video drafts above this line. Keep it.
 ]
 

@@ -8677,5 +8677,94 @@
       "#040408"
     ],
     "lightDark": "dark"
+  },
+  "131": {
+    "launchType": "product-launch",
+    "styleTags": [
+      "mixed-media",
+      "kinetic-typography",
+      "3d-render",
+      "product-ui",
+      "screen-recording"
+    ],
+    "visualSummary": "Opens as a fast archival collage — grainy 1970s trading-floor and John Bogle footage with glitchy halftone overlays and spaced-out kinetic type — before a spinning chrome '$30M' coin flips into the serif 'sl' Sterling Labs mark among investor logos. The rest alternates clean iPhone iMessage mockups on a pale grid (texted orders, confirm buttons, a 7:02 lock-screen debrief) with light and dark desktop dashboards, a dreamy POV montage of a phone in a jet, desert and space, and a black-and-white 'Running costs' panel that drops to $0 before the silver coin end card.",
+    "onScreenText": [
+      {
+        "time": 0,
+        "text": "Your Personal Hedge Fund"
+      },
+      {
+        "time": 2,
+        "text": "1976"
+      },
+      {
+        "time": 4,
+        "text": "ORDINARY people"
+      },
+      {
+        "time": 10,
+        "text": "Good man."
+      },
+      {
+        "time": 12,
+        "text": "you were on your own."
+      },
+      {
+        "time": 15,
+        "text": "23 hours"
+      },
+      {
+        "time": 17,
+        "text": "$30M"
+      },
+      {
+        "time": 23,
+        "text": "Sterling Labs"
+      },
+      {
+        "time": 44,
+        "text": "Enjoy sense of wonder"
+      },
+      {
+        "time": 58,
+        "text": "Adding $1,000 of Nvidia at the open"
+      },
+      {
+        "time": 70,
+        "text": "Morning. Nvidia fell 4% overnight with no headline."
+      },
+      {
+        "time": 91,
+        "text": "Running costs"
+      },
+      {
+        "time": 100,
+        "text": "Never investing on your own again"
+      },
+      {
+        "time": 102,
+        "text": "sterlinglabs.co"
+      }
+    ],
+    "pacing": {
+      "cuts": 55,
+      "cutsPerMinute": 32,
+      "avgShotSeconds": 1.8
+    },
+    "audio": {
+      "hasAudio": true,
+      "hasSpeech": true,
+      "speechShare": 0.95,
+      "language": "en",
+      "hasMusic": true
+    },
+    "palette": [
+      "#0e0e0d",
+      "#ddddd7",
+      "#ebeae9",
+      "#4a4b4d",
+      "#f8f7f6"
+    ],
+    "lightDark": "mixed"
   }
 }
