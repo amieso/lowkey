@@ -8917,5 +8917,97 @@
       "#fffffd"
     ],
     "lightDark": "light"
+  },
+  "134": {
+    "launchType": "product-launch",
+    "styleTags": [
+      "product-ui",
+      "motion-graphics",
+      "kinetic-typography",
+      "3d-render"
+    ],
+    "visualSummary": "A warm cream, Claude-styled interface walkthrough: a chat prompt kicks off brand import, a Meta Ads Manager table, winning-angle bar charts and branching trees of generated variations, then Slack-style approval cards with a cursor-driven 'Jen' and 'Leo'. Hand-drawn line illustrations bridge into a rapid-fire run of a gold David protein bar rendered across a dozen backdrops, ending on a black Fastlane end card.",
+    "onScreenText": [
+      {
+        "time": 1,
+        "text": "Claude for Ads"
+      },
+      {
+        "time": 4,
+        "text": "Help, I need more good ads!!!"
+      },
+      {
+        "time": 8,
+        "text": "Import your brand"
+      },
+      {
+        "time": 13,
+        "text": "Sorting 1,284 ads by angle"
+      },
+      {
+        "time": 21,
+        "text": "Your account could be doing much better."
+      },
+      {
+        "time": 24,
+        "text": "Start with what's already working"
+      },
+      {
+        "time": 31,
+        "text": "Turn one winner into a dozen"
+      },
+      {
+        "time": 40,
+        "text": "Your iterated ads are ready. Let's launch them?"
+      },
+      {
+        "time": 45,
+        "text": "Then go find your next winner"
+      },
+      {
+        "time": 48,
+        "text": "Your competitors are scaling these fast."
+      },
+      {
+        "time": 64,
+        "text": "Every campaign teaches the next"
+      },
+      {
+        "time": 67,
+        "text": "Let Fastlane run your creative engine"
+      },
+      {
+        "time": 69,
+        "text": "...so you can get back to the big ideas"
+      },
+      {
+        "time": 79,
+        "text": "Make more good ads"
+      },
+      {
+        "time": 86,
+        "text": "Introducing Fastlane — Try for free: fastlane.ai"
+      }
+    ],
+    "pacing": {
+      "cuts": 23,
+      "cutsPerMinute": 15.9,
+      "avgShotSeconds": 3.6
+    },
+    "audio": {
+      "hasAudio": true,
+      "hasSpeech": true,
+      "speechShare": 0.31,
+      "language": "en",
+      "hasMusic": true
+    },
+    "palette": [
+      "#f0ede5",
+      "#8b7b60",
+      "#ece7de",
+      "#f6f5f1",
+      "#eeede5"
+    ],
+    "lightDark": "light"
   }
 }

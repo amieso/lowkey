@@ -915,5 +915,12 @@
     "namedAt": null,
     "opening": "A cursor flips a dropdown from \"Gulf of Mexico\" to \"Gulf of America\" over a burst of renamed maps.",
     "line": "Gulf of Mexico"
+  },
+  "134": {
+    "hookType": "title-card",
+    "shownAt": 1.25,
+    "namedAt": 1.25,
+    "opening": "An orange asterisk types out \"Claude for Ads\" as a swarm of generated ad creatives flies in.",
+    "line": "Claude for Ads"
   }
 }

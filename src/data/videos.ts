@@ -2840,6 +2840,27 @@ export const videos: Video[] = [
     featured: false,
     publishedDate: '2026-12-20',
   },
+  {
+    id: '134',
+    slug: 'claude-for-ads',
+    companySlug: 'fastlane',
+    title: 'Claude for Ads',
+    company: 'Fastlane',
+    companyLogoUrl: 'https://img.logo.dev/fastlane.ai?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark',
+    description: 'Fastlane pitches itself as "Claude for Ads" — paste in a website and it learns the brand, reads the Meta ad account, works out which angles are winning and spins each winner into a dozen variations, then scouts competitor trends and pings the team in Slack for approval. The demo runs on David protein bars and closes on a rapid-fire run of AI-generated product shots.',
+    videoUrl: 'https://stream.mux.com/I00paW7G6Mxf7DLqjN8Wbt005cbHKDU3Ao2vR01o93WJiM.m3u8',
+    thumbnailUrl: 'https://image.mux.com/I00paW7G6Mxf7DLqjN8Wbt005cbHKDU3Ao2vR01o93WJiM/thumbnail.webp?time=5',
+    duration: 87,
+    aspectRatio: '16:9',
+    websiteUrl: 'https://fastlane.ai',
+    twitterUrl: 'https://twitter.com/UseFastlane',
+    sourceUrl: 'https://x.com/UseFastlane/status/2134846520671531341',
+    credits: [
+      { role: 'In-house', name: 'Fastlane', handle: 'usefastlane', url: 'https://fastlane.ai', bio: 'The team behind Fastlane, which makes, tests and launches AI ad creative for brands spending at scale on Meta.', contactUrl: 'https://x.com/UseFastlane', imageUrl: 'https://img.logo.dev/fastlane.ai?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark', twitterHandle: 'UseFastlane' }
+    ],
+    featured: false,
+    publishedDate: '2026-12-21',
+  },
   // INGEST_ANCHOR — scripts/ingest.mjs inserts new video drafts above this line. Keep it.
 ]
 

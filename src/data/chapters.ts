@@ -944,6 +944,14 @@ const videoChapters: Record<string, Chapter[]> = {
     { id: 'c2', title: 'War to Superintelligence', startTime: 8, beat: 'proof' },
     { id: 'c3', title: 'Now It\'s Your Turn', startTime: 16, beat: 'cta' },
   ],
+  '134': [ // Fastlane — Claude for Ads (87s)
+    { id: 'c1', title: 'Help, I Need Ads', startTime: 0, beat: 'hook' },
+    { id: 'c2', title: 'Reading the Ad Account', startTime: 8, beat: 'in-action' },
+    { id: 'c3', title: 'One Winner, a Dozen Ads', startTime: 30, beat: 'in-action' },
+    { id: 'c4', title: 'Scouting Competitor Trends', startTime: 44, beat: 'in-action' },
+    { id: 'c5', title: 'Autopilot Creative Engine', startTime: 63, beat: 'solution' },
+    { id: 'c6', title: 'Make More Good Ads', startTime: 72, beat: 'cta' },
+  ],
 }
 
 export function getChaptersForVideo(videoId: string): Chapter[] {

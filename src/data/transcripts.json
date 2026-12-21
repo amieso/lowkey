@@ -9941,5 +9941,20 @@
   "133": {
     "language": null,
     "segments": []
+  },
+  "134": {
+    "language": "en",
+    "segments": [
+      {
+        "start": 30,
+        "end": 54.7,
+        "text": "Who put a protein bar in my stocking?"
+      },
+      {
+        "start": 54.7,
+        "end": 56.7,
+        "text": "Santa's been lifting"
+      }
+    ]
   }
 }

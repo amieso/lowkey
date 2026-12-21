@@ -522,5 +522,9 @@
  "00A02wyfEa6TZ9nPlJ9B1IyggsUAx4qRYYVuXBspVXU8M/thumbnail.webp?time=5": {
   "blur": "data:image/webp;base64,UklGRigAAABXRUJQVlA4IBwAAAAwAQCdASoMAAcAA4BaJaQAA3AA/vUPx3QP6AAA",
   "washed": false
+ },
+ "I00paW7G6Mxf7DLqjN8Wbt005cbHKDU3Ao2vR01o93WJiM/thumbnail.webp?time=5": {
+  "blur": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAABQAQCdASoMAAcAA4BaJZwABDOAAP7ynLxdasAl7VpUr6pZWwurbAAA",
+  "washed": true
  }
 }
