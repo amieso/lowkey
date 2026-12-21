@@ -2797,6 +2797,28 @@ export const videos: Video[] = [
     featured: false,
     publishedDate: '2026-12-18',
   },
+  {
+    id: '132',
+    slug: 'voyager',
+    companySlug: 'openai',
+    title: 'OpenAI Voyager',
+    company: 'OpenAI',
+    companyLogoUrl: 'https://img.logo.dev/openai.com?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark',
+    companyFounded: 2015,
+    description: 'OpenAI Voyager is a partner program that gives companies and researchers early access to frontier capabilities — starting with GPT-Ada, a model named after Ada Lovelace and already put to work on chip design, drug discovery, physical engineering and cosmology. The film itself was created entirely by GPT-Ada, from simulated worlds and processors to a space telescope built hinge by hinge.',
+    videoUrl: 'https://stream.mux.com/DuGTgzbnafkzpi9tbfrN95BNK01AbfFYjMj9f3rLtWDw.m3u8',
+    thumbnailUrl: 'https://image.mux.com/DuGTgzbnafkzpi9tbfrN95BNK01AbfFYjMj9f3rLtWDw/thumbnail.webp?time=5',
+    duration: 78,
+    aspectRatio: '16:9',
+    websiteUrl: 'https://openai.com/index/voyager',
+    twitterUrl: 'https://x.com/openai',
+    sourceUrl: 'https://x.com/OpenAI/status/2135014448427565210',
+    credits: [
+      { role: 'In-house', name: 'OpenAI', handle: 'openai', url: 'https://openai.com', bio: 'OpenAI in-house product and creative team. Building ChatGPT, Codex, and the GPT model family.', contactUrl: 'https://x.com/openai', imageUrl: 'https://img.logo.dev/openai.com?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark', twitterHandle: 'OpenAI' }
+    ],
+    featured: false,
+    publishedDate: '2026-12-21',
+  },
   // INGEST_ANCHOR — scripts/ingest.mjs inserts new video drafts above this line. Keep it.
 ]
 

@@ -931,6 +931,14 @@ const videoChapters: Record<string, Chapter[]> = {
     { id: 'c5', title: 'Debrief and Trading Pit', startTime: 69, beat: 'proof' },
     { id: 'c6', title: 'We Pay the Compute', startTime: 91, beat: 'cta' },
   ],
+  '132': [ // OpenAI — OpenAI Voyager (78s)
+    { id: 'c1', title: 'Hardest Problems, Sooner', startTime: 0, beat: 'hook' },
+    { id: 'c2', title: 'Introducing Voyager', startTime: 12, beat: 'solution' },
+    { id: 'c3', title: 'Simulating Interactive Worlds', startTime: 25, beat: 'in-action' },
+    { id: 'c4', title: 'Chips and Medicines', startTime: 38, beat: 'in-action' },
+    { id: 'c5', title: 'Machines to Cosmology', startTime: 53, beat: 'proof' },
+    { id: 'c6', title: 'A New Category', startTime: 66, beat: 'cta' },
+  ],
 }
 
 export function getChaptersForVideo(videoId: string): Chapter[] {

@@ -901,5 +901,12 @@
     "namedAt": 0,
     "opening": "A Sterling lock-screen flash gives way to a fast archival collage of 1976 and John Bogle.",
     "line": "Back in 1976, John Bogle let ordinary people into the stock market."
+  },
+  "132": {
+    "hookType": "bold-claim",
+    "shownAt": null,
+    "namedAt": 0.25,
+    "opening": "White card claims the film was made entirely by GPT-Ada, then fluid sculptures frame 'hardest problems' text.",
+    "line": "Everything you're about to see was created entirely by GPT-Ada."
   }
 }

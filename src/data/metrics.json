@@ -1413,5 +1413,16 @@
     "author": "sterlinglabs",
     "followers": 11344,
     "fetchedAt": "2026-12-19T15:51:07.963Z"
+  },
+  "2135014448427565210": {
+    "likes": 11587,
+    "replies": 755,
+    "retweets": 1285,
+    "quotes": 1135,
+    "bookmarks": 2818,
+    "impressions": 742567,
+    "author": "OpenAI",
+    "followers": 5719739,
+    "fetchedAt": "2026-12-21T15:03:57.727Z"
   }
 }

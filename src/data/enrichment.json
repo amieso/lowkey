@@ -8766,5 +8766,93 @@
       "#f8f7f6"
     ],
     "lightDark": "mixed"
+  },
+  "132": {
+    "launchType": "model-release",
+    "styleTags": [
+      "3d-render",
+      "motion-graphics",
+      "kinetic-typography",
+      "cinematic"
+    ],
+    "visualSummary": "A music-only film announced as made entirely by GPT-Ada: fluid ribbon sculptures on a pale gridded canvas give way to an iridescent reactor ring, then a wireframe canyon where a runner becomes a photoreal figure leaping across waterfall cliffs. It cuts through a chip being designed from scratch, pipettes and muscle tissue in a lab, and a space telescope assembled hinge by hinge from CAD into orbit, before a tiled grid of disciplines and a glass knot resolve on the OpenAI Voyager wordmark.",
+    "onScreenText": [
+      {
+        "time": 0,
+        "text": "Everything you're about to see was created entirely by GPT-Ada."
+      },
+      {
+        "time": 3,
+        "text": "Some of the world's hardest problems can take a lifetime to solve."
+      },
+      {
+        "time": 7,
+        "text": "Imagine what we could achieve if we solved them sooner."
+      },
+      {
+        "time": 12,
+        "text": "Introducing OpenAI Voyager"
+      },
+      {
+        "time": 16,
+        "text": "A new program giving companies and researchers earlier access to our most advanced AI capabilities."
+      },
+      {
+        "time": 25,
+        "text": "Together, we're solving problems that can transform entire industries."
+      },
+      {
+        "time": 31,
+        "text": "Simulating complex, interactive worlds"
+      },
+      {
+        "time": 39,
+        "text": "Faster processors, designed from scratch"
+      },
+      {
+        "time": 46,
+        "text": "Accelerating the search for lifesaving medicines"
+      },
+      {
+        "time": 54,
+        "text": "Entire machines, down to the last hinge"
+      },
+      {
+        "time": 62,
+        "text": "Software engineering · Particle physics · Kernel optimization · Life Sciences · Robotics · Cosmology"
+      },
+      {
+        "time": 66,
+        "text": "A new category of intelligence, built to tackle the world's hardest problems."
+      },
+      {
+        "time": 71,
+        "text": "OpenAI Voyager"
+      },
+      {
+        "time": 74,
+        "text": "OpenAI"
+      }
+    ],
+    "pacing": {
+      "cuts": 0,
+      "cutsPerMinute": 0,
+      "avgShotSeconds": 78
+    },
+    "audio": {
+      "hasAudio": true,
+      "hasSpeech": false,
+      "speechShare": 0,
+      "language": null,
+      "hasMusic": true
+    },
+    "palette": [
+      "#fdfcfb",
+      "#94acc0",
+      "#e3e7e7",
+      "#535564",
+      "#c7c1cf"
+    ],
+    "lightDark": "light"
   }
 }
