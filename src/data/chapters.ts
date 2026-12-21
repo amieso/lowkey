@@ -939,6 +939,11 @@ const videoChapters: Record<string, Chapter[]> = {
     { id: 'c5', title: 'Machines to Cosmology', startTime: 53, beat: 'proof' },
     { id: 'c6', title: 'A New Category', startTime: 66, beat: 'cta' },
   ],
+  '133': [ // America.gov — Not All Name Changes (24s)
+    { id: 'c1', title: 'Renaming the Map', startTime: 0, beat: 'hook' },
+    { id: 'c2', title: 'War to Superintelligence', startTime: 8, beat: 'proof' },
+    { id: 'c3', title: 'Now It\'s Your Turn', startTime: 16, beat: 'cta' },
+  ],
 }
 
 export function getChaptersForVideo(videoId: string): Chapter[] {

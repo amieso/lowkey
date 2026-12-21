@@ -2819,6 +2819,27 @@ export const videos: Video[] = [
     featured: false,
     publishedDate: '2026-12-21',
   },
+  {
+    id: '133',
+    slug: 'name-changes',
+    companySlug: 'americagov',
+    title: 'Not All Name Changes',
+    company: 'America.gov',
+    companyLogoUrl: 'https://img.logo.dev/america.gov?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark',
+    description: 'A wordless teaser for America.gov — the US government\'s "get help with anything" assistant. It riffs on the administration\'s renamings (Gulf of America, Mount McKinley, the Department of War) through dropdown swaps and archival maps and signage, then hands the joke to the viewer — "Now it\'s your turn" — with a chat box typing "Help me change my last name."',
+    videoUrl: 'https://stream.mux.com/00A02wyfEa6TZ9nPlJ9B1IyggsUAx4qRYYVuXBspVXU8M.m3u8',
+    thumbnailUrl: 'https://image.mux.com/00A02wyfEa6TZ9nPlJ9B1IyggsUAx4qRYYVuXBspVXU8M/thumbnail.webp?time=5',
+    duration: 24,
+    aspectRatio: '16:9',
+    websiteUrl: 'https://america.gov',
+    twitterUrl: 'https://twitter.com/americagov',
+    sourceUrl: 'https://x.com/americagov/status/2134788081454838219',
+    credits: [
+      { role: 'In-house', name: 'America.gov', handle: 'americagov', url: 'https://america.gov', bio: 'The team behind America.gov, a single front door for getting help with anything you need from the US government.', contactUrl: 'https://x.com/americagov', imageUrl: 'https://img.logo.dev/america.gov?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark', twitterHandle: 'americagov' }
+    ],
+    featured: false,
+    publishedDate: '2026-12-20',
+  },
   // INGEST_ANCHOR — scripts/ingest.mjs inserts new video drafts above this line. Keep it.
 ]
 

@@ -908,5 +908,12 @@
     "namedAt": 0.25,
     "opening": "White card claims the film was made entirely by GPT-Ada, then fluid sculptures frame 'hardest problems' text.",
     "line": "Everything you're about to see was created entirely by GPT-Ada."
+  },
+  "133": {
+    "hookType": "tease",
+    "shownAt": null,
+    "namedAt": null,
+    "opening": "A cursor flips a dropdown from \"Gulf of Mexico\" to \"Gulf of America\" over a burst of renamed maps.",
+    "line": "Gulf of Mexico"
   }
 }

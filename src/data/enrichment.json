@@ -8854,5 +8854,68 @@
       "#c7c1cf"
     ],
     "lightDark": "light"
+  },
+  "133": {
+    "launchType": "product-launch",
+    "styleTags": [
+      "kinetic-typography",
+      "product-ui",
+      "mixed-media"
+    ],
+    "visualSummary": "A fast, wordless cut on stark white: dropdown menus flip names (Gulf of Mexico to America, Department of Defense to War) and typed text rewrites Denali as Mount McKinley, each followed by a burst of archival maps, mountain photography and vintage War Department signage, then retro arcade-style 'Super Intelligence' titles. Bold black-and-white word-by-word captions hand it to the viewer before a chat composer types 'Help me change my last name' and resolves to the flag-marked America.gov wordmark.",
+    "onScreenText": [
+      {
+        "time": 0,
+        "text": "Gulf of Mexico → America"
+      },
+      {
+        "time": 4,
+        "text": "Denali → Mount McKinley"
+      },
+      {
+        "time": 8,
+        "text": "Department of Defense → War"
+      },
+      {
+        "time": 12,
+        "text": "Artificial Intelligence → Super Intelligence"
+      },
+      {
+        "time": 16,
+        "text": "Nobody changes names like this administration."
+      },
+      {
+        "time": 18,
+        "text": "Now it's your turn"
+      },
+      {
+        "time": 20,
+        "text": "Help me change my last name"
+      },
+      {
+        "time": 22,
+        "text": "America.gov"
+      }
+    ],
+    "pacing": {
+      "cuts": 21,
+      "cutsPerMinute": 52.5,
+      "avgShotSeconds": 1.1
+    },
+    "audio": {
+      "hasAudio": true,
+      "hasSpeech": false,
+      "speechShare": 0,
+      "language": null,
+      "hasMusic": false
+    },
+    "palette": [
+      "#ffffff",
+      "#171413",
+      "#bec4ba",
+      "#fefffe",
+      "#fffffd"
+    ],
+    "lightDark": "light"
   }
 }
