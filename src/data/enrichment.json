@@ -9009,5 +9009,47 @@
       "#eeede5"
     ],
     "lightDark": "light"
+  },
+  "135": {
+    "launchType": "product-launch",
+    "styleTags": [
+      "3d-render",
+      "cinematic"
+    ],
+    "visualSummary": "A fully CG, wordless-on-screen holiday film narrated in voiceover: a macro snowflake over bokeh lights, a swirling particle knot that detonates into fireballs, molten gold morphing between a key, hammer, rocket and bell, then rusted gears for the old toolchain. A snow globe gives way to a ringed starship skimming Earth's night side, rising over Jupiter and punching into a purple warp tunnel, before a cozy Christmas study where a beige retro PC boots 'RYSANA BIOS' and resolves into a RYSANA / FTLC wordmark over a snowy village.",
+    "onScreenText": [
+      {
+        "time": 139,
+        "text": "RYSANA BIOS 2.0 — MEMORY OK · LIGHTSPEED OK · > FTLC"
+      },
+      {
+        "time": 142,
+        "text": "FTLC"
+      },
+      {
+        "time": 146,
+        "text": "RYSANA / FTLC"
+      }
+    ],
+    "pacing": {
+      "cuts": 6,
+      "cutsPerMinute": 2.3,
+      "avgShotSeconds": 22.3
+    },
+    "audio": {
+      "hasAudio": true,
+      "hasSpeech": true,
+      "speechShare": 0.88,
+      "language": "en",
+      "hasMusic": true
+    },
+    "palette": [
+      "#0c0b0d",
+      "#24141b",
+      "#3d2934",
+      "#64464f",
+      "#af988f"
+    ],
+    "lightDark": "dark"
   }
 }

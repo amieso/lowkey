@@ -2861,6 +2861,27 @@ export const videos: Video[] = [
     featured: false,
     publishedDate: '2026-12-21',
   },
+  {
+    id: '135',
+    slug: 'ftlc',
+    companySlug: 'rysana',
+    title: 'Meet FTLC',
+    company: 'Rysana',
+    companyLogoUrl: 'https://img.logo.dev/rysana.com?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark',
+    description: 'Rysana introduces FTLC, the "Faster Than Light Compiler" — the first new production-grade C and C++ compiler in decades, claimed to build serious projects hundreds to a thousand times faster than GCC and Clang while emitting smaller, faster binaries. The fully CG holiday film — snowflakes, shape-shifting gold, rusted gears and a warp-speed starship — frames it as a Christmas-morning gift for agents that rebuild code constantly.',
+    videoUrl: 'https://stream.mux.com/dtGj9JMb583hNMY9P22102F5onzmZTpEOtQGU02D28ZKo.m3u8',
+    thumbnailUrl: 'https://image.mux.com/dtGj9JMb583hNMY9P22102F5onzmZTpEOtQGU02D28ZKo/thumbnail.webp?time=5',
+    duration: 156,
+    aspectRatio: '16:9',
+    websiteUrl: 'https://rysana.com',
+    twitterUrl: 'https://twitter.com/rysana',
+    sourceUrl: 'https://x.com/Rysana/status/2136552385015349402',
+    credits: [
+      { role: 'In-house', name: 'Rysana', handle: 'rysana', url: 'https://rysana.com', bio: 'The team behind Rysana, an AI lab building fast, efficient models and developer tools like the FTLC compiler.', contactUrl: 'https://x.com/rysana', imageUrl: 'https://img.logo.dev/rysana.com?token=pk_S2abCJUVRued_UW_go8tKA&format=png&theme=dark', twitterHandle: 'rysana' }
+    ],
+    featured: false,
+    publishedDate: '2026-12-25',
+  },
   // INGEST_ANCHOR — scripts/ingest.mjs inserts new video drafts above this line. Keep it.
 ]
 

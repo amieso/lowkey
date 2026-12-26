@@ -9956,5 +9956,195 @@
         "text": "Santa's been lifting"
       }
     ]
+  },
+  "135": {
+    "language": "en",
+    "segments": [
+      {
+        "start": 0,
+        "end": 7,
+        "text": "The best gifts are the ones you never knew were possible."
+      },
+      {
+        "start": 7,
+        "end": 13,
+        "text": "At Raisana, we find them in the future and bring them home early."
+      },
+      {
+        "start": 13,
+        "end": 18,
+        "text": "And the future has never been closer."
+      },
+      {
+        "start": 18,
+        "end": 22,
+        "text": "Superintelligence is getting faster and faster."
+      },
+      {
+        "start": 22,
+        "end": 25,
+        "text": "With no end in sight."
+      },
+      {
+        "start": 25,
+        "end": 29,
+        "text": "The old reality has gone for good."
+      },
+      {
+        "start": 29,
+        "end": 32,
+        "text": "Now we're building for a new one."
+      },
+      {
+        "start": 32,
+        "end": 34,
+        "text": "One where software is fluid."
+      },
+      {
+        "start": 34,
+        "end": 38,
+        "text": "Where brand new code fills any role within seconds."
+      },
+      {
+        "start": 38,
+        "end": 43,
+        "text": "And yet safer, faster, and a better fit than anything off the shelf."
+      },
+      {
+        "start": 43,
+        "end": 45,
+        "text": "Where you keep your own closed world."
+      },
+      {
+        "start": 45,
+        "end": 49,
+        "text": "Because millions of old packages won't survive swarms of cybernetic hunters."
+      },
+      {
+        "start": 49,
+        "end": 51,
+        "text": "And you're delighted to."
+      },
+      {
+        "start": 51,
+        "end": 54,
+        "text": "Because every tool is yours, exactly how you want it."
+      },
+      {
+        "start": 54,
+        "end": 57,
+        "text": "But languages and compilers had fallen behind."
+      },
+      {
+        "start": 57,
+        "end": 59,
+        "text": "They were becoming the bottleneck."
+      },
+      {
+        "start": 59,
+        "end": 62,
+        "text": "Brilliant, tireless agents waiting around for hours."
+      },
+      {
+        "start": 62,
+        "end": 66,
+        "text": "A project only moved as fast as its toolchain, its compiler."
+      },
+      {
+        "start": 66,
+        "end": 70,
+        "text": "And so much of the world runs on C and C++, us included."
+      },
+      {
+        "start": 70,
+        "end": 72,
+        "text": "Those projects need to move faster now."
+      },
+      {
+        "start": 72,
+        "end": 75,
+        "text": "Not another gross, crusty rewrite."
+      },
+      {
+        "start": 75,
+        "end": 79,
+        "text": "So we wipe the slate clean."
+      },
+      {
+        "start": 79,
+        "end": 82,
+        "text": "It had to be reliable."
+      },
+      {
+        "start": 82,
+        "end": 87,
+        "text": "One perfect, closed world built from scratch."
+      },
+      {
+        "start": 87,
+        "end": 90,
+        "text": "So we built the faster than light compiler."
+      },
+      {
+        "start": 90,
+        "end": 95,
+        "text": "The first new production grade C and C++ compiler in decades."
+      },
+      {
+        "start": 99,
+        "end": 104,
+        "text": "Over a billion checks passed across many millions of programs."
+      },
+      {
+        "start": 104,
+        "end": 115,
+        "text": "It compiles serious projects hundreds to a thousand times faster than G, C, C, and Clang."
+      },
+      {
+        "start": 115,
+        "end": 119,
+        "text": "And the programs it makes are smaller and faster too."
+      },
+      {
+        "start": 119,
+        "end": 124,
+        "text": "Your agents can rebuild dozens of times before the old compilers finish once."
+      },
+      {
+        "start": 124,
+        "end": 126,
+        "text": "No more waiting."
+      },
+      {
+        "start": 129,
+        "end": 133,
+        "text": "And it's here, today, on Christmas morning."
+      },
+      {
+        "start": 133,
+        "end": 135,
+        "text": "Yours to play with."
+      },
+      {
+        "start": 135,
+        "end": 137,
+        "text": "Yours to keep."
+      },
+      {
+        "start": 138,
+        "end": 141,
+        "text": "Imagine what you'll make tomorrow."
+      },
+      {
+        "start": 142,
+        "end": 144,
+        "text": "Merry Christmas."
+      },
+      {
+        "start": 147,
+        "end": 149,
+        "text": "From your friends at Rysona."
+      }
+    ]
   }
 }

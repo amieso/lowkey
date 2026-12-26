@@ -952,6 +952,14 @@ const videoChapters: Record<string, Chapter[]> = {
     { id: 'c5', title: 'Autopilot Creative Engine', startTime: 63, beat: 'solution' },
     { id: 'c6', title: 'Make More Good Ads', startTime: 72, beat: 'cta' },
   ],
+  '135': [ // Rysana — Meet FTLC (156s)
+    { id: 'c1', title: 'Gifts From the Future', startTime: 0, beat: 'hook' },
+    { id: 'c2', title: 'Software Turns Fluid', startTime: 29, beat: 'hook' },
+    { id: 'c3', title: 'Compilers as Bottleneck', startTime: 54, beat: 'problem' },
+    { id: 'c4', title: 'Faster Than Light', startTime: 87, beat: 'solution' },
+    { id: 'c5', title: 'A Billion Checks Passed', startTime: 99, beat: 'proof' },
+    { id: 'c6', title: 'Christmas Morning Release', startTime: 127, beat: 'cta' },
+  ],
 }
 
 export function getChaptersForVideo(videoId: string): Chapter[] {
